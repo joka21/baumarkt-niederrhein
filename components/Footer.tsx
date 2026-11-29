@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { getHauptmenue } from "@/lib/navigation";
+import { SLOGAN } from "@/lib/redaktion";
 
 const rechtliches = [
   { label: "Impressum", href: "/impressum" },
@@ -21,7 +22,7 @@ export default function Footer() {
             <span className="text-lg font-bold">Baumarkt Niederrhein</span>
           </Link>
           <p className="mt-4 max-w-sm">
-            Sechs Stimmen zu Bauen, Renovieren und Handwerk am Niederrhein.
+            {SLOGAN}
           </p>
         </div>
 

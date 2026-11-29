@@ -12,7 +12,7 @@ export function getHauptmenue(): NavLink[] {
     { label: "Altbau sanieren", href: "/altbau-sanieren" },
     ...(FOERDERRECHNER_OEFFENTLICH ? [{ label: "Förderrechner", href: FOERDERRECHNER_URL }] : []),
     { label: "Ratgeber", href: "/ratgeber" },
-    { label: "Team", href: "/team" },
+    { label: "Über uns", href: "/ueber-uns" },
     { label: "Für Betriebe", href: "/fuer-anbieter" },
   ];
 }

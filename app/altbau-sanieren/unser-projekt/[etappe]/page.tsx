@@ -66,7 +66,7 @@ export default async function Etappe({ params }: { params: Promise<{ etappe: str
 
   return (
     <AltbauSeite seite={seite} unterhalb={navigation}>
-      <Markdown figurenZitate>{seite.inhalt}</Markdown>
+      <Markdown>{seite.inhalt}</Markdown>
     </AltbauSeite>
   );
 }

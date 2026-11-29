@@ -30,6 +30,15 @@ const GONE_HTML = `<!doctype html>
 export function proxy(request: NextRequest) {
   const { pathname, searchParams } = request.nextUrl;
 
+  // Team-Seiten mit den erfundenen Figuren, im November 2026 entfernt: /team und alle
+  // Unterseiten (Profile, alte Bilder) per 301 auf "Über uns".
+  if (pathname === "/team" || pathname.startsWith("/team/")) {
+    const ziel = request.nextUrl.clone();
+    ziel.pathname = "/ueber-uns";
+    ziel.search = "";
+    return NextResponse.redirect(ziel, 301);
+  }
+
   // Alte Filter-Adressen der Startseite (?kategorie=…): 301 auf denselben Pfad ohne den
   // Parameter, andere Parameter bleiben.
   if (searchParams.has("kategorie")) {
@@ -49,6 +58,8 @@ export function proxy(request: NextRequest) {
 
 export const config = {
   matcher: [
+    "/team",
+    "/team/:path*",
     "/anbieter/:slug",
     { source: "/:path*", has: [{ type: "query", key: "kategorie" }] },
   ],

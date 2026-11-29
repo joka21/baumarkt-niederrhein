@@ -15,7 +15,7 @@ export default function AltbauUebersicht() {
 
   return (
     <AltbauSeite seite={seite}>
-      <Markdown figurenZitate>{seite.inhalt}</Markdown>
+      <Markdown>{seite.inhalt}</Markdown>
     </AltbauSeite>
   );
 }

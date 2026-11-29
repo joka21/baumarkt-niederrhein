@@ -3,7 +3,7 @@ slug: solarpflicht-nrw
 titel: "Muss ich bei einer Dachsanierung in NRW Solar aufs Dach bauen?"
 seoTitel: "Solarpflicht NRW 2026: Was gilt bei Dachsanierung?"
 seoBeschreibung: "Wann wird eine PV-Anlage beim alten Haus Pflicht? Dachhaut, 30 % Nettodachfläche, 3 kWp für kleine Wohnhäuser und mögliche Ausnahmen erklärt."
-stand: "2026-10-27"
+stand: "2026-11-29"
 reihenfolge: 7
 ---
 Du willst dein Dach erneuern. Dann gehört in NRW seit 2026 eine weitere Frage gleich an den Anfang: Ist eine Solaranlage vorgeschrieben? Das ist keine Nebensache. Wenn das Dach eingerüstet und neu gedeckt wird, muss man Photovoltaik von Anfang an mitdenken.
@@ -30,7 +30,7 @@ Eine Ausnahme sollte man nicht selbst behaupten, sondern im konkreten Fall nachw
 
 Wie alt ist die Dachkonstruktion? Ist die Statik geeignet? Gibt es Verschattung? Muss der Zählerschrank angepasst werden? Welche Anlagengröße ist wirtschaftlich sinnvoll, auch wenn die gesetzliche Mindestgröße kleiner ist? Und wann soll die Anlage montiert werden, damit nicht zweimal ein Gerüst gebraucht wird?
 
-**Lena, der Kiebitz aus Mönchengladbach:** „Ich frage lieber vorher: Muss da Solar aufs Dach? Wer das erst nach dem neuen Dach klärt, macht es sich unnötig kompliziert.“
+**Unser Tipp:** Frag lieber vorher: Muss da Solar aufs Dach? Wer das erst nach dem neuen Dach klärt, macht es sich unnötig kompliziert.
 
 ## Häufige Fragen
 

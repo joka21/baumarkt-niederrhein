@@ -3,7 +3,7 @@ slug: energieberatung-isfp
 titel: "Lohnt sich ein individueller Sanierungsfahrplan noch?"
 seoTitel: "Energieberatung und iSFP: Förderung 2026 verstehen"
 seoBeschreibung: "BAFA-Zuschuss für Energieberatung, neuer iSFP-Bonus ab Juli 2026 und konkrete Rechenbeispiele: Was bringt ein Sanierungsfahrplan wirklich?"
-stand: "2026-10-27"
+stand: "2026-11-29"
 reihenfolge: 5
 ---
 Ein Haus hat kein Problem damit, wenn Dach, Fenster und Heizung in einer sinnvollen Reihenfolge erneuert werden. Unser Konto meistens schon. Ein individueller Sanierungsfahrplan – kurz iSFP – soll helfen, genau diesen Weg zu planen.
@@ -44,7 +44,7 @@ Ob sich ein Sanierungsfahrplan bei deinen Kosten lohnt, zeigt dir unser [Förder
 
 Ein Förderantrag muss rechtzeitig gestellt werden. Bei Maßnahmen gilt häufig der Weg über einen Vertrag mit Förderbedingung, technische Projektbeschreibung und Antrag; die Regeln unterscheiden sich zwischen Programmen. Einfach beauftragen und anschließend nach Förderung suchen ist riskant. Bei einer geförderten Energieberatung gelten eigene Regeln für den Vorhabenbeginn und mögliche bedingte Verträge.
 
-**Rolf, der Fuchs aus Moers:** „Ein Bonus ist gut. Aber eine falsch dimensionierte Heizung kostet dich womöglich viele Jahre Geld. Der Fahrplan sollte zuerst technisch sinnvoll sein.“
+**Unser Tipp:** Ein Bonus ist gut. Aber eine falsch dimensionierte Heizung kostet dich womöglich viele Jahre Geld. Der Fahrplan sollte zuerst technisch sinnvoll sein.
 
 ## Was ist besser: Einzelmaßnahmen oder Effizienzhaus?
 

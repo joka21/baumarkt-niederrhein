@@ -48,9 +48,9 @@ export default async function AltbauThemenSeite({
     const { vorher, gruppen, nachher } = zerlegeCheckliste(seite.inhalt);
     return (
       <AltbauSeite seite={seite} druckansicht>
-        <Markdown figurenZitate>{vorher}</Markdown>
+        <Markdown>{vorher}</Markdown>
         <Checkliste gruppen={gruppen} />
-        <Markdown figurenZitate>{nachher}</Markdown>
+        <Markdown>{nachher}</Markdown>
       </AltbauSeite>
     );
   }
@@ -58,7 +58,7 @@ export default async function AltbauThemenSeite({
   const weitere = bereichsSeiten().filter((s) => s.slug !== slug);
   return (
     <AltbauSeite seite={seite} unterhalb={<MehrZumThema seiten={weitere} />}>
-      <Markdown figurenZitate>{seite.inhalt}</Markdown>
+      <Markdown>{seite.inhalt}</Markdown>
     </AltbauSeite>
   );
 }

@@ -3,7 +3,7 @@ slug: reihenfolge
 titel: "Altbau sanieren – in welcher Reihenfolge macht man das?"
 seoTitel: "Altbau sanieren: Die richtige Reihenfolge in 6 Phasen"
 seoBeschreibung: "Erst Dach, dann Fenster? Wann kommen Heizung, Leitungen und Böden? Unsere sechs Sanierungsphasen helfen, doppelte Arbeit zu vermeiden."
-stand: "2026-10-27"
+stand: "2026-11-29"
 reihenfolge: 3
 ---
 Diese Frage ist wahrscheinlich wichtiger als die nach dem schönsten Bodenbelag. Wer in der falschen Reihenfolge saniert, zahlt schnell doppelt. Erst wird verputzt, dann müssen Kabel in die Wand. Erst wird der neue Boden gelegt, dann fällt auf, dass die Heizungsrohre darunter erneuert werden sollen.
@@ -34,7 +34,7 @@ Photovoltaik wird idealerweise schon mit der Dachplanung entschieden. Ausgeführ
 
 Jetzt kommen Estrich, Böden, Bäder, Putz, Anstriche und Innentüren. Danach folgen Funktionsprüfungen, Dokumentation, Einweisung, Mängelliste und Förder-Nachweise. Eine Sanierung ist nicht mit dem letzten Farbeimer beendet.
 
-**Sandra, die Biberin aus Kempen:** „Das Teuerste ist manchmal nicht die einzelne Arbeit. Das Teuerste ist, wenn wir etwas zum zweiten Mal machen.“
+**Merksatz:** Das Teuerste ist manchmal nicht die einzelne Arbeit. Das Teuerste ist, wenn du etwas zum zweiten Mal machen musst.
 
 ## Wie lange dauert das?
 

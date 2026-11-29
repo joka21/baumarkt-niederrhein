@@ -3,7 +3,7 @@ slug: heizungsfoerderung-kfw-458
 titel: "Neue Heizung im Altbau – wie viel Förderung gibt es noch?"
 seoTitel: "KfW 458: Heizungsförderung 2026 im Altbau"
 seoBeschreibung: "Wie viel Zuschuss gibt es 2026 für eine neue Heizung? KfW 458 mit 28.000 € Kostenobergrenze, Grundförderung, Boni und Rechenbeispielen."
-stand: "2026-10-27"
+stand: "2026-11-29"
 reihenfolge: 6
 ---
 Die alte Heizung soll raus. Vielleicht denkst du über eine Wärmepumpe nach. Dann kommt sehr schnell die zweite Frage: Wie viel übernimmt der Staat? Verständlich. Nur würden wir den Förderbetrag nicht zum Ausgangspunkt machen. Zuerst muss die Technik zum Haus passen.
@@ -45,7 +45,7 @@ Was bei deiner Heizung herauskommt, schätzt unser [Förderrechner](/foerderrech
 
 Förderfähig sind nur bestimmte Maßnahmen und Kosten. Die Fachunternehmer müssen technische Vorgaben einhalten. Für den Antrag wird eine Bestätigung zum Antrag benötigt, und Verträge sowie Antragszeitpunkt müssen stimmen. Auch die Kombination mit anderen Förderprogrammen sollte vorab geklärt werden.
 
-**Petra, die Blässgans aus Kleve:** „Wir haben nicht erst ein Gerät bestellt. Wir haben zuerst geprüft, wie viel Wärme das Haus nach der Sanierung überhaupt noch braucht.“
+**Aus unserem Beispielhaus:** Wir haben nicht erst ein Gerät bestellt. Wir haben zuerst geprüft, wie viel Wärme das Haus nach der Sanierung überhaupt noch braucht.
 
 ## Häufige Fragen
 

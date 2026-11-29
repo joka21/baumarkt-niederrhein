@@ -6,13 +6,13 @@ import Footer from "@/components/Footer";
 export const metadata: Metadata = {
   title: "Seite nicht gefunden",
   description:
-    "Diese Seite gibt es auf Baumarkt Niederrhein nicht. Hier findest du den Weg zurück zur Startseite, zu unseren Ratgebern und zum Team vom Niederrhein.",
+    "Diese Seite gibt es auf Baumarkt Niederrhein nicht. Hier findest du den Weg zurück zur Startseite, zum Förderrechner und zu unseren Ratgebern für die energetische Sanierung.",
 };
 
 const ziele = [
   { label: "Zur Startseite", href: "/" },
   { label: "Zum Ratgeber", href: "/ratgeber" },
-  { label: "Zum Team", href: "/team" },
+  { label: "Zum Förderrechner", href: "/foerderrechner" },
 ];
 
 export default function NotFound() {

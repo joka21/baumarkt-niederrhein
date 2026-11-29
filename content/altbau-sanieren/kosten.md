@@ -3,7 +3,7 @@ slug: kosten
 titel: "Was kostet eine Altbausanierung wirklich?"
 seoTitel: "Was kostet eine Altbausanierung? Kosten ehrlich planen"
 seoBeschreibung: "Dach, Fenster, Dämmung, Elektrik, Heizung und Böden: Wir zeigen die wichtigsten Kostenblöcke und eine Beispielrechnung mit Reserve."
-stand: "2026-10-27"
+stand: "2026-11-29"
 reihenfolge: 4
 ---
 Die Frage nach den Kosten ist berechtigt. Und trotzdem gibt es eine Antwort, die wir nicht seriös finden: „Rechne einfach mit Betrag X pro Quadratmeter.“ Das mag als ganz grobe Orientierung dienen. Es sagt aber wenig darüber aus, ob ein Dach kaputt ist, der Keller feucht oder die Elektrik schon erneuert wurde.
@@ -50,7 +50,7 @@ Bei einem Altbau kann hinter einer Verkleidung etwas anderes stecken als erwarte
 
 Nicht alles, was hübsch ist, muss jetzt passieren. Eine neue Innentür kann warten. Ein undichtes Dach nicht. Manchmal ist es klüger, eine gute technische Sanierung zu bezahlen und die Küche ein Jahr später auszutauschen.
 
-**Rolf, der Fuchs aus Moers:** „Ein schönes Angebot ist nicht automatisch ein vollständiges Angebot. Ich will wissen, was drin ist – und was später noch auf der Rechnung steht.“
+**Unser Tipp:** Ein schönes Angebot ist nicht automatisch ein vollständiges Angebot. Frag nach, was drin ist – und was später noch auf der Rechnung steht.
 
 ## Angebote vergleichen – aber richtig
 

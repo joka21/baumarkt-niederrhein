@@ -15,7 +15,7 @@ export default function UnserProjekt() {
 
   return (
     <AltbauSeite seite={seite}>
-      <Markdown figurenZitate>{seite.inhalt}</Markdown>
+      <Markdown>{seite.inhalt}</Markdown>
     </AltbauSeite>
   );
 }

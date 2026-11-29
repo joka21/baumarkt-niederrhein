@@ -3,7 +3,7 @@ slug: fenster-lueftung
 titel: "Neue Fenster im Altbau – und plötzlich gibt es Schimmel?"
 seoTitel: "Neue Fenster im Altbau: Lüftung und Schimmel vermeiden"
 seoBeschreibung: "Neue Fenster dichten das Haus ab. Warum das die Lüftung verändert, wann Schimmel entstehen kann und was beim Fenstertausch geplant werden sollte."
-stand: "2026-10-27"
+stand: "2026-11-29"
 reihenfolge: 8
 ---
 Neue Fenster sind meistens eine gute Investition. Es zieht weniger, die Oberflächen sind angenehmer, Wärme geht nicht mehr so leicht verloren. Trotzdem hört man immer wieder die Geschichte: Fenster erneuert, danach Schimmel. Wie kann das sein?
@@ -26,7 +26,7 @@ Die Einbaulage, die Anschlüsse, die Luftdichtheit, die spätere Fassadendämmun
 
 Gerade im Altbau würden wir auch auf Schallschutz, sommerliche Hitze und eine sichere Bedienbarkeit achten. Nicht jede technisch mögliche Lösung ist im Alltag die beste.
 
-**Marco, der Feldhase aus Viersen:** „Ich dachte, wir kaufen einfach gute Fenster. Erst später habe ich verstanden, dass ich damit auch verändere, wie unser Haus atmet – beziehungsweise eben nicht mehr unkontrolliert Luft verliert.“
+**Gut zu wissen:** Mit neuen Fenstern kaufst du nicht nur bessere Scheiben. Du veränderst auch, wie dein Haus atmet – es verliert danach eben nicht mehr unkontrolliert Luft.
 
 ## Wenn schon Schimmel da ist
 

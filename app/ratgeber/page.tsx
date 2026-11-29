@@ -11,7 +11,7 @@ export const revalidate = 3600;
 export const metadata: Metadata = {
   title: "Ratgeber für Bauen und Renovieren",
   description:
-    "Ratgeber für Bauen, Renovieren und Handwerk am Niederrhein: Böden, Fliesen, Kosten und Handwerkersuche, erklärt von sechs Tieren aus der Region.",
+    "Ratgeber für Bauen, Renovieren und Handwerk am Niederrhein: Böden, Fliesen, Kosten und Handwerkersuche, geschrieben von der Redaktion Baumarkt Niederrhein.",
   alternates: { canonical: "/ratgeber" },
 };
 

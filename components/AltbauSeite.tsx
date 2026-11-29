@@ -1,7 +1,8 @@
 import Link from "next/link";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import { FIGUREN_HINWEIS } from "@/lib/autoren";
+import RedaktionsBox from "@/components/RedaktionsBox";
+import { autorenSchema, BASE_URL } from "@/lib/redaktion";
 import {
   ALTBAU_BASIS,
   PROJEKT_BASIS,
@@ -9,8 +10,6 @@ import {
   seitenUrl,
   type AltbauSeite as Seite,
 } from "@/lib/altbau";
-
-const BASE_URL = "https://www.baumarkt-niederrhein.de";
 
 type Kruemel = { name: string; href: string };
 
@@ -30,12 +29,6 @@ function brotkrumen(seite: Seite): Kruemel[] {
 function jsonLd(seite: Seite, pfad: Kruemel[]) {
   const typ = seitentyp(seite.slug);
   const url = `${BASE_URL}${seitenUrl(seite.slug)}`;
-  const organization = {
-    "@type": "Organization",
-    "@id": `${BASE_URL}/#organization`,
-    name: "Baumarkt Niederrhein",
-    url: `${BASE_URL}/`,
-  };
   const istArtikel = typ === "loesung" || typ === "etappe";
 
   const seitenSchema = {
@@ -51,10 +44,8 @@ function jsonLd(seite: Seite, pfad: Kruemel[]) {
     description: seite.seoBeschreibung,
     inLanguage: "de-DE",
     isPartOf: { "@id": `${BASE_URL}/#website` },
-    // Bewusst kein "Person"-Schema: Die Team-Figuren sind erfunden, verantwortlich
-    // ist die Redaktion – Autor und Herausgeber ist die Organisation.
-    publisher: organization,
-    author: organization,
+    // Autor und Herausgeber ist die Redaktion, verantwortlich die Person dahinter.
+    ...autorenSchema,
     dateModified: seite.stand,
   };
 
@@ -129,9 +120,7 @@ export default function AltbauSeite({
 
         {unterhalb}
 
-        <p className="mt-12 border-t border-stroke pt-4 text-body-sm text-text">
-          {FIGUREN_HINWEIS}
-        </p>
+        <RedaktionsBox />
       </main>
 
       <Footer />

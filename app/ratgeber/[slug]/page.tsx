@@ -5,9 +5,9 @@ import { notFound } from "next/navigation";
 import { andereArtikel, artikelNachSlug, artikelSlugs } from "@/lib/artikel";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import AutorenBox from "@/components/AutorenBox";
+import RedaktionsBox from "@/components/RedaktionsBox";
 import Markdown from "@/components/Markdown";
-import { autorenAusFeld, autorenNamen } from "@/lib/autoren";
+import { autorenSchema, BASE_URL, REDAKTION_NAME, UEBER_UNS_URL } from "@/lib/redaktion";
 
 const datumFormat = new Intl.DateTimeFormat("de-DE", { dateStyle: "long" });
 
@@ -55,7 +55,7 @@ export async function generateMetadata({
       images: artikel.cover_url ? [artikel.cover_url] : ["/opengraph-image"],
       ...(artikel.veroeffentlicht_am ? { publishedTime: artikel.veroeffentlicht_am } : {}),
       ...(artikel.aktualisiert_am ? { modifiedTime: artikel.aktualisiert_am } : {}),
-      authors: ["Baumarkt Niederrhein"],
+      authors: [REDAKTION_NAME],
     },
   };
 }
@@ -71,35 +71,20 @@ export default async function ArtikelSeite({
 
   const veroeffentlicht = formatDatum(artikel.veroeffentlicht_am);
   const aktualisiert = formatDatum(artikel.aktualisiert_am);
-  // "autor" enthält Team-Slug(s); ohne Zuordnung erscheint die Redaktion.
-  const autoren = autorenAusFeld(artikel.autor);
-  const autorText = autorenNamen(autoren);
-
-  // Bis zu drei verwandte Artikel: gleiches Gewerk oder gleiche Autorenschaft zuerst.
+  // Bis zu drei verwandte Artikel: gleiches Gewerk zuerst.
   const andereData = await andereArtikel(slug);
-  const autorSlugs = new Set(autoren.map((a) => a.slug));
   const verwandt = andereData
     .map((a) => ({
       ...a,
-      punkte:
-        (artikel.kategorie_slug && a.kategorie_slug === artikel.kategorie_slug ? 2 : 0) +
-        (autorenAusFeld(a.autor).some((x) => autorSlugs.has(x.slug)) ? 1 : 0),
+      punkte: artikel.kategorie_slug && a.kategorie_slug === artikel.kategorie_slug ? 1 : 0,
     }))
     .sort((a, b) => b.punkte - a.punkte)
     .slice(0, 3);
 
   // Strukturierte Daten (BlogPosting + BreadcrumbList) – wiederverwendet das
   // bereits geladene artikel, kein zusaetzlicher Query.
-  const BASE_URL = "https://www.baumarkt-niederrhein.de";
   const articleUrl = `${BASE_URL}/ratgeber/${slug}`;
   const articleImage = artikel.cover_url ?? `${BASE_URL}/opengraph-image`;
-
-  const organization = {
-    "@type": "Organization",
-    "@id": `${BASE_URL}/#organization`,
-    name: "Baumarkt Niederrhein",
-    url: `${BASE_URL}/`,
-  };
 
   const blogPosting = {
     "@type": "BlogPosting",
@@ -109,10 +94,8 @@ export default async function ArtikelSeite({
     image: articleImage,
     inLanguage: "de-DE",
     isPartOf: { "@id": `${BASE_URL}/#website` },
-    // Bewusst kein "Person"-Schema: Die Team-Figuren sind erfunden, verantwortlich
-    // ist die Redaktion – Autor und Herausgeber ist die Organisation.
-    publisher: organization,
-    author: organization,
+    // Autor und Herausgeber ist die Redaktion, verantwortlich die Person dahinter.
+    ...autorenSchema,
     ...((artikel.seo_beschreibung || artikel.auszug)
       ? { description: artikel.seo_beschreibung || artikel.auszug }
       : {}),
@@ -193,7 +176,9 @@ export default async function ArtikelSeite({
           </h1>
 
           <p className="mt-3 text-body-sm text-text-muted-strong">
-            {autorText}
+            <Link href={UEBER_UNS_URL} className="transition-colors hover:text-primary-strong">
+              {REDAKTION_NAME}
+            </Link>
             {veroeffentlicht && artikel.veroeffentlicht_am && (
               <>
                 {" · Veröffentlicht am "}
@@ -218,7 +203,7 @@ export default async function ArtikelSeite({
             <Markdown>{artikel.inhalt}</Markdown>
           </div>
 
-          <AutorenBox autoren={autoren} />
+          <RedaktionsBox />
         </article>
 
         {verwandt.length > 0 && (

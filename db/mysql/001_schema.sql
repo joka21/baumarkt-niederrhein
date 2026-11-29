@@ -13,7 +13,7 @@
 -- Inhalt: nur die Inhalte der Seite (kategorien, artikel).
 -- Nicht angelegt: anbieter, anbieter_kategorien, anbieter_bilder, anfragen,
 -- bewertungen, profiles. Betriebe und Anfragen liegen künftig im Hub.
--- Das Team steht statisch in lib/autoren.ts und bekommt keine Tabelle.
+-- Autor ist immer die Redaktion (lib/redaktion.ts); das Feld "autor" wird nicht ausgewertet.
 
 SET NAMES utf8mb4;
 

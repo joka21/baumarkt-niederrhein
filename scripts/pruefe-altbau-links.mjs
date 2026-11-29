@@ -1,5 +1,5 @@
 // Prüft die internen Links des Bereichs "Altbau sanieren":
-// sammelt Links aus content/altbau-sanieren/*.md, app/page.tsx und app/team/page.tsx
+// sammelt Links aus content/altbau-sanieren/*.md, app/page.tsx und app/ueber-uns/page.tsx
 // und prüft, dass jede Zielroute existiert. Aufruf: node scripts/pruefe-altbau-links.mjs
 import fs from "node:fs";
 import path from "node:path";
@@ -41,7 +41,7 @@ function existiert(ziel) {
 const quellen = [
   ...fs.readdirSync(CONTENT).filter((d) => d.endsWith(".md")).map((d) => path.join(CONTENT, d)),
   path.join(WURZEL, "app", "page.tsx"),
-  path.join(WURZEL, "app", "team", "page.tsx"),
+  path.join(WURZEL, "app", "ueber-uns", "page.tsx"),
 ];
 
 let fehler = 0;

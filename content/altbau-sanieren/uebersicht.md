@@ -3,7 +3,7 @@ slug: uebersicht
 titel: "Ein altes Haus sanieren. Wo fängt man eigentlich an?"
 seoTitel: "Altbau sanieren am Niederrhein: So fängst du richtig an"
 seoBeschreibung: "Dach, Fenster, Dämmung, Heizung, Böden: Was bei einer Altbausanierung zusammengehört, welche Fehler teuer werden und wie du einen Plan bekommst."
-stand: "2026-10-27"
+stand: "2026-11-29"
 reihenfolge: 1
 ---
 Du hast ein älteres Haus gekauft. Vielleicht geerbt. Oder du wohnst schon lange darin und weißt: Irgendwann müssen Dach, Fenster und Heizung gemacht werden. Am besten alles. Aber wo anfangen? Und wie verhindert man, dass aus einer überschaubaren Renovierung ein Fass ohne Boden wird?
@@ -34,9 +34,9 @@ Deswegen behandeln wir hier nicht nur einzelne Gewerke. Wir betrachten die Zusam
 
 ## Ein Beispielhaus, sechs verschiedene Blickwinkel
 
-Wir begleiten auf diesen Seiten ein erfundenes Haus aus den 1960er-Jahren. Nicht als Erfolgsgeschichte mit geschönten Fotos, sondern als Rechen- und Denkmodell. Unsere sechs Tiere vom Niederrhein schauen aus unterschiedlichen Perspektiven darauf: Willi auf die Bausubstanz, Sandra auf das Handwerk, Rolf aufs Geld, Marco aufs Wohnen, Lena auf die Fragen, die sonst keiner stellt, und Petra auf die Reihenfolge.
+Wir begleiten auf diesen Seiten ein erfundenes Haus aus den 1960er-Jahren. Nicht als Erfolgsgeschichte mit geschönten Fotos, sondern als Rechen- und Denkmodell. Wir schauen aus unterschiedlichen Blickwinkeln darauf: auf die Bausubstanz, das Handwerk, das Geld, das Wohnen, die Fragen, die sonst keiner stellt, und die Reihenfolge.
 
-**Rolf, der Fuchs aus Moers:** „Mich interessiert nicht zuerst, wie das Haus später aussieht. Ich will wissen, was passiert, wenn wir eine Wand öffnen und etwas finden, das keiner auf dem Zettel hatte.“
+**Unsere erste Frage:** Nicht, wie das Haus später aussieht. Sondern was passiert, wenn wir eine Wand öffnen und etwas finden, das keiner auf dem Zettel hatte.
 
 ## Eine gute Sanierung beginnt mit Fragen
 

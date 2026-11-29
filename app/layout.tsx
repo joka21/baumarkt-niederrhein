@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Libre_Franklin, Source_Sans_3 } from "next/font/google";
 import "./globals.css";
+import { BESCHREIBUNG } from "@/lib/redaktion";
 
 // Schriften nach Figma, selbst gehostet über next/font. Nur benötigte Schnitte:
 // Libre Franklin 800 (Überschriften), Source Sans 3 400/500/700 (Text) + 600 (Figma-Stil "Button").
@@ -26,19 +27,17 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.baumarkt-niederrhein.de"),
   title: {
-    default: "Baumarkt Niederrhein: Ratgeber für Bauen und Renovieren",
+    default: "Baumarkt Niederrhein: Energetisch sanieren am Niederrhein",
     template: "%s | Baumarkt Niederrhein",
   },
-  description:
-    "Sechs Tiere vom Niederrhein schreiben über Bauen, Renovieren und Handwerk. Mit Ratgebern, Kostenübersichten und den Baumärkten in deiner Stadt.",
+  description: BESCHREIBUNG,
   openGraph: {
     type: "website",
     locale: "de_DE",
     url: "/",
     siteName: "Baumarkt Niederrhein",
-    title: "Baumarkt Niederrhein: Ratgeber für Bauen und Renovieren",
-    description:
-      "Sechs Tiere vom Niederrhein schreiben über Bauen, Renovieren und Handwerk. Mit Ratgebern, Kostenübersichten und den Baumärkten in deiner Stadt.",
+    title: "Baumarkt Niederrhein: Energetisch sanieren am Niederrhein",
+    description: BESCHREIBUNG,
     // TODO Block D: Standard-OG-Bild (opengraph-image) ergänzen
   },
 };

@@ -2,9 +2,8 @@ import type { Metadata } from "next";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import Foerderrechner from "@/components/foerderrechner/Foerderrechner";
-import type { ZielSeite } from "@/components/foerderrechner/Ergebnis";
-import { ladeSeite, seitenUrl } from "@/lib/altbau";
 import { FOERDERRECHNER_OEFFENTLICH, FOERDERRECHNER_URL } from "@/lib/foerderung/sichtbarkeit";
+import { zielSeiten } from "@/lib/foerderung/zielseiten";
 
 const TITEL = "Förderrechner Sanierung NRW: Zuschuss für Heizung und Dämmung";
 const BESCHREIBUNG =
@@ -26,22 +25,6 @@ export const metadata: Metadata = {
     images: ["/opengraph-image"],
   },
 };
-
-// Vorhandene Altbau-Seiten für "Nächste Schritte" – nur, soweit sie existieren.
-const ZIELSEITEN = [
-  "energieberatung-isfp",
-  "heizungsfoerderung-kfw-458",
-  "solarpflicht-nrw",
-  "fenster-lueftung",
-  "checkliste",
-];
-
-function zielSeiten(): ZielSeite[] {
-  return ZIELSEITEN.flatMap((slug) => {
-    const seite = ladeSeite(slug);
-    return seite ? [{ slug, titel: seite.titel, url: seitenUrl(slug) }] : [];
-  });
-}
 
 export default function FoerderrechnerSeite() {
   return (

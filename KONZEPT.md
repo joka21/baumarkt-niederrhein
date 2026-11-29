@@ -58,7 +58,7 @@ artikel (Ratgeber)
 ```
 
 Betriebe und Anfragen liegen nicht in dieser Datenbank, sondern im Hub.
-Das Team steht statisch in `lib/autoren.ts`.
+Autor ist immer die Redaktion Baumarkt Niederrhein (`lib/redaktion.ts`); das Feld `autor` wird nicht mehr ausgewertet.
 
 ## 6. Datenbank-Anbindung
 
