@@ -5,6 +5,8 @@ seoTitel: "Haus gekauft oder geerbt? Die ersten Schritte im Altbau"
 seoBeschreibung: "Ein altes Haus gekauft oder geerbt? Prüfe zuerst Bausubstanz, Feuchtigkeit, Leitungen und Pflichten. So vermeidest du teure Fehlentscheidungen."
 stand: "2026-11-29"
 reihenfolge: 2
+bild: "/bilder/altbau-gekauft-oder-geerbt.webp"
+bildAlt: "Ein Mann mit einem alten Schlüssel in der Hand vor einem Backsteinhaus mit verwildertem Garten"
 ---
 Am liebsten würde man sofort anfangen. Alte Tapeten raus, neue Böden rein, vielleicht schon die Küche planen. Können wir verstehen. Das Problem: Genau diese sichtbaren Dinge stehen am Anfang einer Sanierung oft an der falschen Stelle.
 

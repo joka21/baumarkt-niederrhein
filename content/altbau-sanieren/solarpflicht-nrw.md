@@ -5,6 +5,8 @@ seoTitel: "Solarpflicht NRW 2026: Was gilt bei Dachsanierung?"
 seoBeschreibung: "Wann wird eine PV-Anlage beim alten Haus Pflicht? Dachhaut, 30 % Nettodachfläche, 3 kWp für kleine Wohnhäuser und mögliche Ausnahmen erklärt."
 stand: "2026-11-29"
 reihenfolge: 7
+bild: "/bilder/dachsanierung-solarpflicht-nrw.webp"
+bildAlt: "Dachdecker decken das Dach eines Backsteinhauses neu, daneben liegen Solarmodule bereit, im Hintergrund eine Windmühle"
 ---
 Du willst dein Dach erneuern. Dann gehört in NRW seit 2026 eine weitere Frage gleich an den Anfang: Ist eine Solaranlage vorgeschrieben? Das ist keine Nebensache. Wenn das Dach eingerüstet und neu gedeckt wird, muss man Photovoltaik von Anfang an mitdenken.
 

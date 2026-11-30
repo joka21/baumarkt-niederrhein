@@ -5,6 +5,8 @@ seoTitel: "Altbau sanieren: Die richtige Reihenfolge in 6 Phasen"
 seoBeschreibung: "Erst Dach, dann Fenster? Wann kommen Heizung, Leitungen und Böden? Unsere sechs Sanierungsphasen helfen, doppelte Arbeit zu vermeiden."
 stand: "2026-11-29"
 reihenfolge: 3
+bild: "/bilder/photovoltaik-montage-dach.webp"
+bildAlt: "Zwei Handwerker montieren vom Gerüst aus Solarmodule auf einem Hausdach, im Hintergrund eine Windmühle"
 ---
 Diese Frage ist wahrscheinlich wichtiger als die nach dem schönsten Bodenbelag. Wer in der falschen Reihenfolge saniert, zahlt schnell doppelt. Erst wird verputzt, dann müssen Kabel in die Wand. Erst wird der neue Boden gelegt, dann fällt auf, dass die Heizungsrohre darunter erneuert werden sollen.
 

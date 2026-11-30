@@ -5,6 +5,8 @@ seoTitel: "Was kostet eine Altbausanierung? Kosten ehrlich planen"
 seoBeschreibung: "Dach, Fenster, Dämmung, Elektrik, Heizung und Böden: Wir zeigen die wichtigsten Kostenblöcke und eine Beispielrechnung mit Reserve."
 stand: "2026-11-29"
 reihenfolge: 4
+bild: "/bilder/altbausanierung-kosten.webp"
+bildAlt: "Ein Mann rechnet am Schreibtisch mit dem Taschenrechner, daneben Farbmuster und ein Modell seines Hauses"
 ---
 Die Frage nach den Kosten ist berechtigt. Und trotzdem gibt es eine Antwort, die wir nicht seriös finden: „Rechne einfach mit Betrag X pro Quadratmeter.“ Das mag als ganz grobe Orientierung dienen. Es sagt aber wenig darüber aus, ob ein Dach kaputt ist, der Keller feucht oder die Elektrik schon erneuert wurde.
 

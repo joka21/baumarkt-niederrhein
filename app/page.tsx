@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { artikelFuerStartseite, kategorien } from "@/lib/artikel";
 import Header from "@/components/Header";
@@ -133,28 +134,41 @@ export default async function Home() {
         </section>
 
         {/* 2. Reihenfolge und Plan */}
-        <section aria-labelledby="altbau-titel" className="border-t border-stroke py-12 md:py-16">
-          <div className="max-w-3xl">
-            <h2 id="altbau-titel">Erst der Plan, dann die Maßnahme</h2>
-            <p className="mt-4">
-              Dach, Dämmung, Fenster, Heizung, Solar: Bei einer energetischen Sanierung hängt mehr
-              zusammen, als man zuerst denkt. Wer mit der falschen Arbeit beginnt, verschenkt
-              Förderung oder muss später wieder aufmachen.
-            </p>
-            <p className="mt-4">
-              Wir zeigen, welche Fragen du zuerst klären solltest, in welcher Reihenfolge du
-              vorgehst und wie du Kosten und Förderung sinnvoll zusammen betrachtest. An einem
-              Beispielhaus von 1964 spielen wir die Entscheidungen durch.
-            </p>
+        <section
+          aria-labelledby="altbau-titel"
+          className="grid gap-8 border-t border-stroke py-12 md:py-16 lg:grid-cols-2 lg:items-center"
+        >
+          <div>
+            <div className="max-w-3xl">
+              <h2 id="altbau-titel">Erst der Plan, dann die Maßnahme</h2>
+              <p className="mt-4">
+                Dach, Dämmung, Fenster, Heizung, Solar: Bei einer energetischen Sanierung hängt mehr
+                zusammen, als man zuerst denkt. Wer mit der falschen Arbeit beginnt, verschenkt
+                Förderung oder muss später wieder aufmachen.
+              </p>
+              <p className="mt-4">
+                Wir zeigen, welche Fragen du zuerst klären solltest, in welcher Reihenfolge du
+                vorgehst und wie du Kosten und Förderung sinnvoll zusammen betrachtest. An einem
+                Beispielhaus von 1964 spielen wir die Entscheidungen durch.
+              </p>
+            </div>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Link href="/altbau-sanieren" className={BUTTON_PRIMAER}>
+                Altbau sanieren am Niederrhein
+              </Link>
+              <Link href="/altbau-sanieren/checkliste" className={BUTTON_SEKUNDAER}>
+                35-Punkte-Checkliste ansehen
+              </Link>
+            </div>
           </div>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Link href="/altbau-sanieren" className={BUTTON_PRIMAER}>
-              Altbau sanieren am Niederrhein
-            </Link>
-            <Link href="/altbau-sanieren/checkliste" className={BUTTON_SEKUNDAER}>
-              35-Punkte-Checkliste ansehen
-            </Link>
-          </div>
+          <Image
+            src="/bilder/startseite-altbau-sanieren-niederrhein.webp"
+            alt="Gezeichnetes Klinkerhaus mit Gerüst und Solaranlage auf dem Dach, davor ein Paar mit einem Bauplan"
+            width={1376}
+            height={768}
+            sizes="(min-width: 1024px) 600px, 100vw"
+            className="h-auto w-full rounded-2xl"
+          />
         </section>
 
         {/* 3. Themen der energetischen Sanierung */}

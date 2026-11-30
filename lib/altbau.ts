@@ -20,6 +20,10 @@ export type AltbauSeite = {
   /** ISO-Datum der letzten inhaltlichen Änderung, z. B. "2026-10-27". */
   stand: string;
   reihenfolge: number;
+  /** Titelbild unter public/, z. B. "/bilder/altbausanierung-kosten.webp" (optional). */
+  bild?: string;
+  /** Alt-Text zum Titelbild, Pflicht sobald ein Bild gesetzt ist. */
+  bildAlt?: string;
   inhalt: string;
 };
 
@@ -54,6 +58,8 @@ function parse(datei: string): AltbauSeite {
     if (!felder[feld]) throw new Error(`Feld "${feld}" fehlt in ${datei}`);
   }
 
+  if (felder.bild && !felder.bildAlt) throw new Error(`Feld "bildAlt" fehlt in ${datei}`);
+
   return {
     slug: felder.slug,
     titel: felder.titel,
@@ -61,6 +67,7 @@ function parse(datei: string): AltbauSeite {
     seoBeschreibung: felder.seoBeschreibung,
     stand: felder.stand,
     reihenfolge: Number(felder.reihenfolge),
+    ...(felder.bild ? { bild: felder.bild, bildAlt: felder.bildAlt } : {}),
     inhalt: foerderrechnerLinks(treffer[2]).trim(),
   };
 }
@@ -176,7 +183,7 @@ export function altbauMetadata(seite: AltbauSeite): Metadata {
       title: seite.seoTitel,
       description: seite.seoBeschreibung,
       // explizit setzen, sonst greift der siteweite Fallback nicht
-      images: ["/opengraph-image"],
+      images: [seite.bild ?? "/opengraph-image"],
       modifiedTime: seite.stand,
       authors: [AUTOR_NAME],
     },

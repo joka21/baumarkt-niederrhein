@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -38,7 +39,7 @@ function jsonLd(seite: Seite, pfad: Kruemel[]) {
       ? {
           headline: seite.titel,
           mainEntityOfPage: { "@type": "WebPage", "@id": url },
-          image: `${BASE_URL}/opengraph-image`,
+          image: `${BASE_URL}${seite.bild ?? "/opengraph-image"}`,
         }
       : { name: seite.titel }),
     url,
@@ -115,6 +116,17 @@ export default function AltbauSeite({
         </nav>
 
         <article>
+          {seite.bild && (
+            <Image
+              src={seite.bild}
+              alt={seite.bildAlt ?? ""}
+              width={1376}
+              height={768}
+              preload
+              sizes="(min-width: 768px) 720px, 100vw"
+              className="mb-8 h-auto w-full rounded-2xl"
+            />
+          )}
           <h1 className="text-text">{seite.titel}</h1>
           {/* Gleiche Quelle wie article:modified_time und dateModified */}
           <StandDatum datum={seite.stand} />

@@ -5,6 +5,8 @@ seoTitel: "Altbausanierung: 35 Punkte zum Abhaken"
 seoBeschreibung: "Die vollständige Checkliste für die Altbausanierung: Dach, Dämmung, Fenster, Heizung, Elektro, Wasser, Böden und Solar. Zum Abhaken und Ausdrucken."
 stand: "2026-10-27"
 reihenfolge: 9
+bild: "/bilder/altbausanierung-checkliste.webp"
+bildAlt: "Klemmbrett mit abgehakter Checkliste, Bauhelm, Maßband und Hausschlüssel auf einem Tisch vor Altbaufassaden"
 ---
 Ein Haus zu sanieren bedeutet, an hundert Dinge gleichzeitig denken zu müssen. Und meistens fällt einem der Punkt, den man vergessen hat, erst dann ein, wenn die Wand schon wieder zu ist. Diese Checkliste ersetzt keinen Fachplaner. Aber sie hilft, die richtigen Fragen zu stellen und den Überblick zu behalten.
 

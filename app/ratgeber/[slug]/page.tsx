@@ -91,7 +91,8 @@ export default async function ArtikelSeite({
   // Strukturierte Daten (BlogPosting + BreadcrumbList) – wiederverwendet das
   // bereits geladene artikel, kein zusaetzlicher Query.
   const articleUrl = `${BASE_URL}/ratgeber/${slug}`;
-  const articleImage = artikel.cover_url ?? `${BASE_URL}/opengraph-image`;
+  const cover = artikel.cover_url ?? "/opengraph-image";
+  const articleImage = cover.startsWith("/") ? `${BASE_URL}${cover}` : cover;
 
   const blogPosting = {
     "@type": "BlogPosting",

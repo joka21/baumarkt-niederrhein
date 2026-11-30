@@ -5,6 +5,8 @@ seoTitel: "Neue Fenster im Altbau: Lüftung und Schimmel vermeiden"
 seoBeschreibung: "Neue Fenster dichten das Haus ab. Warum das die Lüftung verändert, wann Schimmel entstehen kann und was beim Fenstertausch geplant werden sollte."
 stand: "2026-11-29"
 reihenfolge: 8
+bild: "/bilder/neue-fenster-lueftung-altbau.webp"
+bildAlt: "Fenster mit Kondenswasser an der Scheibe und Schimmel in der Ecke, daneben ein Hygrometer an der Wand"
 ---
 Neue Fenster sind meistens eine gute Investition. Es zieht weniger, die Oberflächen sind angenehmer, Wärme geht nicht mehr so leicht verloren. Trotzdem hört man immer wieder die Geschichte: Fenster erneuert, danach Schimmel. Wie kann das sein?
 

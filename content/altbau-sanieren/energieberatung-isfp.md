@@ -5,6 +5,8 @@ seoTitel: "Energieberatung und iSFP: Förderung 2026 verstehen"
 seoBeschreibung: "BAFA-Zuschuss für Energieberatung, neuer iSFP-Bonus ab Juli 2026 und konkrete Rechenbeispiele: Was bringt ein Sanierungsfahrplan wirklich?"
 stand: "2026-11-29"
 reihenfolge: 5
+bild: "/bilder/energieberatung-sanierungsfahrplan.webp"
+bildAlt: "Eine Energieberaterin bespricht mit einem älteren Hausbesitzer am Küchentisch den Grundriss seines Hauses"
 ---
 Ein Haus hat kein Problem damit, wenn Dach, Fenster und Heizung in einer sinnvollen Reihenfolge erneuert werden. Unser Konto meistens schon. Ein individueller Sanierungsfahrplan – kurz iSFP – soll helfen, genau diesen Weg zu planen.
 

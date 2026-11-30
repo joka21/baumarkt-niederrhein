@@ -5,6 +5,8 @@ seoTitel: "KfW 458: Heizungsförderung 2026 im Altbau"
 seoBeschreibung: "Wie viel Zuschuss gibt es 2026 für eine neue Heizung? KfW 458 mit 28.000 € Kostenobergrenze, Grundförderung, Boni und Rechenbeispielen."
 stand: "2026-11-29"
 reihenfolge: 6
+bild: "/bilder/heizungstausch-waermepumpe-altbau.webp"
+bildAlt: "Ein Handwerker steht im Keller neben einem alten Ölkessel, draußen an der Hauswand steht schon die neue Wärmepumpe"
 ---
 Die alte Heizung soll raus. Vielleicht denkst du über eine Wärmepumpe nach. Dann kommt sehr schnell die zweite Frage: Wie viel übernimmt der Staat? Verständlich. Nur würden wir den Förderbetrag nicht zum Ausgangspunkt machen. Zuerst muss die Technik zum Haus passen.
 
