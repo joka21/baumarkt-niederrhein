@@ -4,10 +4,8 @@ import Link from "next/link";
 import { artikelFuerStartseite, kategorien } from "@/lib/artikel";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import Foerderrechner from "@/components/foerderrechner/Foerderrechner";
 import { ladeSeite, seitenUrl } from "@/lib/altbau";
 import { FOERDERRECHNER_OEFFENTLICH, FOERDERRECHNER_URL } from "@/lib/foerderung/sichtbarkeit";
-import { zielSeiten } from "@/lib/foerderung/zielseiten";
 import {
   BASE_URL,
   BESCHREIBUNG,
@@ -98,38 +96,28 @@ export default async function Home() {
       <Header />
 
       <main className="mx-auto w-full max-w-7xl flex-1 px-4 sm:px-6">
-        {/* 1. Einstieg mit Förderrechner */}
+        {/* 1. Einstieg */}
         <section aria-labelledby="einstieg" className="py-10 md:py-14">
           <div className="mx-auto max-w-3xl">
             <h1 id="einstieg">Energetisch sanieren am Niederrhein</h1>
             <p className="mt-4">
               Heizung tauschen, Dach dämmen, neue Fenster: Für vieles gibt es Geld von KfW und BAFA
-              oder einen Steuervorteil. Rechne hier in ein paar Fragen aus, was für dein Haus drin
-              ist. Deine Angaben bleiben in deinem Browser.
+              oder einen Steuervorteil.
             </p>
 
-            {FOERDERRECHNER_OEFFENTLICH ? (
-              <>
-                <noscript>
-                  <p className="mt-6 rounded-xl border border-stroke p-4 text-text">
-                    Der Förderrechner braucht JavaScript. Bitte schalte es für diese Seite ein.
-                  </p>
-                </noscript>
-                <Foerderrechner seiten={zielSeiten()} />
-                <p className="mt-4 text-body-sm text-text-muted-strong">
-                  Der Rechner auch als eigene Seite:{" "}
-                  <Link href={FOERDERRECHNER_URL} className={TEXTLINK}>
-                    Förderrechner
-                  </Link>
-                </p>
-              </>
-            ) : (
-              <div className="mt-8 flex flex-wrap gap-3">
-                <Link href="/altbau-sanieren" className={BUTTON_PRIMAER}>
-                  Altbau sanieren am Niederrhein
+            <div className="mt-8 flex flex-wrap gap-3">
+              {FOERDERRECHNER_OEFFENTLICH && (
+                <Link href={FOERDERRECHNER_URL} className={BUTTON_PRIMAER}>
+                  Förderung berechnen
                 </Link>
-              </div>
-            )}
+              )}
+              <Link
+                href="/altbau-sanieren"
+                className={FOERDERRECHNER_OEFFENTLICH ? BUTTON_SEKUNDAER : BUTTON_PRIMAER}
+              >
+                Altbau sanieren
+              </Link>
+            </div>
           </div>
         </section>
 
