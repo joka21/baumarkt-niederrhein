@@ -1,8 +1,11 @@
--- Figuren raus (November 2026): Autor ist immer die Redaktion Baumarkt Niederrhein.
+-- Figuren raus (November 2026): Autor ist Josef Kalenberg, wie im Code (lib/redaktion.ts).
 -- Der Code wertet das Feld "autor" nicht mehr aus; diese Änderung räumt nur die Daten auf.
+-- Beide Anweisungen betreffen nur diesen einen Artikel.
 -- Vor dem Ausführen prüfen: SELECT slug, autor, seo_beschreibung FROM artikel;
 
-UPDATE artikel SET autor = 'Redaktion Baumarkt Niederrhein';
+UPDATE artikel
+SET autor = 'Josef Kalenberg'
+WHERE slug = 'bodenbelag-richtig-auswaehlen';
 
 UPDATE artikel
 SET seo_beschreibung = REPLACE(seo_beschreibung, 'Sandra erklärt, welcher', 'Wir erklären, welcher')
