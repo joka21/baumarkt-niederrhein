@@ -4,14 +4,14 @@ import Link from "next/link";
 import { artikelUebersicht } from "@/lib/artikel";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import { RATGEBER_META } from "@/lib/seiten";
 
 // Statisch erzeugt, stündlich aktualisiert (ISR).
 export const revalidate = 3600;
 
 export const metadata: Metadata = {
-  title: "Ratgeber für Bauen und Renovieren",
-  description:
-    "Ratgeber für Bauen, Renovieren und Handwerk am Niederrhein: Böden, Fliesen, Kosten und Handwerkersuche, geschrieben von der Redaktion Baumarkt Niederrhein.",
+  title: RATGEBER_META.titel,
+  description: RATGEBER_META.beschreibung,
   alternates: { canonical: "/ratgeber" },
 };
 

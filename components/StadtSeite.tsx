@@ -1,0 +1,432 @@
+import Image from "next/image";
+import Link from "next/link";
+import Header from "@/components/Header";
+import Footer from "@/components/Footer";
+import RedaktionsBox from "@/components/RedaktionsBox";
+import StandDatum from "@/components/StandDatum";
+import { ladeSeite, seitenUrl } from "@/lib/altbau";
+import { FOERDERRECHNER_OEFFENTLICH, FOERDERRECHNER_URL } from "@/lib/foerderung/sichtbarkeit";
+import { BASE_URL } from "@/lib/redaktion";
+import { FOERDERRECHNER_META } from "@/lib/seiten";
+import {
+  maerkteNachStadtteil,
+  nurGeprueft,
+  SCHEMA_TAG,
+  stadtseitenUrl,
+  stadtteilAnker,
+  tageText,
+} from "@/lib/staedte";
+import type { Baumarkt, Stadtseite } from "@/lib/staedte/typen";
+
+const TEXTLINK = "text-primary-strong underline underline-offset-2 hover:opacity-80";
+const ABSCHNITT = "mt-12 border-t border-stroke pt-8";
+
+// Bestehende Ratgeber, auf die jede Stadtseite verweist (Titel aus den Markdown-Dateien).
+const RATGEBER_SLUGS = ["reihenfolge", "heizungsfoerderung-kfw-458", "solarpflicht-nrw", "checkliste"];
+
+type Link_ = { titel: string; url: string; beschreibung: string };
+
+function ratgeberLinks(): Link_[] {
+  const altbau = RATGEBER_SLUGS.flatMap((slug) => {
+    const seite = ladeSeite(slug);
+    return seite
+      ? [{ titel: seite.titel, url: seitenUrl(slug), beschreibung: seite.seoBeschreibung }]
+      : [];
+  });
+  return FOERDERRECHNER_OEFFENTLICH
+    ? [
+        {
+          titel: "Förderrechner",
+          url: FOERDERRECHNER_URL,
+          beschreibung: FOERDERRECHNER_META.beschreibung,
+        },
+        ...altbau,
+      ]
+    : altbau;
+}
+
+function marktAnker(markt: Baumarkt, index: number): string {
+  return `markt-${index + 1}`;
+}
+
+function adresse(markt: Baumarkt): string {
+  return `${markt.strasse}, ${markt.plz} ${markt.ort}`;
+}
+
+// Strukturierte Daten: Brotkrumen und, sobald es geprüfte Märkte gibt, eine Liste von HardwareStores.
+function jsonLd(seite: Stadtseite, maerkte: Baumarkt[]) {
+  const url = `${BASE_URL}${stadtseitenUrl(seite)}`;
+  const breadcrumb = {
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Startseite", item: `${BASE_URL}/` },
+      { "@type": "ListItem", position: 2, name: `Baumarkt ${seite.name}`, item: url },
+    ],
+  };
+
+  const liste =
+    maerkte.length > 0
+      ? [
+          {
+            "@type": "ItemList",
+            name: `Baumärkte in ${seite.name}`,
+            numberOfItems: maerkte.length,
+            itemListElement: maerkte.map((m, i) => ({
+              "@type": "ListItem",
+              position: i + 1,
+              item: {
+                "@type": "HardwareStore",
+                name: m.name,
+                url: m.website,
+                ...(m.telefon ? { telephone: m.telefon } : {}),
+                address: {
+                  "@type": "PostalAddress",
+                  streetAddress: m.strasse,
+                  postalCode: m.plz,
+                  addressLocality: m.ort,
+                  addressCountry: "DE",
+                },
+                openingHoursSpecification: m.oeffnungszeiten.map((o) => ({
+                  "@type": "OpeningHoursSpecification",
+                  dayOfWeek: o.tage.map((t) => SCHEMA_TAG[t]),
+                  opens: o.von,
+                  closes: o.bis,
+                })),
+              },
+            })),
+          },
+        ]
+      : [];
+
+  return { "@context": "https://schema.org", "@graph": [breadcrumb, ...liste] };
+}
+
+function Frage({ frage, children }: { frage: string; children: React.ReactNode }) {
+  return (
+    <div className="mt-6">
+      <h3 className="text-h5">{frage}</h3>
+      <div className="mt-2">{children}</div>
+    </div>
+  );
+}
+
+/** Seitenrahmen für alle Stadtseiten /baumarkt-<stadt>. Zeigt nur geprüfte Einträge. */
+export default function StadtSeite({ seite }: { seite: Stadtseite }) {
+  const maerkte = nurGeprueft(seite.maerkte);
+  const programme = nurGeprueft(seite.foerderprogramme);
+  const beratung = nurGeprueft(seite.energieberatung);
+  const stadtteile = maerkteNachStadtteil(maerkte);
+  const anker = new Map(maerkte.map((m, i) => [m, marktAnker(m, i)]));
+  const ratgeber = ratgeberLinks();
+  const solar = ladeSeite("solarpflicht-nrw");
+  const heizung = ladeSeite("heizungsfoerderung-kfw-458");
+  const isfp = ladeSeite("energieberatung-isfp");
+
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd(seite, maerkte)) }}
+      />
+
+      <Header />
+
+      <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-8 sm:px-6">
+        <nav aria-label="Breadcrumb" className="mb-4 text-sm text-text-muted-strong">
+          <ol className="flex flex-wrap items-center gap-1.5">
+            <li>
+              <Link href="/" className="transition-colors hover:text-primary-strong">
+                Startseite
+              </Link>
+            </li>
+            <li aria-hidden="true">›</li>
+            <li>
+              <span aria-current="page" className="text-text">
+                Baumarkt {seite.name}
+              </span>
+            </li>
+          </ol>
+        </nav>
+
+        <article>
+          <Image
+            src={seite.bild}
+            alt={seite.bildAlt}
+            width={1376}
+            height={768}
+            preload
+            sizes="(min-width: 768px) 720px, 100vw"
+            className="mb-8 h-auto w-full rounded-2xl"
+          />
+          <h1 className="text-text">{seite.h1}</h1>
+          <StandDatum datum={seite.stand} />
+
+          {/* a) Einleitung */}
+          {seite.einleitung.map((absatz) => (
+            <p key={absatz} className="mt-6 text-lg leading-relaxed text-text">
+              {absatz}
+            </p>
+          ))}
+
+          {/* b) Baumärkte */}
+          <section aria-labelledby="maerkte-titel" className={ABSCHNITT}>
+            <h2 id="maerkte-titel">Baumärkte in {seite.name}</h2>
+            {maerkte.length === 0 ? (
+              <p className="mt-4">
+                Die Liste der Baumärkte in {seite.name} ist im Aufbau. Wir tragen nur Märkte ein,
+                deren Adresse und Öffnungszeiten wir geprüft haben.
+              </p>
+            ) : (
+              <ul className="mt-6 space-y-4">
+                {maerkte.map((m) => (
+                  <li
+                    key={anker.get(m)}
+                    id={anker.get(m)}
+                    className="scroll-mt-24 rounded-2xl border border-stroke p-6"
+                  >
+                    <h3 className="text-h5">{m.name}</h3>
+                    <dl className="mt-3 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-body-sm">
+                      <dt className="text-text-muted-strong">Adresse</dt>
+                      <dd>{adresse(m)}</dd>
+                      <dt className="text-text-muted-strong">Stadtteil</dt>
+                      <dd>{m.stadtteil}</dd>
+                      <dt className="text-text-muted-strong">Geöffnet</dt>
+                      <dd>
+                        {m.oeffnungszeiten.map((o) => (
+                          <span key={`${o.tage.join()}-${o.von}`} className="block">
+                            {tageText(o.tage)} {o.von}–{o.bis} Uhr
+                          </span>
+                        ))}
+                      </dd>
+                      <dt className="text-text-muted-strong">Sortiment</dt>
+                      <dd>{m.sortiment}</dd>
+                      {m.telefon && (
+                        <>
+                          <dt className="text-text-muted-strong">Telefon</dt>
+                          <dd>{m.telefon}</dd>
+                        </>
+                      )}
+                    </dl>
+                    <a
+                      href={m.website}
+                      rel="noopener"
+                      className={`mt-3 inline-block text-body-sm ${TEXTLINK}`}
+                    >
+                      Website von {m.name}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </section>
+
+          {/* c) Nach Stadtteil, nur Stadtteile mit geprüften Märkten */}
+          {stadtteile.length > 0 && (
+            <section aria-labelledby="stadtteile-titel" className={ABSCHNITT}>
+              <h2 id="stadtteile-titel">Baumärkte nach Stadtteil</h2>
+              <nav aria-label="Stadtteile" className="mt-4">
+                <ul className="flex flex-wrap gap-2">
+                  {stadtteile.map(([stadtteil]) => (
+                    <li key={stadtteil}>
+                      <a
+                        href={`#${stadtteilAnker(stadtteil)}`}
+                        className="inline-block rounded-full border border-stroke px-4 py-1.5 text-body-sm text-text transition-colors hover:border-primary-strong hover:text-primary-strong"
+                      >
+                        {stadtteil}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+              {stadtteile.map(([stadtteil, liste]) => (
+                <div key={stadtteil} id={stadtteilAnker(stadtteil)} className="mt-6 scroll-mt-24">
+                  <h3 className="text-h5">{stadtteil}</h3>
+                  <ul className="mt-2 list-disc pl-5">
+                    {liste.map((m) => (
+                      <li key={anker.get(m)}>
+                        <a href={`#${anker.get(m)}`} className={TEXTLINK}>
+                          {m.name}
+                        </a>
+                        , {m.strasse}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </section>
+          )}
+
+          {/* d) Sanieren in der Stadt */}
+          <section aria-labelledby="sanieren-titel" className={ABSCHNITT}>
+            <h2 id="sanieren-titel">Sanieren in {seite.name}</h2>
+
+            {programme.length > 0 && (
+              <>
+                <h3 className="mt-6 text-h5">Förderprogramme in {seite.name}</h3>
+                <ul className="mt-2 space-y-3">
+                  {programme.map((p) => (
+                    <li key={p.url}>
+                      <a href={p.url} rel="noopener" className={`font-bold ${TEXTLINK}`}>
+                        {p.titel}
+                      </a>{" "}
+                      <span className="text-text-muted-strong">({p.traeger})</span>
+                      <p className="mt-1 text-body-sm">{p.beschreibung}</p>
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
+
+            {beratung.length > 0 && (
+              <>
+                <h3 className="mt-6 text-h5">Energieberatung vor Ort</h3>
+                <ul className="mt-2 space-y-3">
+                  {beratung.map((b) => (
+                    <li key={b.url}>
+                      <a href={b.url} rel="noopener" className={`font-bold ${TEXTLINK}`}>
+                        {b.name}
+                      </a>
+                      {b.adresse && <span className="block text-body-sm">{b.adresse}</span>}
+                      <p className="mt-1 text-body-sm">{b.beschreibung}</p>
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
+
+            <h3 className="mt-6 text-h5">Unsere Ratgeber zur Sanierung</h3>
+            <ul className="mt-2 space-y-3">
+              {ratgeber.map((r) => (
+                <li key={r.url}>
+                  <Link href={r.url} className={`font-bold ${TEXTLINK}`}>
+                    {r.titel}
+                  </Link>
+                  <p className="mt-1 text-body-sm">{r.beschreibung}</p>
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          {/* e) Betriebe */}
+          <section aria-labelledby="betriebe-titel" className={ABSCHNITT}>
+            <h2 id="betriebe-titel">Betriebe aus {seite.name}</h2>
+            <p className="mt-4">
+              Hier stellen wir bald Handwerksbetriebe aus {seite.name} vor.{" "}
+              <Link href="/fuer-anbieter" className={TEXTLINK}>
+                Dein Betrieb fehlt? Jetzt eintragen
+              </Link>
+            </p>
+          </section>
+
+          {/* f) Häufige Fragen, Antworten nur aus geprüften Daten und unseren Ratgebern */}
+          <section aria-labelledby="faq-titel" className={ABSCHNITT}>
+            <h2 id="faq-titel">Häufige Fragen</h2>
+
+            {maerkte.length > 0 && (
+              <Frage frage={`Welche Baumärkte gibt es in ${seite.name}?`}>
+                <p>
+                  In unserer Liste stehen{" "}
+                  {maerkte.map((m, i) => (
+                    <span key={anker.get(m)}>
+                      {i > 0 && (i === maerkte.length - 1 ? " und " : ", ")}
+                      {m.name} ({m.stadtteil})
+                    </span>
+                  ))}
+                  . Adressen und Öffnungszeiten findest du oben.
+                </p>
+              </Frage>
+            )}
+
+            <Frage frage={`Gibt es in ${seite.name} Förderung für die Sanierung?`}>
+              <p>
+                Ja. Die Förderprogramme des Bundes gelten auch in {seite.name}, etwa die{" "}
+                {heizung ? (
+                  <Link href={seitenUrl(heizung.slug)} className={TEXTLINK}>
+                    KfW-Heizungsförderung 458
+                  </Link>
+                ) : (
+                  "KfW-Heizungsförderung 458"
+                )}{" "}
+                für eine neue Heizung und der{" "}
+                {isfp ? (
+                  <Link href={seitenUrl(isfp.slug)} className={TEXTLINK}>
+                    BAFA-Zuschuss für die Energieberatung
+                  </Link>
+                ) : (
+                  "BAFA-Zuschuss für die Energieberatung"
+                )}
+                .
+                {programme.length > 0 && (
+                  <>
+                    {" "}
+                    Dazu kommen in {seite.name}:{" "}
+                    {programme.map((p) => `${p.titel} (${p.traeger})`).join(", ")}.
+                  </>
+                )}
+                {FOERDERRECHNER_OEFFENTLICH && (
+                  <>
+                    {" "}
+                    Was für dein Haus drin ist, zeigt der{" "}
+                    <Link href={FOERDERRECHNER_URL} className={TEXTLINK}>
+                      Förderrechner
+                    </Link>
+                    .
+                  </>
+                )}
+              </p>
+            </Frage>
+
+            <Frage frage={`Muss ich in ${seite.name} bei einer Dachsanierung Solar einbauen?`}>
+              {/* Wortlaut nach content/altbau-sanieren/solarpflicht-nrw.md */}
+              <p>
+                Bei einer vollständigen Erneuerung der Dachhaut eines Bestandsgebäudes besteht in
+                NRW grundsätzlich eine Solarpflicht, wenn die gesetzlich festgelegten
+                Voraussetzungen erfüllt sind. Die Pflicht für vollständige Dachsanierungen greift
+                grundsätzlich bei Baubeginn ab dem 1. Januar 2026. Für Neubauten gelten eigene,
+                bereits früher eingeführte Stichtage.
+                {solar && (
+                  <>
+                    {" "}
+                    Mehr dazu:{" "}
+                    <Link href={seitenUrl(solar.slug)} className={TEXTLINK}>
+                      {solar.titel}
+                    </Link>
+                  </>
+                )}
+              </p>
+            </Frage>
+
+            <Frage frage={`Wo bekomme ich in ${seite.name} eine Energieberatung?`}>
+              {beratung.length > 0 ? (
+                <p>
+                  Vor Ort zum Beispiel bei {beratung.map((b) => b.name).join(", ")}. Für den
+                  BAFA-Zuschuss muss die Beraterin oder der Berater in der
+                  Energieeffizienz-Expertenliste der dena geführt sein.
+                </p>
+              ) : (
+                <p>
+                  Für den BAFA-Zuschuss muss die Beraterin oder der Berater in der
+                  Energieeffizienz-Expertenliste der dena unter „Wohngebäude“ geführt sein, und
+                  eine Begehung vor Ort ist Pflicht.
+                  {isfp && (
+                    <>
+                      {" "}
+                      Was die Beratung bringt:{" "}
+                      <Link href={seitenUrl(isfp.slug)} className={TEXTLINK}>
+                        {isfp.titel}
+                      </Link>
+                    </>
+                  )}
+                </p>
+              )}
+            </Frage>
+          </section>
+        </article>
+
+        <RedaktionsBox />
+      </main>
+
+      <Footer />
+    </>
+  );
+}

@@ -5,9 +5,10 @@ import Foerderrechner from "@/components/foerderrechner/Foerderrechner";
 import { FOERDERRECHNER_OEFFENTLICH, FOERDERRECHNER_URL } from "@/lib/foerderung/sichtbarkeit";
 import { zielSeiten } from "@/lib/foerderung/zielseiten";
 
-const TITEL = "Förderrechner Sanierung NRW: Zuschuss für Heizung und Dämmung";
-const BESCHREIBUNG =
-  "Wie viel Förderung bekommst du für Heizungstausch, Dämmung und Fenster? Unser Rechner schätzt Zuschuss und Steuervorteil in wenigen Fragen, kostenlos und ohne Anmeldung.";
+import { FOERDERRECHNER_META } from "@/lib/seiten";
+
+const TITEL = FOERDERRECHNER_META.titel;
+const BESCHREIBUNG = FOERDERRECHNER_META.beschreibung;
 
 export const metadata: Metadata = {
   title: { absolute: TITEL },

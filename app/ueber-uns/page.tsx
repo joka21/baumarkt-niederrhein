@@ -13,11 +13,12 @@ import {
   VERANTWORTLICH,
 } from "@/lib/redaktion";
 
-const BESCHREIBUNG =
-  "Wer hinter Baumarkt Niederrhein steht: die Redaktion aus Krefeld, verantwortet von Josef Kalenberg. So entstehen unsere Texte zu Förderung, Altbau und energetischer Sanierung.";
+import { UEBER_UNS_META } from "@/lib/seiten";
+
+const BESCHREIBUNG = UEBER_UNS_META.beschreibung;
 
 export const metadata: Metadata = {
-  title: "Über uns",
+  title: UEBER_UNS_META.titel,
   description: BESCHREIBUNG,
   alternates: { canonical: UEBER_UNS_URL },
 };

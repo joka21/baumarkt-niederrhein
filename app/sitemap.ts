@@ -3,6 +3,7 @@ import { artikelFuerSitemap } from "@/lib/artikel";
 import { alleSeiten as altbauSeiten } from "@/lib/altbau";
 import { FOERDERRECHNER_OEFFENTLICH, FOERDERRECHNER_URL } from "@/lib/foerderung/sichtbarkeit";
 import { STAND_DER_REGELN } from "@/lib/foerderung/parameter";
+import { freigegebeneStadtseiten, stadtseitenUrl } from "@/lib/staedte";
 
 const BASE_URL = "https://www.baumarkt-niederrhein.de";
 
@@ -40,6 +41,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...(FOERDERRECHNER_OEFFENTLICH
       ? [{ url: `${BASE_URL}${FOERDERRECHNER_URL}`, lastModified: STAND_DER_REGELN }]
       : []),
+    ...freigegebeneStadtseiten().map((s) => ({
+      url: `${BASE_URL}${stadtseitenUrl(s)}`,
+      lastModified: s.stand,
+    })),
     { url: `${BASE_URL}/ueber-uns`, lastModified: STAND.ueberUns },
     { url: `${BASE_URL}/fuer-anbieter`, lastModified: STAND.fuerBetriebe },
     { url: `${BASE_URL}/impressum`, lastModified: STAND.impressum },
