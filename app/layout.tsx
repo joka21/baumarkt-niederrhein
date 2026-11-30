@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Libre_Franklin, Source_Sans_3 } from "next/font/google";
+import Matomo from "@/components/Matomo";
 import "./globals.css";
 import { BESCHREIBUNG } from "@/lib/redaktion";
 
@@ -52,7 +53,10 @@ export default function RootLayout({
       lang="de"
       className={`${libreFranklin.variable} ${sourceSans.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        {children}
+        <Matomo />
+      </body>
     </html>
   );
 }

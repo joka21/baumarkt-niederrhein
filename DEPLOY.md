@@ -47,3 +47,8 @@ Die Datenbank-Zugangsdaten stehen als `BAUMARKT_MYSQL_*` (Namen siehe
 `.env.example` und `lib/db.ts`) auf dem Server in
 `/html/baumarkt-niederrhein/.env`, lokal in `.env.local`.
 Werte nie committen.
+
+Für Matomo braucht die Server-`.env` zusätzlich `NEXT_PUBLIC_MATOMO_URL`,
+`NEXT_PUBLIC_MATOMO_SITE_ID` und `NEXT_PUBLIC_MATOMO_HOSTS` (Werte siehe
+`.env.example`). Sie werden beim Build fest eingesetzt: Nach einer Änderung
+`deploy.sh` neu laufen lassen. Fehlt eine davon, wird nicht gemessen.

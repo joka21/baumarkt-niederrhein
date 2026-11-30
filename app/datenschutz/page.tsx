@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import MatomoOptOut from "@/components/MatomoOptOut";
 import { KONTAKT_EMAIL } from "@/lib/kontakt";
 
 export const metadata: Metadata = {
@@ -429,6 +430,39 @@ const abschnitte: { id: string; titel: string; inhalt: React.ReactNode }[] = [
         und sicher zu betreiben. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO. Mit Mittwald
         besteht ein Vertrag zur Auftragsverarbeitung. Die Server stehen in Deutschland.
       </p>
+    ),
+  },
+  {
+    id: "matomo",
+    titel: "Webanalyse mit Matomo",
+    inhalt: (
+      <>
+        <p className="mt-3">
+          Wir nutzen die Open-Source-Software Matomo, um zu verstehen, welche Seiten gelesen werden,
+          und unser Angebot zu verbessern. Matomo betreiben wir selbst auf einem Server bei der
+          Mittwald CM Service GmbH &amp; Co. KG in Deutschland. Die Daten werden nicht an Dritte
+          weitergegeben.
+        </p>
+        <p className="mt-4">
+          Für die Messung setzt Matomo auf dieser Website keine Cookies (zur Ausnahme beim
+          Widerspruch siehe unten). Ihre
+          IP-Adresse wird vor der Speicherung um 2 Bytes gekürzt (z. B. 192.168.xxx.xxx), sodass
+          kein Rückschluss auf Sie möglich ist. Erfasst werden die aufgerufenen Seiten, Datum und
+          Uhrzeit, die vorherige Seite, Bildschirmauflösung, Browser und Betriebssystem sowie
+          Klicks auf Links und Downloads. Die Rohdaten werden nach 180 Tagen gelöscht; danach
+          bleiben nur zusammengefasste Statistiken ohne Personenbezug.
+        </p>
+        <p className="mt-4">
+          Rechtsgrundlage ist unser berechtigtes Interesse an einer datensparsamen Reichweitenmessung
+          (Art. 6 Abs. 1 lit. f DSGVO). Sie können der Erfassung jederzeit widersprechen:
+        </p>
+        <MatomoOptOut />
+        <p className="mt-4">
+          Wenn Sie widersprechen, speichert Matomo in Ihrem Browser das Cookie
+          „mtm_consent_removed“, damit Ihr Widerspruch erhalten bleibt. Löschen Sie Ihre Cookies,
+          wird auch der Widerspruch gelöscht und muss erneut erklärt werden.
+        </p>
+      </>
     ),
   },
   {
