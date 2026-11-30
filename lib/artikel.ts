@@ -87,10 +87,16 @@ export async function andereArtikel(slug: string) {
   );
 }
 
-/** Sitemap: Slug und Zeitstempel aller veröffentlichten Artikel. */
+/** Sitemap und llms.txt: Slug, Titel, Beschreibung und Zeitstempel aller veröffentlichten Artikel. */
 export async function artikelFuerSitemap() {
-  const zeilen = await abfrage<Pick<Artikel, "slug" | "veroeffentlicht_am" | "aktualisiert_am">>(
-    "SELECT slug, veroeffentlicht_am, aktualisiert_am FROM artikel WHERE status = ?",
+  const zeilen = await abfrage<
+    Pick<
+      Artikel,
+      "slug" | "titel" | "auszug" | "seo_titel" | "seo_beschreibung" | "veroeffentlicht_am" | "aktualisiert_am"
+    >
+  >(
+    `SELECT slug, titel, auszug, seo_titel, seo_beschreibung, veroeffentlicht_am, aktualisiert_am
+     FROM artikel WHERE status = ? ORDER BY veroeffentlicht_am DESC`,
     [VEROEFFENTLICHT],
   );
   return zeilen.map(mitZeitstempeln);
