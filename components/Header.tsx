@@ -50,7 +50,7 @@ export default function Header() {
       <div className="mx-auto flex w-full max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
         {/* Logo */}
         <Link href="/" className="flex shrink-0 items-center gap-2">
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary-strong text-body-sm font-bold text-surface">
+          <span aria-hidden="true" className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary-strong text-body-sm font-bold text-surface">
             BN
           </span>
           <span className="text-lg font-bold text-text">Baumarkt Niederrhein</span>

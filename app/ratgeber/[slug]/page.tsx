@@ -6,8 +6,9 @@ import { andereArtikel, artikelNachSlug, artikelSlugs } from "@/lib/artikel";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import RedaktionsBox from "@/components/RedaktionsBox";
+import StandDatum from "@/components/StandDatum";
 import Markdown from "@/components/Markdown";
-import { autorenSchema, BASE_URL, REDAKTION_NAME, UEBER_UNS_URL } from "@/lib/redaktion";
+import { AUTOR_NAME, autorenSchema, BASE_URL, REDAKTION_NAME, UEBER_UNS_URL } from "@/lib/redaktion";
 
 const datumFormat = new Intl.DateTimeFormat("de-DE", { dateStyle: "long" });
 
@@ -27,6 +28,11 @@ export async function generateStaticParams() {
 
 const ladeArtikel = artikelNachSlug;
 
+/** Stand eines Artikels: letzte Änderung, sonst Veröffentlichung. Quelle für Meta-Tag, Schema und Anzeige. */
+function standVon(artikel: { aktualisiert_am: string | null; veroeffentlicht_am: string | null }) {
+  return artikel.aktualisiert_am ?? artikel.veroeffentlicht_am;
+}
+
 export async function generateMetadata({
   params,
 }: {
@@ -39,6 +45,7 @@ export async function generateMetadata({
   // seo_titel (max. 60 Zeichen) wird ohne Suffix verwendet.
   const titel = artikel.seo_titel || artikel.titel;
   const beschreibung = artikel.seo_beschreibung || artikel.auszug || undefined;
+  const stand = standVon(artikel);
 
   return {
     title: artikel.seo_titel ? { absolute: artikel.seo_titel } : artikel.titel,
@@ -54,8 +61,8 @@ export async function generateMetadata({
       // explizit setzen, sonst greift der siteweite Fallback nicht
       images: artikel.cover_url ? [artikel.cover_url] : ["/opengraph-image"],
       ...(artikel.veroeffentlicht_am ? { publishedTime: artikel.veroeffentlicht_am } : {}),
-      ...(artikel.aktualisiert_am ? { modifiedTime: artikel.aktualisiert_am } : {}),
-      authors: [REDAKTION_NAME],
+      ...(stand ? { modifiedTime: stand } : {}),
+      authors: [AUTOR_NAME],
     },
   };
 }
@@ -70,7 +77,7 @@ export default async function ArtikelSeite({
   if (!artikel) notFound();
 
   const veroeffentlicht = formatDatum(artikel.veroeffentlicht_am);
-  const aktualisiert = formatDatum(artikel.aktualisiert_am);
+  const stand = standVon(artikel);
   // Bis zu drei verwandte Artikel: gleiches Gewerk zuerst.
   const andereData = await andereArtikel(slug);
   const verwandt = andereData
@@ -94,7 +101,7 @@ export default async function ArtikelSeite({
     image: articleImage,
     inLanguage: "de-DE",
     isPartOf: { "@id": `${BASE_URL}/#website` },
-    // Autor und Herausgeber ist die Redaktion, verantwortlich die Person dahinter.
+    // Autor ist Josef Kalenberg, Herausgeber die Organisation Baumarkt Niederrhein.
     ...autorenSchema,
     ...((artikel.seo_beschreibung || artikel.auszug)
       ? { description: artikel.seo_beschreibung || artikel.auszug }
@@ -102,9 +109,7 @@ export default async function ArtikelSeite({
     ...(artikel.veroeffentlicht_am
       ? { datePublished: artikel.veroeffentlicht_am }
       : {}),
-    ...(artikel.aktualisiert_am
-      ? { dateModified: artikel.aktualisiert_am }
-      : {}),
+    ...(stand ? { dateModified: stand } : {}),
   };
 
   const breadcrumb = {
@@ -175,7 +180,10 @@ export default async function ArtikelSeite({
             {artikel.titel}
           </h1>
 
-          <p className="mt-3 text-body-sm text-text-muted-strong">
+          {/* Gleiche Quelle wie article:modified_time und dateModified */}
+          <StandDatum datum={stand} />
+
+          <p className="mt-1 text-body-sm text-text-muted-strong">
             <Link href={UEBER_UNS_URL} className="transition-colors hover:text-primary-strong">
               {REDAKTION_NAME}
             </Link>
@@ -183,12 +191,6 @@ export default async function ArtikelSeite({
               <>
                 {" · Veröffentlicht am "}
                 <time dateTime={artikel.veroeffentlicht_am}>{veroeffentlicht}</time>
-              </>
-            )}
-            {aktualisiert && artikel.aktualisiert_am && aktualisiert !== veroeffentlicht && (
-              <>
-                {" · Aktualisiert am "}
-                <time dateTime={artikel.aktualisiert_am}>{aktualisiert}</time>
               </>
             )}
           </p>

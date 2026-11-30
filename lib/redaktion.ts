@@ -15,7 +15,7 @@ export const VERANTWORTLICH = {
 export const SLOGAN = "Energetisch sanieren am Niederrhein: Förderung, Reihenfolge und Kosten, verständlich erklärt.";
 
 export const BESCHREIBUNG =
-  "Energetisch sanieren am Niederrhein: Förderrechner für Heizung, Dämmung und Fenster, Altbau-Ratgeber mit Reihenfolge und Kosten und die Baumärkte in deiner Stadt.";
+  "Energetisch sanieren am Niederrhein: kostenloser Förderrechner für Heizung, Dämmung und Fenster plus Altbau-Ratgeber zu Reihenfolge und Kosten.";
 
 const PERSON_ID = `${BASE_URL}${UEBER_UNS_URL}#josef-kalenberg`;
 const ORGANISATION_ID = `${BASE_URL}/#organization`;
@@ -41,12 +41,14 @@ export const organisationSchema = {
   founder: { "@id": PERSON_ID },
 };
 
+/** Autor für article:author (Open Graph), gleich wie im Schema und in der RedaktionsBox. */
+export const AUTOR_NAME = VERANTWORTLICH.name;
+
 /**
- * Autorenangaben für Artikel-Schemas: Autor und Herausgeber ist die Redaktion,
- * redaktionell verantwortlich (editor) die echte Person.
+ * Autorenangaben für Artikel-Schemas: Autor ist die verantwortliche Person,
+ * Herausgeber die Organisation Baumarkt Niederrhein.
  */
 export const autorenSchema = {
-  author: organisationSchema,
+  author: personSchema,
   publisher: organisationSchema,
-  editor: personSchema,
 };

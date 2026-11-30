@@ -34,6 +34,11 @@ export const metadata: Metadata = {
     title: TITEL,
     description: BESCHREIBUNG,
   },
+  twitter: {
+    card: "summary_large_image",
+    title: TITEL,
+    description: BESCHREIBUNG,
+  },
 };
 
 // Themen der energetischen Sanierung, in der Reihenfolge, in der sie meist anstehen.

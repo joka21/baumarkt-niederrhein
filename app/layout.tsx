@@ -41,6 +41,15 @@ export const metadata: Metadata = {
     description: BESCHREIBUNG,
     // TODO Block D: Standard-OG-Bild (opengraph-image) ergänzen
   },
+  twitter: {
+    card: "summary_large_image",
+    title: "Baumarkt Niederrhein: Energetisch sanieren am Niederrhein",
+    description: BESCHREIBUNG,
+  },
+  // Google Search Console: Code aus der Umgebungsvariable, wird beim Build eingesetzt.
+  ...(process.env.NEXT_PUBLIC_GSC_VERIFICATION?.trim()
+    ? { verification: { google: process.env.NEXT_PUBLIC_GSC_VERIFICATION.trim() } }
+    : {}),
 };
 
 export default function RootLayout({

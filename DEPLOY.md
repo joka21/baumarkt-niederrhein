@@ -52,3 +52,7 @@ Für Matomo braucht die Server-`.env` zusätzlich `NEXT_PUBLIC_MATOMO_URL`,
 `NEXT_PUBLIC_MATOMO_SITE_ID` und `NEXT_PUBLIC_MATOMO_HOSTS` (Werte siehe
 `.env.example`). Sie werden beim Build fest eingesetzt: Nach einer Änderung
 `deploy.sh` neu laufen lassen. Fehlt eine davon, wird nicht gemessen.
+
+Für die Google Search Console kommt `NEXT_PUBLIC_GSC_VERIFICATION` dazu: nur
+der Code aus dem HTML-Tag `<meta name="google-site-verification" content="…">`.
+Auch er wird beim Build eingesetzt, danach also `deploy.sh` laufen lassen.

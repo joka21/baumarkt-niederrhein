@@ -2,6 +2,7 @@ import Link from "next/link";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import RedaktionsBox from "@/components/RedaktionsBox";
+import StandDatum from "@/components/StandDatum";
 import { autorenSchema, BASE_URL } from "@/lib/redaktion";
 import {
   ALTBAU_BASIS,
@@ -44,7 +45,7 @@ function jsonLd(seite: Seite, pfad: Kruemel[]) {
     description: seite.seoBeschreibung,
     inLanguage: "de-DE",
     isPartOf: { "@id": `${BASE_URL}/#website` },
-    // Autor und Herausgeber ist die Redaktion, verantwortlich die Person dahinter.
+    // Autor ist Josef Kalenberg, Herausgeber die Organisation Baumarkt Niederrhein.
     ...autorenSchema,
     dateModified: seite.stand,
   };
@@ -115,6 +116,8 @@ export default function AltbauSeite({
 
         <article>
           <h1 className="text-text">{seite.titel}</h1>
+          {/* Gleiche Quelle wie article:modified_time und dateModified */}
+          <StandDatum datum={seite.stand} />
           <div className="mt-6">{children}</div>
         </article>
 

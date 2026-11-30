@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import type { Metadata } from "next";
 import { FOERDERRECHNER_OEFFENTLICH } from "@/lib/foerderung/sichtbarkeit";
+import { AUTOR_NAME } from "@/lib/redaktion";
 
 // Bereich "Altbau sanieren": Inhalte liegen als Markdown in content/altbau-sanieren
 // (Quelle: docs/altbau_texte_2026_v2.md) und werden beim Build gelesen.
@@ -177,7 +178,7 @@ export function altbauMetadata(seite: AltbauSeite): Metadata {
       // explizit setzen, sonst greift der siteweite Fallback nicht
       images: ["/opengraph-image"],
       modifiedTime: seite.stand,
-      authors: ["Baumarkt Niederrhein"],
+      authors: [AUTOR_NAME],
     },
   };
 }
