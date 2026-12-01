@@ -9,6 +9,7 @@ import { FOERDERRECHNER_OEFFENTLICH, FOERDERRECHNER_URL } from "@/lib/foerderung
 import { BASE_URL } from "@/lib/redaktion";
 import { FOERDERRECHNER_META } from "@/lib/seiten";
 import {
+  fachmaerkteNachKategorie,
   maerkteNachStadtteil,
   nurGeprueft,
   SCHEMA_TAG,
@@ -16,7 +17,12 @@ import {
   stadtteilAnker,
   tageText,
 } from "@/lib/staedte";
-import type { Baumarkt, Stadtseite } from "@/lib/staedte/typen";
+import type {
+  Baumarkt,
+  FachmarktKategorie,
+  Oeffnungszeit,
+  Stadtseite,
+} from "@/lib/staedte/typen";
 
 const TEXTLINK = "text-primary-strong underline underline-offset-2 hover:opacity-80";
 const ABSCHNITT = "mt-12 border-t border-stroke pt-8";
@@ -49,8 +55,66 @@ function marktAnker(markt: Baumarkt, index: number): string {
   return `markt-${index + 1}`;
 }
 
-function adresse(markt: Baumarkt): string {
+function adresse(markt: Pick<Baumarkt, "strasse" | "plz" | "ort">): string {
   return `${markt.strasse}, ${markt.plz} ${markt.ort}`;
+}
+
+function Zeiten({ zeiten }: { zeiten: Oeffnungszeit[] }) {
+  return zeiten.map((o) => (
+    <span key={`${o.tage.join()}-${o.von}`} className="block">
+      {tageText(o.tage)} {o.von}–{o.bis} Uhr
+    </span>
+  ));
+}
+
+/** Kachel für einen Baumarkt oder Fachmarkt im Stadtgebiet. */
+function MarktKarte({ markt, id }: { markt: Baumarkt & { hinweis?: string }; id: string }) {
+  return (
+    <li id={id} className="scroll-mt-24 rounded-2xl border border-stroke p-6">
+      <h3 className="text-h5">{markt.name}</h3>
+      <dl className="mt-3 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-body-sm">
+        <dt className="text-text-muted-strong">Adresse</dt>
+        <dd>{adresse(markt)}</dd>
+        <dt className="text-text-muted-strong">Stadtteil</dt>
+        <dd>{markt.stadtteil}</dd>
+        <dt className="text-text-muted-strong">Geöffnet</dt>
+        <dd>
+          <Zeiten zeiten={markt.oeffnungszeiten} />
+          {markt.hinweis && <span className="block">{markt.hinweis}</span>}
+        </dd>
+        <dt className="text-text-muted-strong">Sortiment</dt>
+        <dd>{markt.sortiment}</dd>
+        {markt.telefon && (
+          <>
+            <dt className="text-text-muted-strong">Telefon</dt>
+            <dd>{markt.telefon}</dd>
+          </>
+        )}
+      </dl>
+      <a href={markt.website} rel="noopener" className={`mt-3 inline-block text-body-sm ${TEXTLINK}`}>
+        Website von {markt.name}
+      </a>
+    </li>
+  );
+}
+
+// Wie die Kategorien in Fließtext heißen ("Wo finde ich in Krefeld …?").
+const KATEGORIE_IM_SATZ: Record<FachmarktKategorie, string> = {
+  Baustoffe: "Baustoffe",
+  Holz: "Holz",
+  Fliesen: "Fliesen",
+  Bad: "eine Badausstellung",
+  "Boden & Renovierung": "Boden- und Renovierungsbedarf",
+  Farben: "Farben",
+};
+
+/** "a", "a oder b", "a, b oder c" */
+function aufzaehlung(teile: string[], wort: "und" | "oder"): string {
+  return teile.length < 2 ? (teile[0] ?? "") : `${teile.slice(0, -1).join(", ")} ${wort} ${teile.at(-1)}`;
+}
+
+function fachmarktAnker(index: number): string {
+  return `fachmarkt-${index + 1}`;
 }
 
 // Strukturierte Daten: Brotkrumen und, sobald es geprüfte Märkte gibt, eine Liste von HardwareStores.
@@ -117,6 +181,12 @@ export default function StadtSeite({ seite }: { seite: Stadtseite }) {
   const beratung = nurGeprueft(seite.energieberatung);
   const stadtteile = maerkteNachStadtteil(maerkte);
   const anker = new Map(maerkte.map((m, i) => [m, marktAnker(m, i)]));
+  const fachmaerkte = nurGeprueft(seite.fachmaerkte);
+  const fachKategorien = fachmaerkteNachKategorie(fachmaerkte);
+  const fachAnker = new Map(
+    fachKategorien.flatMap(([, liste]) => liste).map((f, i) => [f, fachmarktAnker(i)])
+  );
+  const umland = nurGeprueft(seite.umland);
   const ratgeber = ratgeberLinks();
   const solar = ladeSeite("solarpflicht-nrw");
   const heizung = ladeSeite("heizungsfoerderung-kfw-458");
@@ -179,42 +249,7 @@ export default function StadtSeite({ seite }: { seite: Stadtseite }) {
             ) : (
               <ul className="mt-6 space-y-4">
                 {maerkte.map((m) => (
-                  <li
-                    key={anker.get(m)}
-                    id={anker.get(m)}
-                    className="scroll-mt-24 rounded-2xl border border-stroke p-6"
-                  >
-                    <h3 className="text-h5">{m.name}</h3>
-                    <dl className="mt-3 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-body-sm">
-                      <dt className="text-text-muted-strong">Adresse</dt>
-                      <dd>{adresse(m)}</dd>
-                      <dt className="text-text-muted-strong">Stadtteil</dt>
-                      <dd>{m.stadtteil}</dd>
-                      <dt className="text-text-muted-strong">Geöffnet</dt>
-                      <dd>
-                        {m.oeffnungszeiten.map((o) => (
-                          <span key={`${o.tage.join()}-${o.von}`} className="block">
-                            {tageText(o.tage)} {o.von}–{o.bis} Uhr
-                          </span>
-                        ))}
-                      </dd>
-                      <dt className="text-text-muted-strong">Sortiment</dt>
-                      <dd>{m.sortiment}</dd>
-                      {m.telefon && (
-                        <>
-                          <dt className="text-text-muted-strong">Telefon</dt>
-                          <dd>{m.telefon}</dd>
-                        </>
-                      )}
-                    </dl>
-                    <a
-                      href={m.website}
-                      rel="noopener"
-                      className={`mt-3 inline-block text-body-sm ${TEXTLINK}`}
-                    >
-                      Website von {m.name}
-                    </a>
-                  </li>
+                  <MarktKarte key={anker.get(m)} markt={m} id={anker.get(m)!} />
                 ))}
               </ul>
             )}
@@ -253,6 +288,50 @@ export default function StadtSeite({ seite }: { seite: Stadtseite }) {
                   </ul>
                 </div>
               ))}
+            </section>
+          )}
+
+          {/* c2) Fachmärkte im Stadtgebiet, nach Kategorie. Nicht in FAQ-Baumarktliste und JSON-LD. */}
+          {fachmaerkte.length > 0 && (
+            <section aria-labelledby="fachmaerkte-titel" className={ABSCHNITT}>
+              <h2 id="fachmaerkte-titel">Fachmärkte in {seite.name}</h2>
+              <p className="mt-4">
+                Fachhandel in {seite.name}, nach Sortiment geordnet. Wir tragen nur Fachmärkte ein,
+                deren Adresse und Öffnungszeiten wir geprüft haben.
+              </p>
+              {fachKategorien.map(([kategorie, liste]) => (
+                <div key={kategorie} className="mt-6">
+                  <h3 className="text-h5">{kategorie}</h3>
+                  <ul className="mt-4 space-y-4">
+                    {liste.map((f) => (
+                      <MarktKarte key={fachAnker.get(f)} markt={f} id={fachAnker.get(f)!} />
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </section>
+          )}
+
+          {/* c3) Baumärkte im Umland: Ketten ohne Markt im Stadtgebiet */}
+          {umland.length > 0 && (
+            <section aria-labelledby="umland-titel" className={ABSCHNITT}>
+              <h2 id="umland-titel">Baumärkte im Umland</h2>
+              <p className="mt-4">
+                Diese Ketten haben keinen Markt in {seite.name}, aber in Nachbarstädten:
+              </p>
+              <ul className="mt-4 space-y-3">
+                {umland.map((u) => (
+                  <li key={u.website}>
+                    <a href={u.website} rel="noopener" className={`font-bold ${TEXTLINK}`}>
+                      {u.name}
+                    </a>
+                    <span className="block text-body-sm">{adresse(u)}</span>
+                    <span className="block text-body-sm">
+                      <Zeiten zeiten={u.oeffnungszeiten} />
+                    </span>
+                  </li>
+                ))}
+              </ul>
             </section>
           )}
 
@@ -334,6 +413,32 @@ export default function StadtSeite({ seite }: { seite: Stadtseite }) {
                   ))}
                   . Adressen und Öffnungszeiten findest du oben.
                 </p>
+              </Frage>
+            )}
+
+            {/* Frage und Antwort nur aus den geprüften Fachmärkten */}
+            {fachKategorien.length > 0 && (
+              <Frage
+                frage={`Wo finde ich in ${seite.name} ${aufzaehlung(
+                  fachKategorien.map(([k]) => KATEGORIE_IM_SATZ[k]),
+                  "oder"
+                )}?`}
+              >
+                {fachKategorien.map(([kategorie, liste]) => (
+                  <p key={kategorie} className="mt-2 first:mt-0">
+                    {fachKategorien.length > 1 && `${kategorie}: `}
+                    {liste.map((f, i) => (
+                      <span key={fachAnker.get(f)}>
+                        {i > 0 && (i === liste.length - 1 ? " und " : ", ")}
+                        <a href={`#${fachAnker.get(f)}`} className={TEXTLINK}>
+                          {f.name}
+                        </a>{" "}
+                        ({f.stadtteil})
+                      </span>
+                    ))}
+                    .
+                  </p>
+                ))}
               </Frage>
             )}
 

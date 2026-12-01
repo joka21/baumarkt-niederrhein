@@ -34,6 +34,34 @@ export type Baumarkt = {
   quelle?: string;
 };
 
+/** Kategorien der Fachmärkte, zugleich Überschriften auf der Stadtseite. */
+export type FachmarktKategorie =
+  | "Baustoffe"
+  | "Fliesen"
+  | "Bad"
+  | "Boden & Renovierung"
+  | "Holz"
+  | "Farben";
+
+/**
+ * Fachmarkt im Stadtgebiet (Fliesen, Bad, Baustoffe …). Eigener Abschnitt auf der Seite,
+ * nicht in der Baumarkt-Liste, der FAQ „Welche Baumärkte …“ oder dem JSON-LD.
+ */
+export type Fachmarkt = Baumarkt & {
+  kategorie: FachmarktKategorie;
+  /** Zusatz wie „Samstag nach Vereinbarung“, erscheint unter den Öffnungszeiten. */
+  hinweis?: string;
+};
+
+/**
+ * Baumarkt einer Kette, die im Stadtgebiet keinen Markt hat. Die Nachbarstadt steht in
+ * "ort". Keine Entfernungen angeben. Sortiment optional, weil die Seite das Umland nur
+ * kurz zeigt.
+ */
+export type UmlandMarkt = Omit<Baumarkt, "stadtteil" | "sortiment"> & {
+  sortiment?: string;
+};
+
 export type Foerderprogramm = {
   geprueft: boolean;
   titel: string;
@@ -78,6 +106,10 @@ export type Stadtseite = {
   bild: string;
   bildAlt: string;
   maerkte: Baumarkt[];
+  /** Fachmärkte im Stadtgebiet, eigener Abschnitt nach „Baumärkte nach Stadtteil“. */
+  fachmaerkte: Fachmarkt[];
+  /** Baumärkte in Nachbarstädten, eigener kurzer Abschnitt. */
+  umland: UmlandMarkt[];
   foerderprogramme: Foerderprogramm[];
   energieberatung: Energieberatung[];
 };

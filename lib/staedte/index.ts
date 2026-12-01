@@ -1,4 +1,11 @@
-import type { Baumarkt, Stadtseite, Wochentag } from "@/lib/staedte/typen";
+import type {
+  Baumarkt,
+  Fachmarkt,
+  FachmarktKategorie,
+  Stadtseite,
+  Wochentag,
+} from "@/lib/staedte/typen";
+import { krefeld } from "@/lib/staedte/krefeld";
 import { moenchengladbach } from "@/lib/staedte/moenchengladbach";
 
 // Städte mit Baumarkt-Übersicht. Eine Stadt erscheint erst auf der Seite,
@@ -29,7 +36,7 @@ export function getLiveStaedte(): Stadt[] {
 // Neue Stadt: Datei nach dem Muster von moenchengladbach.ts anlegen und hier eintragen.
 // Die Liste STAEDTE oben (Startseite, Menü) ist davon unabhängig.
 
-export const STADTSEITEN: Stadtseite[] = [moenchengladbach];
+export const STADTSEITEN: Stadtseite[] = [moenchengladbach, krefeld];
 
 export function stadtseiteNachPfad(pfad: string): Stadtseite | null {
   return STADTSEITEN.find((s) => s.pfad === pfad) ?? null;
@@ -71,7 +78,27 @@ export function maerkteNachStadtteil(maerkte: Baumarkt[]): [string, Baumarkt[]][
   return [...gruppen.entries()].sort(([a], [b]) => a.localeCompare(b, "de"));
 }
 
-const WOCHE: Wochentag[] = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"];
+/** Reihenfolge der Kategorien auf der Seite. */
+const KATEGORIEN: FachmarktKategorie[] = [
+  "Baustoffe",
+  "Holz",
+  "Fliesen",
+  "Bad",
+  "Boden & Renovierung",
+  "Farben",
+];
+
+/** Fachmärkte nach Kategorie, in fester Reihenfolge, nur Kategorien mit Einträgen. */
+export function fachmaerkteNachKategorie(
+  fachmaerkte: Fachmarkt[]
+): [FachmarktKategorie, Fachmarkt[]][] {
+  return KATEGORIEN.map((k): [FachmarktKategorie, Fachmarkt[]] => [
+    k,
+    fachmaerkte.filter((f) => f.kategorie === k),
+  ]).filter(([, liste]) => liste.length > 0);
+}
+
+const WOCHE: Wochentag[] =["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"];
 
 export const SCHEMA_TAG: Record<Wochentag, string> = {
   Mo: "Monday",

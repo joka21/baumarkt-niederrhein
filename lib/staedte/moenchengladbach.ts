@@ -69,6 +69,8 @@ export const moenchengladbach: Stadtseite = {
   bildAlt:
     "Gezeichnetes Klinkerhaus mit Gerüst und Solaranlage auf dem Dach, davor ein Paar mit einem Bauplan",
   maerkte,
+  fachmaerkte: [],
+  umland: [],
   foerderprogramme,
   energieberatung,
 };
