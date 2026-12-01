@@ -25,6 +25,10 @@ import type {
 } from "@/lib/staedte/typen";
 
 const TEXTLINK = "text-primary-strong underline underline-offset-2 hover:opacity-80";
+
+// Solaranlagen-Verordnung NRW, Quelle für den Stichtag der Solarpflicht (FAQ).
+const SAN_VO_NRW =
+  "https://recht.nrw.de/lrgv/rechtsverordnung/19062024-verordnung-zur-umsetzung-der-solaranlagen-pflicht-nach-ss-42a-und-ss/";
 const ABSCHNITT = "mt-12 border-t border-stroke pt-8";
 
 // Bestehende Ratgeber, auf die jede Stadtseite verweist (Titel aus den Markdown-Dateien).
@@ -499,13 +503,17 @@ export default function StadtSeite({ seite }: { seite: Stadtseite }) {
             </Frage>
 
             <Frage frage={`Muss ich in ${seite.name} bei einer Dachsanierung Solar einbauen?`}>
-              {/* Wortlaut nach content/altbau-sanieren/solarpflicht-nrw.md */}
+              {/* Wortlaut nach content/altbau-sanieren/solarpflicht-nrw.md, Stichtag nach SAN-VO NRW */}
               <p>
-                Bei einer vollständigen Erneuerung der Dachhaut eines Bestandsgebäudes besteht in
-                NRW grundsätzlich eine Solarpflicht, wenn die gesetzlich festgelegten
-                Voraussetzungen erfüllt sind. Die Pflicht für vollständige Dachsanierungen greift
-                grundsätzlich bei Baubeginn ab dem 1. Januar 2026. Für Neubauten gelten eigene,
-                bereits früher eingeführte Stichtage.
+                In NRW gilt seit 2026 bei vollständiger Erneuerung der Dachhaut eines
+                Bestandsgebäudes grundsätzlich eine Solarpflicht, wenn die gesetzlich festgelegten
+                Voraussetzungen erfüllt sind. Die Solaranlagen-Verordnung NRW gilt für „Gebäude,
+                bei denen die vollständige Erneuerung der Dachhaut nach dem 1. Januar 2026 begonnen
+                wird“ (
+                <a href={SAN_VO_NRW} rel="noopener" className={TEXTLINK}>
+                  recht.nrw.de
+                </a>
+                ). Für Neubauten gelten eigene, bereits früher eingeführte Stichtage.
                 {solar && (
                   <>
                     {" "}

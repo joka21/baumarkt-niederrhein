@@ -3,7 +3,7 @@ slug: solarpflicht-nrw
 titel: "Muss ich bei einer Dachsanierung in NRW Solar aufs Dach bauen?"
 seoTitel: "Solarpflicht NRW 2026: Was gilt bei Dachsanierung?"
 seoBeschreibung: "Wann wird eine PV-Anlage beim alten Haus Pflicht? Dachhaut, 30 % Nettodachfläche, 3 kWp für kleine Wohnhäuser und mögliche Ausnahmen erklärt."
-stand: "2026-11-29"
+stand: "2026-12-01"
 reihenfolge: 7
 bild: "/bilder/dachsanierung-solarpflicht-nrw.webp"
 bildAlt: "Dachdecker decken das Dach eines Backsteinhauses neu, daneben liegen Solarmodule bereit, im Hintergrund eine Windmühle"
@@ -14,7 +14,7 @@ Die kurze Antwort: **Bei einer vollständigen Erneuerung der Dachhaut eines Best
 
 ## Seit wann gilt das?
 
-Die Pflicht für vollständige Dachsanierungen greift grundsätzlich bei Baubeginn **ab dem 1. Januar 2026**. Eine Reparatur an einzelnen Dachflächen ist nicht automatisch dasselbe wie eine vollständige Erneuerung der Dachhaut. Zur Dachhaut gehören unter anderem Eindeckung oder Abdichtung.
+Die Pflicht gilt **seit 2026 bei vollständiger Erneuerung der Dachhaut**. Die Solaranlagen-Verordnung NRW nennt dafür „Gebäude, bei denen die vollständige Erneuerung der Dachhaut nach dem 1. Januar 2026 begonnen wird“ ([Solaranlagen-Verordnung NRW auf recht.nrw.de](https://recht.nrw.de/lrgv/rechtsverordnung/19062024-verordnung-zur-umsetzung-der-solaranlagen-pflicht-nach-ss-42a-und-ss/)). Eine Reparatur an einzelnen Dachflächen ist nicht automatisch dasselbe wie eine vollständige Erneuerung der Dachhaut. Zur Dachhaut gehören unter anderem Eindeckung oder Abdichtung.
 
 Für Neubauten gelten eigene, bereits früher eingeführte Stichtage. Diese Seite beschäftigt sich mit bestehenden Wohnhäusern.
 
@@ -50,7 +50,7 @@ Wie alt ist die Dachkonstruktion? Ist die Statik geeignet? Gibt es Verschattung?
 
 Wenn du Dach, Dämmung und PV zusammen angehen willst, kläre den rechtlichen Teil vor der Dachbeauftragung. Wie Dach, Fenster und Solar zusammen geplant werden, zeigt [Etappe 3 unseres Sanierungsprojekts](/altbau-sanieren/unser-projekt/etappe-3).
 
-**Stand und Quellen: 27.10.2026**  
+**Stand und Quellen: 01.12.2026**  
 - [Land NRW – BauO NRW 2018, § 42a (Fassung gültig ab 01.09.2026)](https://recht.nrw.de/lrgv/gesetz/01092026-landesbauordnung-2018-bauo-nrw-2018/)  
 - [Land NRW – Solaranlagen-Verordnung (SAN-VO NRW) vom 6. Juni 2024, § 4 Abs. 2](https://recht.nrw.de/gvnrw/2024-s332/)  
 - [Verbraucherzentrale NRW – Solarpflicht](https://www.verbraucherzentrale.nrw/wissen/energie/erneuerbare-energien/solarpflicht-in-nrw-wann-photovoltaik-aufs-dach-muss-122177)

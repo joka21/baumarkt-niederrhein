@@ -20,12 +20,6 @@ export type ZielSeite = { slug: string; titel: string; url: string };
 
 type Daten = Extract<ErgebnisDaten, { art: "ergebnis" }>;
 
-function langesDatum(iso: string): string {
-  return new Intl.DateTimeFormat("de-DE", { day: "numeric", month: "long", year: "numeric" }).format(
-    new Date(`${iso}T12:00:00`)
-  );
-}
-
 /** Pflichthinweis, immer sichtbar und nicht einklappbar. */
 export function Pflichthinweis({ stand }: { stand: string }) {
   return (
@@ -267,8 +261,9 @@ function Hinweise({ daten }: { daten: Daten }) {
       key: "h3",
       inhalt: (
         <>
-          <strong>Solarpflicht:</strong> Wer in NRW die Dachhaut komplett erneuert, muss seit{" "}
-          {langesDatum(solar.abDatum)} eine Solaranlage einbauen. Verlangt sind{" "}
+          {/* Formulierung wie auf den anderen Seiten: "seit <Jahr> bei vollständiger Erneuerung der Dachhaut" */}
+          <strong>Solarpflicht:</strong> In NRW gilt seit {solar.abDatum.slice(0, 4)} bei
+          vollständiger Erneuerung der Dachhaut eine Pflicht zur Solaranlage. Verlangt sind{" "}
           {prozent(solar.flaecheProzent)} der geeigneten Dachfläche oder pauschal{" "}
           {String(solar.pauschalKwp).replace(".", ",")}&nbsp;kWp beim Ein- und
           Zweifamilienhaus. Es gibt Ausnahmen. Das ist keine Förderung, sondern zusätzliche
