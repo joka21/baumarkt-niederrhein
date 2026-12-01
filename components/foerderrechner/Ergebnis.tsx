@@ -332,10 +332,12 @@ function Hinweise({ daten }: { daten: Daten }) {
       key: "waermepumpe",
       inhalt: (
         <>
-          Im {wp.zeitraum} soll sich die Förderung für Wärmepumpen ändern:{" "}
-          {prozent(wp.grundfoerderung)} Grundförderung für alle, dazu{" "}
-          {prozent(wp.wertschoepfungsbonus)} Bonus für Geräte aus der EU. Ein Datum steht noch
-          nicht fest. Bis dahin rechnen wir mit {prozent(grundHeute)}.
+          Für Wärmepumpen ist ein Wertschöpfungsbonus geplant. Die KfW hatte ihn für das{" "}
+          {wp.zeitraum} angekündigt; laut aktuellem Umsetzungskonzept des
+          Bundeswirtschaftsministeriums soll er zum {wp.geplanterStart} starten. Beschlossen ist
+          das noch nicht. Dann sinkt die Grundförderung für Wärmepumpen auf{" "}
+          {prozent(wp.grundfoerderung)}, Geräte aus der EU und gleichgestellten Märkten erhalten{" "}
+          {prozent(wp.wertschoepfungsbonus)} Bonus. Bis dahin rechnen wir mit {prozent(grundHeute)}.
         </>
       ),
     });

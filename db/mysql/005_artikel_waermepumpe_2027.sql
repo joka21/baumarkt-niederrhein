@@ -39,10 +39,10 @@ Entscheidend ist das Datum deines Antrags, nicht das Datum des Einbaus.
 
 ## Was ab Juli 2027 geplant ist
 
-Hier ist noch nichts beschlossen. Die KfW hatte zuerst das erste Quartal 2027 genannt. Nach einem Entwurf des Bundeswirtschaftsministeriums vom 18. November 2026 soll es so kommen:
+Für Wärmepumpen ist ein **Wertschöpfungsbonus** geplant. Die KfW hatte ihn für das erste Quartal 2027 angekündigt; laut aktuellem Umsetzungskonzept des Bundeswirtschaftsministeriums soll er zum **1. Juli 2027** starten. Beschlossen ist das noch nicht. Dann sinkt die Grundförderung für Wärmepumpen auf **15 Prozent**, Geräte aus der EU und gleichgestellten Märkten erhalten **15 Prozent Bonus**.
 
-- Ab dem **1. Juli 2027** sinkt die Grundförderung für Wärmepumpen von 30 auf **15 Prozent**.
-- Dafür gibt es einen **Wertschöpfungsbonus von 15 Prozent**, wenn die Wärmepumpe ihren Ursprung in der EU hat. Als gleichwertig zählen laut Entwurf auch rund 85 Länder mit Freihandelsabkommen oder Zollunion, etwa die Schweiz, Großbritannien, die Türkei, Japan und Südkorea. China, Indien und die USA gehören nicht dazu.
+- **Noch ein Entwurf:** Das Ministerium hat die Regelung am 18. November 2026 als Entwurf zur Konsultation gestellt; eine endgültige Fassung steht noch aus.
+- **Gleichgestellte Märkte** sind laut Entwurf die Länder der Zollunion und Länder und Gebiete mit Freihandelsabkommen mit der EU. Die Liste im Entwurf nennt 85, darunter Schweiz, Vereinigtes Königreich, Türkei, Japan und „Korea, Republik“. Der Entwurf nennt diese Liste ausdrücklich unverbindlich; die verbindliche Liste soll mit der Regelung veröffentlicht werden.
 - Den Nachweis über die Herkunft liefert der Hersteller.
 
 Für Geräte mit passender Herkunft bleibt die Grundförderung damit bei 30 Prozent. Für alle anderen halbiert sie sich. Die endgültige Fassung wird für Januar 2027 erwartet.
@@ -110,3 +110,4 @@ Alle Förderangaben ohne Gewähr. Maßgeblich sind die Merkblätter der KfW am T
 -- Veröffentlichen:
 -- UPDATE artikel SET status = 'veroeffentlicht', veroeffentlicht_am = UTC_TIMESTAMP(6), aktualisiert_am = UTC_TIMESTAMP(6)
 -- WHERE slug = 'waermepumpe-2027-kosten-foerderung';
+-- Veröffentlichung live ausgeführt am 01.12.2026, 11:35:55 UTC

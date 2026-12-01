@@ -164,14 +164,18 @@ export const SOLARPFLICHT = {
 // fragt die Art der neuen Heizung bisher nicht ab) – erst danach das Datum eintragen.
 
 export const ANGEKUENDIGT = {
-  /** KfW 458: neue Förderung für Wärmepumpen */
+  /** KfW 458: Wertschöpfungsbonus für Wärmepumpen (geplant, nicht beschlossen) */
   waermepumpe: {
     startdatum: null as string | null,
-    /** erwarteter Zeitraum für den Hinweistext ("Im …") */
-    zeitraum: "ersten Quartal 2027",
+    /** ursprünglich von der KfW angekündigt, für den Hinweistext ("für das …") */
+    zeitraum: "erste Quartal 2027",
+    /** geplanter Start laut Umsetzungskonzept (Konsultationsentwurf) des BMWE vom 18.11.2026,
+     *  https://www.energiewechsel.de/KAENEF/Redaktion/DE/Downloads/konsultation-beg-wertschoepfungsanforderung.pdf
+     *  Nur Text für den Hinweis; gerechnet wird erst, wenn startdatum gesetzt ist. */
+    geplanterStart: "1. Juli 2027",
     /** Grundförderung neu in Prozentpunkten, für alle */
     grundfoerderung: 15,
-    /** Bonus für Geräte aus der EU in Prozentpunkten */
+    /** Bonus für Geräte aus der EU und gleichgestellten Märkten in Prozentpunkten */
     wertschoepfungsbonus: 15,
   },
   /** BAFA: Bonus für die Dämmung besonders schlecht gedämmter Häuser, nicht für Fenster */
