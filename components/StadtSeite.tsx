@@ -113,6 +113,12 @@ function aufzaehlung(teile: string[], wort: "und" | "oder"): string {
   return teile.length < 2 ? (teile[0] ?? "") : `${teile.slice(0, -1).join(", ")} ${wort} ${teile.at(-1)}`;
 }
 
+/** Eintrag der Stadtteil-Übersicht; kategorie nur bei Fachmärkten. */
+type StadtteilEintrag = Pick<Baumarkt, "name" | "strasse" | "stadtteil"> & {
+  anker: string;
+  kategorie?: FachmarktKategorie;
+};
+
 function fachmarktAnker(index: number): string {
   return `fachmarkt-${index + 1}`;
 }
@@ -179,13 +185,19 @@ export default function StadtSeite({ seite }: { seite: Stadtseite }) {
   const maerkte = nurGeprueft(seite.maerkte);
   const programme = nurGeprueft(seite.foerderprogramme);
   const beratung = nurGeprueft(seite.energieberatung);
-  const stadtteile = maerkteNachStadtteil(maerkte);
   const anker = new Map(maerkte.map((m, i) => [m, marktAnker(m, i)]));
   const fachmaerkte = nurGeprueft(seite.fachmaerkte);
   const fachKategorien = fachmaerkteNachKategorie(fachmaerkte);
   const fachAnker = new Map(
     fachKategorien.flatMap(([, liste]) => liste).map((f, i) => [f, fachmarktAnker(i)])
   );
+  // Übersicht nach Stadtteil: geprüfte Baumärkte und Fachmärkte, ohne Umland.
+  const stadtteile = maerkteNachStadtteil<StadtteilEintrag>([
+    ...maerkte.map((m) => ({ ...m, anker: anker.get(m)! })),
+    ...fachKategorien
+      .flatMap(([, liste]) => liste)
+      .map((f) => ({ ...f, anker: fachAnker.get(f)! })),
+  ]);
   const umland = nurGeprueft(seite.umland);
   const ratgeber = ratgeberLinks();
   const solar = ladeSeite("solarpflicht-nrw");
@@ -255,10 +267,10 @@ export default function StadtSeite({ seite }: { seite: Stadtseite }) {
             )}
           </section>
 
-          {/* c) Nach Stadtteil, nur Stadtteile mit geprüften Märkten */}
+          {/* c) Nach Stadtteil: geprüfte Bau- und Fachmärkte, Fachmärkte mit Kategorie */}
           {stadtteile.length > 0 && (
             <section aria-labelledby="stadtteile-titel" className={ABSCHNITT}>
-              <h2 id="stadtteile-titel">Baumärkte nach Stadtteil</h2>
+              <h2 id="stadtteile-titel">Märkte nach Stadtteil</h2>
               <nav aria-label="Stadtteile" className="mt-4">
                 <ul className="flex flex-wrap gap-2">
                   {stadtteile.map(([stadtteil]) => (
@@ -278,11 +290,16 @@ export default function StadtSeite({ seite }: { seite: Stadtseite }) {
                   <h3 className="text-h5">{stadtteil}</h3>
                   <ul className="mt-2 list-disc pl-5">
                     {liste.map((m) => (
-                      <li key={anker.get(m)}>
-                        <a href={`#${anker.get(m)}`} className={TEXTLINK}>
+                      <li key={m.anker}>
+                        <a href={`#${m.anker}`} className={TEXTLINK}>
                           {m.name}
                         </a>
                         , {m.strasse}
+                        {m.kategorie && (
+                          <span className="ml-2 inline-block rounded-full border border-stroke px-2 py-0.5 text-body-sm text-text-muted-strong">
+                            Fachmarkt {m.kategorie}
+                          </span>
+                        )}
                       </li>
                     ))}
                   </ul>

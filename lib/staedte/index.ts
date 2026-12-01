@@ -69,9 +69,14 @@ export function stadtteilAnker(stadtteil: string): string {
   return `stadtteil-${slug}`;
 }
 
-/** Geprüfte Märkte nach Stadtteil, Stadtteile alphabetisch. */
-export function maerkteNachStadtteil(maerkte: Baumarkt[]): [string, Baumarkt[]][] {
-  const gruppen = new Map<string, Baumarkt[]>();
+/**
+ * Märkte nach Stadtteil, Stadtteile alphabetisch. Innerhalb eines Stadtteils bleibt die
+ * Reihenfolge der Eingabe erhalten (auf der Stadtseite: erst Baumärkte, dann Fachmärkte).
+ */
+export function maerkteNachStadtteil<T extends Pick<Baumarkt, "stadtteil">>(
+  maerkte: T[]
+): [string, T[]][] {
+  const gruppen = new Map<string, T[]>();
   for (const markt of maerkte) {
     gruppen.set(markt.stadtteil, [...(gruppen.get(markt.stadtteil) ?? []), markt]);
   }

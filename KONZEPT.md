@@ -1,7 +1,8 @@
 # Baumarkt Niederrhein – Konzept & Stand
 
 > Stand: 01.12.2026 · Kurzfassung. Ausführlich mit Seitenübersicht, SEO-Analyse und
-> Maßnahmenplan: [`docs/PROJEKT-ZUSAMMENFASSUNG.md`](docs/PROJEKT-ZUSAMMENFASSUNG.md).
+> Maßnahmenplan: [`docs/PROJEKT-ZUSAMMENFASSUNG.md`](docs/PROJEKT-ZUSAMMENFASSUNG.md)
+> (liegt nur lokal, nicht im Repository).
 
 ## 1. Idee & Ziel
 

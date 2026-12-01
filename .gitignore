@@ -41,8 +41,10 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-# Redaktionsunterlagen (nicht im Repo)
-docs/
+# Redaktionsunterlagen (nicht im Repo), außer den Recherchen zu den Stadtseiten.
+# "docs/*" statt "docs/", sonst greift die Ausnahme nicht.
+docs/*
+!docs/RECHERCHE-*.md
 
 # Datenbank-Exporte und Backups (nicht im Repo)
 /backups/
