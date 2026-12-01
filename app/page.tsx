@@ -14,7 +14,7 @@ import {
   REDAKTION_NAME,
   UEBER_UNS_URL,
 } from "@/lib/redaktion";
-import { getLiveStaedte } from "@/lib/staedte";
+import { freigegebeneStadtseiten, stadtseiteKurzinfo, stadtseitenUrl } from "@/lib/staedte";
 
 // Statisch erzeugt, stündlich aktualisiert (ISR).
 export const revalidate = 3600;
@@ -63,7 +63,7 @@ export default async function Home() {
   ]);
   const themaName = new Map(kategorienData.map((k) => [k.slug, k.name]));
   const neueArtikel = artikel.slice(0, 6);
-  const staedte = getLiveStaedte();
+  const staedte = freigegebeneStadtseiten();
   const themen = THEMEN.flatMap((slug) => {
     const seite = ladeSeite(slug);
     return seite ? [{ slug, titel: seite.titel, url: seitenUrl(slug) }] : [];
@@ -208,7 +208,8 @@ export default async function Home() {
           </section>
         )}
 
-        {/* 5. Baumärkte nach Stadt – nur wenn mindestens eine Stadt live ist */}
+        {/* 5. Baumärkte nach Stadt – nur freigegebene Stadtseiten. Ziel des Menüpunkts
+            "Baumärkte", sobald mehr als eine Stadt freigegeben ist. */}
         {staedte.length > 0 && (
           <section
             id="baumaerkte"
@@ -216,18 +217,32 @@ export default async function Home() {
             className="scroll-mt-24 border-t border-stroke py-12 md:py-16"
           >
             <h2 id="baumaerkte-titel">Baumärkte in deiner Stadt</h2>
-            <ul className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
-              {staedte.map((stadt) => (
-                <li key={stadt.slug}>
-                  <Link
-                    href={`/baumaerkte/${stadt.slug}`}
-                    className="flex h-full items-center justify-between gap-2 rounded-2xl border border-stroke p-5 text-text transition-colors hover:border-primary-strong hover:text-primary-strong"
-                  >
-                    <span className="font-bold">{stadt.name}</span>
-                    <span aria-hidden="true">→</span>
-                  </Link>
-                </li>
-              ))}
+            <p className="mt-4 max-w-3xl">
+              Bau- und Fachmärkte mit Adresse und Öffnungszeiten, dazu Hinweise zum Sanieren vor
+              Ort. Wir tragen nur Märkte ein, deren Angaben wir geprüft haben.
+            </p>
+            <ul className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {staedte.map((stadt) => {
+                const info = stadtseiteKurzinfo(stadt);
+                return (
+                  <li key={stadt.slug}>
+                    <Link
+                      href={stadtseitenUrl(stadt)}
+                      className="flex h-full items-start justify-between gap-3 rounded-2xl border border-stroke p-6 text-text transition-colors hover:border-primary-strong hover:text-primary-strong"
+                    >
+                      <span>
+                        <span className="block text-h5">Baumärkte in {stadt.name}</span>
+                        {info && (
+                          <span className="mt-1 block text-body-sm text-text-muted-strong">
+                            {info}
+                          </span>
+                        )}
+                      </span>
+                      <span aria-hidden="true">→</span>
+                    </Link>
+                  </li>
+                );
+              })}
             </ul>
           </section>
         )}

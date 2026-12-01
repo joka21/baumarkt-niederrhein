@@ -3,7 +3,8 @@ import type { Baumarkt, Energieberatung, Foerderprogramm, Stadtseite } from "@/l
 // Stadtseite Mönchengladbach: /baumarkt-moenchengladbach
 //
 // Live schalten: freigegeben auf true setzen (und stand aktualisieren). Dann wird die
-// Seite indexiert und steht automatisch in Sitemap und llms.txt.
+// Seite indexiert und steht automatisch in Sitemap, llms.txt, im Menü "Baumärkte" und
+// auf der Startseite.
 //
 // Alle Einträge unten sind Platzhalter. Ein Eintrag erscheint erst, wenn alle Felder
 // aus einer verlässlichen Quelle (Website des Marktes bzw. der Stadt) ausgefüllt sind

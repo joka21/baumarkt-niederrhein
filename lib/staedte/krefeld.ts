@@ -9,8 +9,8 @@ import type {
 
 // Stadtseite Krefeld: /baumarkt-krefeld
 //
-// Live schalten: freigegeben auf true setzen (und stand aktualisieren). Dann wird die
-// Seite indexiert und steht automatisch in Sitemap und llms.txt.
+// Freigegeben seit 01.12.2026: Die Seite wird indexiert und steht automatisch in Sitemap,
+// llms.txt, im Menü "Baumärkte" und auf der Startseite. Bei Änderungen stand anpassen.
 //
 // Recherche vom 01.12.2026, Angaben von den offiziellen Seiten der Märkte, der Stadt und
 // der Verbraucherzentrale. Quellen und offene Punkte, auch zu Fachmärkten und Umland:
@@ -296,7 +296,7 @@ export const krefeld: Stadtseite = {
   slug: "krefeld",
   pfad: "baumarkt-krefeld",
   name: "Krefeld",
-  freigegeben: false,
+  freigegeben: true,
   stand: "2026-12-01",
   seoTitel: "Baumarkt Krefeld: Märkte, Öffnungszeiten & Sanierung",
   seoBeschreibung:

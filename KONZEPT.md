@@ -16,7 +16,7 @@ Beispielhaus in sechs Etappen.
 - **Ansprache:** „du“, verständlich, jede Seite nennt ihren Stand
 - **Absender:** Redaktion Baumarkt Niederrhein, Krefeld, verantwortlich Josef Kalenberg;
   ein Projekt vom Krefelder Laden
-- **Geplant:** Stadtseiten `/baumarkt-<stadt>` mit Baumärkten, Förderprogrammen und
+- **Stadtseiten:** `/baumarkt-<stadt>` mit Bau- und Fachmärkten, Förderprogrammen und
   Beratungsstellen je Stadt; Betriebe können sich über „Für Betriebe“ vormerken
 
 Bis Oktober 2026 war die Seite ein Marktplatz für Handwerksbetriebe (Anbieterprofile nach
@@ -52,7 +52,7 @@ Weiterleitungen für Altlasten.
 | `/altbau-sanieren/unser-projekt/[etappe]` | Etappen 1–6                                      |
 | `/foerderrechner`                      | Förderrechner (läuft im Browser)                    |
 | `/ratgeber`, `/ratgeber/[slug]`        | Artikel aus MySQL                                   |
-| `/[stadtseite]`                        | Stadtseiten `/baumarkt-<stadt>`, bis zur Freigabe `noindex` |
+| `/[stadtseite]`                        | Stadtseiten `/baumarkt-<stadt>`, live: Krefeld; bis zur Freigabe `noindex` |
 | `/ueber-uns`, `/fuer-anbieter`         | Redaktion, Seite für Betriebe                       |
 | `/impressum`, `/datenschutz`           | Rechtstexte                                         |
 | `/sitemap.xml`, `/robots.txt`, `/llms.txt` | dynamisch erzeugt                               |
@@ -64,8 +64,9 @@ Weiterleitungen für Altlasten.
 | Förderrechner sichtbar     | `FOERDERRECHNER_OEFFENTLICH` in `lib/foerderung/sichtbarkeit.ts` |
 | Förderwerte mit Gültigkeit | `lib/foerderung/parameter.ts` (nur dort)  |
 | Altbau-Texte               | `content/altbau-sanieren/*.md` (Frontmatter mit `stand`, `seoTitel`, `bild`) |
-| Stadtseiten                | `lib/staedte/<stadt>.ts`, Freigabe über `freigegeben`, nur Einträge mit `geprueft: true` erscheinen |
-| Menüpunkt „Baumärkte“      | `live` in `STAEDTE` (`lib/staedte/index.ts`) |
+| Stadtseiten                | `lib/staedte/<stadt>.ts`, eingetragen in `STADTSEITEN` (`lib/staedte/index.ts`), nur Einträge mit `geprueft: true` erscheinen |
+| Stadt live schalten        | `freigegeben` in der Datei der Stadt – einziger Schalter für Index, Sitemap, llms.txt, Menü und Startseite |
+| Menüpunkt „Baumärkte“      | `lib/navigation.ts`: eine Stadt live → deren Seite, ab zwei → `/#baumaerkte` |
 | Autor, Organisation, JSON-LD | `lib/redaktion.ts`                      |
 | Stand fester Seiten in der Sitemap | `STAND` in `app/sitemap.ts` (von Hand pflegen) |
 
@@ -102,7 +103,8 @@ Anbindung: `lib/db.ts` (Verbindungspool, SSL über `BAUMARKT_MYSQL_SSL`),
 Priorisiert, Details im Maßnahmenplan der Projektzusammenfassung (Abschnitt 16):
 
 1. Search-Console-Daten auswerten (Indexierung, Suchanfragen, Positionen).
-2. Stadtseiten mit geprüften Daten füllen und freigeben (Mönchengladbach, dann Krefeld).
+2. Weitere Stadtseiten mit geprüften Daten füllen und freigeben (Mönchengladbach, dann
+   Neuss, Viersen …). Krefeld ist seit 01.12.2026 live.
 3. Förderrechner-Seite um erklärenden Text und strukturierte Daten ergänzen.
 4. Quellen auf allen Förder- und Kostenseiten, fachliches Autorenprofil.
 5. Regionale Inhalte und Links von regionalen Partnern aufbauen.

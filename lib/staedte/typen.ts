@@ -92,8 +92,10 @@ export type Stadtseite = {
   /** Stadtname wie im Text, z. B. "Mönchengladbach". */
   name: string;
   /**
-   * false: Seite ist erreichbar, aber noindex und fehlt in Sitemap und llms.txt.
-   * true: Seite wird indexiert und erscheint automatisch in Sitemap und llms.txt.
+   * Einziger Schalter für eine Stadt.
+   * false: Seite ist erreichbar, aber noindex und fehlt in Sitemap, llms.txt, Menü und Startseite.
+   * true: Seite wird indexiert und erscheint automatisch in Sitemap, llms.txt, im Menü
+   * "Baumärkte" und auf der Startseite.
    */
   freigegeben: boolean;
   /** ISO-Datum der letzten inhaltlichen Änderung, z. B. "2026-11-30". */

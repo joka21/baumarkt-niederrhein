@@ -8,33 +8,13 @@ import type {
 import { krefeld } from "@/lib/staedte/krefeld";
 import { moenchengladbach } from "@/lib/staedte/moenchengladbach";
 
-// Städte mit Baumarkt-Übersicht. Eine Stadt erscheint erst auf der Seite,
-// wenn ihre Stadtseite /baumaerkte/[slug] live ist.
-
-export type Stadt = {
-  slug: string;
-  name: string;
-  live: boolean;
-};
-
-export const STAEDTE: Stadt[] = [
-  { slug: "moenchengladbach", name: "Mönchengladbach", live: false },
-  { slug: "krefeld", name: "Krefeld", live: false },
-  { slug: "neuss", name: "Neuss", live: false },
-  { slug: "wesel", name: "Wesel", live: false },
-  { slug: "moers", name: "Moers", live: false },
-  { slug: "kleve", name: "Kleve", live: false },
-  { slug: "viersen", name: "Viersen", live: false },
-];
-
-export function getLiveStaedte(): Stadt[] {
-  return STAEDTE.filter((s) => s.live);
-}
-
 // ---------------------------------------------------------------------------
 // Stadtseiten /baumarkt-<stadt> (Vorlage components/StadtSeite.tsx).
 // Neue Stadt: Datei nach dem Muster von moenchengladbach.ts anlegen und hier eintragen.
-// Die Liste STAEDTE oben (Startseite, Menü) ist davon unabhängig.
+// Geplant: Neuss, Wesel, Moers, Kleve, Viersen.
+//
+// Einziger Schalter ist "freigegeben" in der Datei der Stadt. Freigegebene Seiten werden
+// indexiert und erscheinen in Sitemap, llms.txt, im Menü "Baumärkte" und auf der Startseite.
 
 export const STADTSEITEN: Stadtseite[] = [moenchengladbach, krefeld];
 
@@ -42,13 +22,28 @@ export function stadtseiteNachPfad(pfad: string): Stadtseite | null {
   return STADTSEITEN.find((s) => s.pfad === pfad) ?? null;
 }
 
-/** Freigegebene Stadtseiten für Sitemap und llms.txt. */
+/** Freigegebene (= live geschaltete) Stadtseiten, in der Reihenfolge von STADTSEITEN. */
 export function freigegebeneStadtseiten(): Stadtseite[] {
   return STADTSEITEN.filter((s) => s.freigegeben);
 }
 
 export function stadtseitenUrl(seite: Stadtseite): string {
   return `/${seite.pfad}`;
+}
+
+/**
+ * Kurzinfo aus den geprüften Einträgen, z. B. "3 Baumärkte und 5 Fachmärkte mit Adresse
+ * und Öffnungszeiten". null, wenn es noch keine geprüften Märkte gibt.
+ */
+export function stadtseiteKurzinfo(seite: Stadtseite): string | null {
+  const anzahl = (n: number, eins: string, mehr: string) => `${n} ${n === 1 ? eins : mehr}`;
+  const teile = [
+    nurGeprueft(seite.maerkte).length,
+    nurGeprueft(seite.fachmaerkte).length,
+  ].flatMap((n, i) =>
+    n === 0 ? [] : [i === 0 ? anzahl(n, "Baumarkt", "Baumärkte") : anzahl(n, "Fachmarkt", "Fachmärkte")]
+  );
+  return teile.length === 0 ? null : `${teile.join(" und ")} mit Adresse und Öffnungszeiten`;
 }
 
 /** Nur geprüfte Einträge. Sicherheitsnetz: Einträge mit "TODO" gelten nie als geprüft. */
