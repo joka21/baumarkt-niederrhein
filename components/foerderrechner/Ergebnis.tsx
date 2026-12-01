@@ -59,8 +59,22 @@ function steuerFuer(daten: Daten, block: SteuerBlock["block"]) {
   return daten.steuer?.bloecke.find((b) => b.block === block);
 }
 
+/** Teil, für den am heutigen Datum keine gültigen Förderwerte hinterlegt sind. */
+function GesperrterTeil({ name }: { name: string }) {
+  return (
+    <div className="mt-4 rounded-xl border border-stroke p-4">
+      <p className="font-bold text-text">{name}</p>
+      <p className="mt-2 text-body-sm text-text">
+        Für diesen Teil haben wir für das heutige Datum keine gültigen Förderwerte. Deshalb
+        zeigen wir hier keinen Betrag, statt dir einen falschen zu nennen. Er ist in der Summe
+        oben nicht enthalten.
+      </p>
+    </div>
+  );
+}
+
 function Aufschluesselung({ daten }: { daten: Daten }) {
-  const { heizung, huelle } = daten;
+  const { heizung, huelle, gesperrt } = daten;
   return (
     <section aria-labelledby="aufschluesselung" className="mt-8">
       <h3 id="aufschluesselung" className="text-h5">
@@ -93,6 +107,7 @@ function Aufschluesselung({ daten }: { daten: Daten }) {
           )}
         </div>
       )}
+      {gesperrt.heizung && <GesperrterTeil name="Heizung · KfW" />}
 
       {huelle && (
         <div className="mt-4 rounded-xl border border-stroke p-4">
@@ -120,6 +135,7 @@ function Aufschluesselung({ daten }: { daten: Daten }) {
           )}
         </div>
       )}
+      {gesperrt.huelle && <GesperrterTeil name="Dämmung, Fenster und Türen · BAFA" />}
     </section>
   );
 }

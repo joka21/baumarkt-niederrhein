@@ -93,6 +93,8 @@ export type Ergebnis =
       summe: Spanne;
       heizung?: HeizungsBlock;
       huelle?: HuellenBlock;
+      /** Gefragt, aber für das Datum fehlen Förderwerte: dieser Teil wird nicht berechnet. */
+      gesperrt: { heizung: boolean; huelle: boolean };
       steuer?: { satz: number; hoechstbetrag: number; bloecke: SteuerBlock[] };
       tipps: Tipp[];
       hinweise: Hinweise;
@@ -106,9 +108,12 @@ function pflicht<T>(werte: readonly Zeitwert<T>[], datum: string): T {
   return wert;
 }
 
-/** Gibt es für das Datum zu jedem Rechenparameter einen Wert? */
-export function parameterGueltig(datum: string): boolean {
-  return RECHENPARAMETER.every((werte) => wertAm(werte, datum) !== undefined);
+/** Gibt es für das Datum zu jedem Rechenparameter dieses Teils einen Wert? */
+export function parameterGueltig(
+  datum: string,
+  teil: keyof typeof RECHENPARAMETER = "gemeinsam"
+): boolean {
+  return RECHENPARAMETER[teil].every((werte) => wertAm(werte, datum) !== undefined);
 }
 
 /** Prozentsatz von Euro, auf ganze Euro abgerundet (ganzzahlig gerechnet). */
@@ -255,11 +260,16 @@ function steuerBloecke(
 // ---------------------------------------------------------------------------
 // Tipps
 
-function tippsErmitteln(a: Antworten, datum: string, heizung?: HeizungsBlock): Tipp[] {
+function tippsErmitteln(
+  a: Antworten,
+  datum: string,
+  heizung?: HeizungsBlock,
+  huelle?: HuellenBlock
+): Tipp[] {
   const tipps: Tipp[] = [];
 
   // Fester Tipp: Sanierungsfahrplan, nur wenn er bei den Kosten mehr bringt.
-  if (mitHuelle(a) && a.e9 === false && a.e8! > pflicht(HUELLE.grenzeOhneIsfp, datum)) {
+  if (huelle && a.e9 === false && a.e8! > pflicht(HUELLE.grenzeOhneIsfp, datum)) {
     const ohne = huellenBlock(a.e8!, false, datum).zuschuss;
     const mit = huellenBlock(a.e8!, true, datum).zuschuss;
     if (mit > ohne) tipps.push({ art: "isfp", mehr: mit - ohne, zuschussMitIsfp: mit });
@@ -296,8 +306,16 @@ export function rechnen(antworten: Antworten, datum: string): Ergebnis {
   if (a.e2 === "jung") return { art: "abbruch", grund: "neubau", stand };
   if (!parameterGueltig(datum)) return { art: "warnung", stand };
 
-  const heizung = mitHeizung(a) ? heizungsBlock(a, datum) : undefined;
-  const huelle = mitHuelle(a) ? huellenBlock(a.e8!, a.e9 === true, datum) : undefined;
+  // Jeder Teil nur, wenn seine Förderwerte für das Datum gelten.
+  const gesperrt = {
+    heizung: mitHeizung(a) && !parameterGueltig(datum, "heizung"),
+    huelle: mitHuelle(a) && !parameterGueltig(datum, "huelle"),
+  };
+  const heizung = mitHeizung(a) && !gesperrt.heizung ? heizungsBlock(a, datum) : undefined;
+  const huelle =
+    mitHuelle(a) && !gesperrt.huelle ? huellenBlock(a.e8!, a.e9 === true, datum) : undefined;
+  // Kein gefragter Teil berechenbar: nur der Warnhinweis.
+  if (!heizung && !huelle) return { art: "warnung", stand };
 
   const summe: Spanne = {
     von: (heizung?.zuschuss.von ?? 0) + (huelle?.zuschuss ?? 0),
@@ -323,8 +341,9 @@ export function rechnen(antworten: Antworten, datum: string): Ergebnis {
     summe,
     heizung,
     huelle,
+    gesperrt,
     steuer,
-    tipps: tippsErmitteln(a, datum, heizung),
+    tipps: tippsErmitteln(a, datum, heizung, huelle),
     hinweise: {
       h1: selbst,
       h2: selbst,

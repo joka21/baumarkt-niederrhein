@@ -12,7 +12,7 @@ export function wertAm<T>(werte: readonly Zeitwert<T>[], datum: string): T | und
 }
 
 /** Stand der Förderregeln, erscheint im Pflichthinweis. */
-export const STAND_DER_REGELN = "2026-11-19";
+export const STAND_DER_REGELN = "2026-12-01";
 
 // ---------------------------------------------------------------------------
 // Heizung (KfW 458)
@@ -32,6 +32,16 @@ export const HEIZUNG = {
   kostenobergrenze: [
     { wert: 28_000, von: "2026-07-21", bis: "2027-01-31" },
     { wert: 27_250, von: "2027-02-01", bis: "2027-07-31" },
+    // Angekündigt laut KfW, Stand 01.12.2026. Quelle: KfW-Infografik Juli 2026,
+    // https://www.kfw.de/PDF/Download-Center/Förderprogramme-(Inlandsförderung)/PDF-Dokumente/Infografik_Heizungsförderung_Anpassungen_Juli_2026.pdf
+    // Nach dem 31.12.2030 ist kein Wert hinterlegt: Die Heizung wird dann nicht berechnet.
+    { wert: 26_500, von: "2027-08-01", bis: "2028-01-31" },
+    { wert: 25_750, von: "2028-02-01", bis: "2028-07-31" },
+    { wert: 25_000, von: "2028-08-01", bis: "2029-01-31" },
+    { wert: 24_250, von: "2029-02-01", bis: "2029-07-31" },
+    { wert: 23_500, von: "2029-08-01", bis: "2030-01-31" },
+    { wert: 22_750, von: "2030-02-01", bis: "2030-07-31" },
+    { wert: 22_000, von: "2030-08-01", bis: "2030-12-31" },
   ],
   /** Grundförderung in Prozentpunkten */
   grundfoerderung: [{ wert: 30, von: "2026-07-21" }],
@@ -39,6 +49,12 @@ export const HEIZUNG = {
   klimabonus: [
     { wert: 16, von: "2026-07-21", bis: "2027-01-31" },
     { wert: 12, von: "2027-02-01", bis: "2027-07-31" },
+    // Angekündigt laut KfW, Stand 01.12.2026. Quellen: KfW-Pressemitteilung vom 08.07.2026,
+    // https://www.kfw.de/%C3%9Cber-die-KfW/Newsroom/Aktuelles/Pressemitteilungen-Details_900928.html
+    // und Verbraucherzentrale NRW. Ab 01.08.2028 entfällt der Bonus (0, ohne Enddatum).
+    { wert: 8, von: "2027-08-01", bis: "2028-01-31" },
+    { wert: 4, von: "2028-02-01", bis: "2028-07-31" },
+    { wert: 0, von: "2028-08-01" },
   ],
   /** Klimabonus bei Gas- und Biomasseheizung (keine Etagenheizung): Inbetriebnahme
    *  mindestens so viele Jahre zurück (Frage E5) */
@@ -59,6 +75,9 @@ export const HEIZUNG = {
     },
   ],
   /** Deckel der Summe der Sätze; bei Einkommensbonus in Höhe von "abEinkommensbonus" gilt "hoch" */
+  // Quellen: KfW, https://www.kfw.de/inlandsfoerderung/Bundesförderung-für-effiziente-Gebäude/Anpassungen-2026/
+  // („Obergrenze von maximal 70 %“), und KfW-Infografik Juli 2026 (siehe kostenobergrenze):
+  // „80 % Zuschuss maximale Förderung“ bis 30.000 € Einkommen.
   deckel: [{ wert: { regel: 70, hoch: 80, abEinkommensbonus: 40 }, von: "2026-07-21" }],
 } satisfies Record<string, Zeitwert<unknown>[]>;
 
@@ -173,10 +192,13 @@ export const RICHTWERTE = {
   huelle: [15_000, 35_000, 60_000],
 } as const;
 
-/** Parameter, aus denen Beträge berechnet werden. Fehlt einer am Datum: Warnhinweis. */
-export const RECHENPARAMETER: readonly Zeitwert<unknown>[][] = [
-  ...Object.values(GEBAEUDE),
-  ...Object.values(HEIZUNG),
-  ...Object.values(HUELLE),
-  ...Object.values(STEUER),
-];
+/**
+ * Parameter, aus denen Beträge berechnet werden, nach Teil der Rechnung.
+ * Fehlt am Datum ein Wert der Heizung, wird nur die Heizung nicht berechnet; fehlt einer der
+ * Hülle, nur die Hülle. Fehlt ein gemeinsamer Wert, gibt es insgesamt nur den Warnhinweis.
+ */
+export const RECHENPARAMETER: Record<"gemeinsam" | "heizung" | "huelle", readonly Zeitwert<unknown>[][]> = {
+  gemeinsam: [...Object.values(GEBAEUDE), ...Object.values(STEUER)],
+  heizung: Object.values(HEIZUNG),
+  huelle: Object.values(HUELLE),
+};

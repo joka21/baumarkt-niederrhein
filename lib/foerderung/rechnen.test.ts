@@ -157,10 +157,6 @@ describe("Zusätzliche Prüfungen", () => {
     expect(e.summe.bis).toBe(8_175);
   });
 
-  it("Am 01.08.2027: Warnhinweis statt Betrag", () => {
-    expect(rechnen(heizung(32_000, "nein", "ueber60"), "2027-08-01").art).toBe("warnung");
-    expect(rechnen(huelle(20_000, true), "2027-08-01").art).toBe("warnung");
-  });
 
   it("Über 60.000 € mit Kind, Heizung 20.000 €, Klimabonus nein: 30 % = 6.000 €", () => {
     const e = ergebnis(heizung(20_000, "nein", "ueber60", true));
@@ -310,5 +306,78 @@ describe("Hinweis H4 nach Block", () => {
     expect(
       h4({ e1: "vermietet", e2: "alt", e3: ["heizung", "fenster"], e4: 20_000, e8: 20_000, e9: false })
     ).toEqual({ h4Heizung: true, h4Huelle: true, h4NrwBank: false });
+  });
+});
+
+describe("Angekündigte Stufen und getrennte Sperre nach Teil", () => {
+  // Heizung und Fassade zusammen, selbst bewohnt, Klimabonus ja, Einkommen über 60.000 €.
+  const beides: Antworten = {
+    ...heizung(32_000, "ja", "ueber60"),
+    e3: ["heizung", "fassade"],
+    e8: 20_000,
+    e9: true,
+  };
+
+  it("01.08.2027: Kostenobergrenze 26.500 €, Klimabonus 8 %, Dämmung rechnet", () => {
+    const e = ergebnis(beides, "2027-08-01");
+    expect(e.gesperrt).toEqual({ heizung: false, huelle: false });
+    expect(e.heizung?.obergrenze).toBe(26_500);
+    expect(e.heizung?.satz).toEqual({ von: 38, bis: 38 });
+    expect(e.heizung?.zuschuss).toEqual({ von: 10_070, bis: 10_070 });
+    expect(e.huelle?.zuschuss).toBe(3_000);
+    expect(e.summe).toEqual({ von: 13_070, bis: 13_070 });
+  });
+
+  it("01.02.2028: Kostenobergrenze 25.750 €, Klimabonus 4 %", () => {
+    const e = ergebnis(beides, "2028-02-01");
+    expect(e.heizung?.obergrenze).toBe(25_750);
+    expect(e.heizung?.satz).toEqual({ von: 34, bis: 34 });
+  });
+
+  it("01.08.2028: Kostenobergrenze 25.000 €, Klimabonus entfällt (0 %)", () => {
+    const e = ergebnis(beides, "2028-08-01");
+    expect(e.gesperrt).toEqual({ heizung: false, huelle: false });
+    expect(e.heizung?.obergrenze).toBe(25_000);
+    expect(e.heizung?.satz).toEqual({ von: 30, bis: 30 });
+    expect(e.heizung?.zuschuss.bis).toBe(7_500);
+  });
+
+  it("01.08.2030: Kostenobergrenze 22.000 €, Klimabonus 0 %", () => {
+    const e = ergebnis(beides, "2030-08-01");
+    expect(e.heizung?.obergrenze).toBe(22_000);
+    expect(e.heizung?.satz).toEqual({ von: 30, bis: 30 });
+    expect(e.heizung?.zuschuss.bis).toBe(6_600);
+    expect(e.huelle?.zuschuss).toBe(3_000);
+  });
+
+  it("01.01.2031: Heizung gesperrt, Dämmung rechnet weiter", () => {
+    const e = ergebnis(beides, "2031-01-01");
+    expect(e.gesperrt).toEqual({ heizung: true, huelle: false });
+    expect(e.heizung).toBeUndefined();
+    expect(e.huelle?.zuschuss).toBe(3_000);
+    expect(e.summe).toEqual({ von: 3_000, bis: 3_000 });
+    expect(e.hinweise.h4Heizung).toBe(false);
+    expect(e.hinweise.waermepumpeAngekuendigt).toBe(false);
+  });
+
+  it("01.01.2031: Steuerweg nur für den berechneten Teil", () => {
+    const e = ergebnis({ ...beides, e2: "alt" }, "2031-01-01");
+    expect(e.steuer?.bloecke.map((b) => b.block)).toEqual(["huelle"]);
+  });
+
+  it("01.01.2031: Tipps zur Heizung fallen weg, kein Fehler", () => {
+    const e = ergebnis({ ...beides, e5: "weissNicht", e6: "keineAngabe" }, "2031-01-01");
+    expect(e.tipps.map((t) => t.art)).not.toContain("klimabonus");
+    expect(e.tipps.map((t) => t.art)).not.toContain("einkommen");
+  });
+
+  it("01.01.2031: nur Heizung gefragt → Warnhinweis", () => {
+    expect(rechnen(heizung(32_000, "nein", "ueber60"), "2031-01-01").art).toBe("warnung");
+  });
+
+  it("01.01.2031: nur Dämmung gefragt → Ergebnis", () => {
+    const e = ergebnis(huelle(20_000, true), "2031-01-01");
+    expect(e.gesperrt).toEqual({ heizung: false, huelle: false });
+    expect(e.summe.bis).toBe(3_000);
   });
 });
