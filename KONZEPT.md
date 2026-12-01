@@ -1,52 +1,77 @@
 # Baumarkt Niederrhein – Konzept & Stand
 
-> Stand: 18.06.2026 · Dokumentiert den bisherigen Entwicklungsstand der Website.
+> Stand: 01.12.2026 · Kurzfassung. Ausführlich mit Seitenübersicht, SEO-Analyse und
+> Maßnahmenplan: [`docs/PROJEKT-ZUSAMMENFASSUNG.md`](docs/PROJEKT-ZUSAMMENFASSUNG.md).
 
 ## 1. Idee & Ziel
 
-**Baumarkt Niederrhein** ist ein regionaler Online-Marktplatz für **Handwerk und
-Material am Niederrhein**. Geprüfte Handwerker und Händler aus der Region
-präsentieren sich unter einer gemeinsamen, vertrauenswürdigen Marke – mit Profil,
-Leistungen und Kontaktmöglichkeit. Kunden finden Anbieter nach Gewerk gefiltert.
+**Baumarkt Niederrhein** ist ein regionaler Ratgeber zum **energetischen Sanieren am
+Niederrhein**: kostenloser Förderrechner (KfW, BAFA, Steuer, NRW.BANK), Altbau-Ratgeber zu
+Reihenfolge, Kosten, Heizung, Fenster und Solarpflicht, eine 35-Punkte-Checkliste und ein
+Beispielhaus in sechs Etappen.
 
-Stilistisch orientiert sich die Oberfläche an einem **Airbnb-/Inserats-Look**:
-Karten-Raster auf der Startseite, Gewerk-Filterleiste, ausführliche Detailseiten.
+- **Zielgruppe:** private Hausbesitzer, vor allem Käufer und Erben älterer Häuser
+- **Region:** Krefeld, Mönchengladbach, Neuss, Viersen, Wesel, Moers, Kleve
+- **Ansprache:** „du“, verständlich, jede Seite nennt ihren Stand
+- **Absender:** Redaktion Baumarkt Niederrhein, Krefeld, verantwortlich Josef Kalenberg;
+  ein Projekt vom Krefelder Laden
+- **Geplant:** Stadtseiten `/baumarkt-<stadt>` mit Baumärkten, Förderprogrammen und
+  Beratungsstellen je Stadt; Betriebe können sich über „Für Betriebe“ vormerken
+
+Bis Oktober 2026 war die Seite ein Marktplatz für Handwerksbetriebe (Anbieterprofile nach
+Gewerk). Die Anbieter-Seiten sind entfernt, alte Adressen antworten mit 410 bzw. 301
+(`proxy.ts`).
 
 ## 2. Technischer Stack
 
-| Bereich        | Technologie                                  |
-|----------------|----------------------------------------------|
-| Framework      | **Next.js 16.2.9** (App Router, Turbopack)   |
-| UI             | React 19.2.4                                 |
-| Styling        | Tailwind CSS v4 (`@tailwindcss/postcss`)     |
-| Datenbank      | **MySQL** bei Mittwald (`mysql2`)            |
-| Schrift        | Inter (`next/font/google`)                   |
-| Sprache        | TypeScript 5                                 |
-| Hosting        | Vercel                                       |
+| Bereich   | Technologie                                               |
+|-----------|-----------------------------------------------------------|
+| Framework | **Next.js 16.4.6** (App Router, Turbopack)                |
+| UI        | React 19.2.4                                              |
+| Styling   | Tailwind CSS v4 (`@tailwindcss/postcss`), Farben in `FARBEN.md` |
+| Schriften | Libre Franklin, Source Sans 3 (`next/font/google`, selbst gehostet) |
+| Inhalte   | Markdown (`content/altbau-sanieren`) + MySQL (Ratgeber)   |
+| Datenbank | **MySQL** bei Mittwald (`mysql2`)                         |
+| Tests     | Vitest (`npm test`)                                       |
+| Analyse   | Matomo, selbst gehostet, ohne Cookies                     |
+| Hosting   | **Mittwald**, Node.js-App (Ablauf in `DEPLOY.md`)         |
 
-### Next.js 16 Besonderheit
-Es gibt keine Middleware/Proxy und keine Anmeldung. Öffentliche Daten werden ohne
-Cookies geladen, damit die Seiten statisch erzeugt und per ISR (stündlich) aktualisiert
-werden können.
+Seiten werden statisch erzeugt und per ISR stündlich aktualisiert. Keine Anmeldung, keine
+Cookies. `proxy.ts` (Nachfolger von `middleware.ts` in Next.js 16) erledigt die
+Weiterleitungen für Altlasten.
 
 ## 3. Seitenstruktur (App Router)
 
-| Route                  | Typ      | Inhalt                                              |
-|------------------------|----------|-----------------------------------------------------|
-| `/`                    | dynamisch| Startseite: Anbieter-Raster + Gewerk-Filter         |
-| `/fuer-anbieter`       | statisch | Werbeseite für neue Anbieter (Vorteile, CTA)        |
-| `/impressum`           | statisch | Rechtstext                                          |
-| `/datenschutz`         | statisch | Rechtstext                                          |
-| `/agb`                 | statisch | Rechtstext                                          |
+| Route                                  | Inhalt                                              |
+|----------------------------------------|-----------------------------------------------------|
+| `/`                                    | Startseite: Einstieg Sanieren, Knopf zum Förderrechner, Kernfragen |
+| `/altbau-sanieren`                     | Übersicht Altbau                                    |
+| `/altbau-sanieren/[slug]`              | 7 Lösungsseiten + Checkliste                        |
+| `/altbau-sanieren/unser-projekt`       | Beispielhaus                                        |
+| `/altbau-sanieren/unser-projekt/[etappe]` | Etappen 1–6                                      |
+| `/foerderrechner`                      | Förderrechner (läuft im Browser)                    |
+| `/ratgeber`, `/ratgeber/[slug]`        | Artikel aus MySQL                                   |
+| `/[stadtseite]`                        | Stadtseiten `/baumarkt-<stadt>`, bis zur Freigabe `noindex` |
+| `/ueber-uns`, `/fuer-anbieter`         | Redaktion, Seite für Betriebe                       |
+| `/impressum`, `/datenschutz`           | Rechtstexte                                         |
+| `/sitemap.xml`, `/robots.txt`, `/llms.txt` | dynamisch erzeugt                               |
 
-## 4. Komponenten
+## 4. Wichtige Schalter und Datenquellen
 
-- **`Header`** – globale Kopfzeile / Navigation
-- **`Footer`** – globaler Fußbereich
+| Was                        | Wo                                        |
+|----------------------------|-------------------------------------------|
+| Förderrechner sichtbar     | `FOERDERRECHNER_OEFFENTLICH` in `lib/foerderung/sichtbarkeit.ts` |
+| Förderwerte mit Gültigkeit | `lib/foerderung/parameter.ts` (nur dort)  |
+| Altbau-Texte               | `content/altbau-sanieren/*.md` (Frontmatter mit `stand`, `seoTitel`, `bild`) |
+| Stadtseiten                | `lib/staedte/<stadt>.ts`, Freigabe über `freigegeben`, nur Einträge mit `geprueft: true` erscheinen |
+| Menüpunkt „Baumärkte“      | `live` in `STAEDTE` (`lib/staedte/index.ts`) |
+| Autor, Organisation, JSON-LD | `lib/redaktion.ts`                      |
+| Stand fester Seiten in der Sitemap | `STAND` in `app/sitemap.ts` (von Hand pflegen) |
 
 ## 5. Datenmodell (MySQL)
 
-Schema: `db/mysql/001_schema.sql`, Inhalte: `db/mysql/002_daten.sql`.
+Schema: `db/mysql/001_schema.sql`, Inhalte: `002_daten.sql`, `003_redaktion.sql`,
+`004_bilder.sql`.
 
 ```
 kategorien (= Gewerke)
@@ -58,31 +83,25 @@ artikel (Ratgeber)
 ```
 
 Betriebe und Anfragen liegen nicht in dieser Datenbank, sondern im Hub.
-Autor ist immer die Redaktion Baumarkt Niederrhein (`lib/redaktion.ts`); das Feld `autor` wird nicht mehr ausgewertet.
 
-## 6. Datenbank-Anbindung
+Anbindung: `lib/db.ts` (Verbindungspool, SSL über `BAUMARKT_MYSQL_SSL`),
+`lib/artikel.ts` (Abfragen). Umgebungsvariablen siehe `.env.example`.
 
-- **`lib/db.ts`** – serverseitiger Verbindungspool (`mysql2`), SSL über `BAUMARKT_MYSQL_SSL`
-- **`lib/artikel.ts`** – alle Abfragen für Artikel und Kategorien
+## 6. Offene Punkte
 
-Konfiguration über Umgebungsvariablen (Vorlage: `.env.example`):
-```
-BAUMARKT_MYSQL_HOST
-BAUMARKT_MYSQL_PORT
-BAUMARKT_MYSQL_DATABASE
-BAUMARKT_MYSQL_USER
-BAUMARKT_MYSQL_PASSWORD
-BAUMARKT_MYSQL_SSL
-```
+- **Stadtseite Mönchengladbach:** Vorlage fertig, Daten stehen noch auf `TODO`.
+- **Dünne Seiten:** Förderrechner (wenig Text ohne JavaScript), Ratgeber (ein Artikel),
+  Etappen (ca. 200 Wörter, ohne H2).
+- **`README.md`** ist noch die Vorlage von `create-next-app`.
+- **`public/`** enthält noch Vorlagen-Dateien (`next.svg`, `vercel.svg`, `file.svg`,
+  `globe.svg`, `window.svg`).
 
-## 7. Offene Punkte / Bekannte Themen
+## 7. Nächste sinnvolle Schritte
 
-- **Env-Variablen beim Hosting:** `.env*` ist per `.gitignore` ausgeschlossen
-  (außer `.env.example`). Die MySQL-Variablen müssen beim Hosting gesetzt sein,
-  sonst schlagen Build und ISR-Aktualisierung fehl.
-- **Filterung** könnte bei wachsender Datenmenge auf serverseitige DB-Filterung
-  umgestellt werden.
+Priorisiert, Details im Maßnahmenplan der Projektzusammenfassung (Abschnitt 16):
 
-## 8. Nächste sinnvolle Schritte
-
-1. MySQL-Variablen beim Hosting setzen und Redeploy.
+1. Search-Console-Daten auswerten (Indexierung, Suchanfragen, Positionen).
+2. Stadtseiten mit geprüften Daten füllen und freigeben (Mönchengladbach, dann Krefeld).
+3. Förderrechner-Seite um erklärenden Text und strukturierte Daten ergänzen.
+4. Quellen auf allen Förder- und Kostenseiten, fachliches Autorenprofil.
+5. Regionale Inhalte und Links von regionalen Partnern aufbauen.
