@@ -56,3 +56,27 @@ Für Matomo braucht die Server-`.env` zusätzlich `NEXT_PUBLIC_MATOMO_URL`,
 Für die Google Search Console kommt `NEXT_PUBLIC_GSC_VERIFICATION` dazu: nur
 der Code aus dem HTML-Tag `<meta name="google-site-verification" content="…">`.
 Auch er wird beim Build eingesetzt, danach also `deploy.sh` laufen lassen.
+
+## Testdatenbank für die lokale Entwicklung
+
+Lokal (`.env.local`) gehört nur die Testdatenbank hin, die Live-Datenbank nur in die
+Server-`.env`. Beide Dateien tragen `BAUMARKT_DB_UMGEBUNG` (`test` bzw. `produktion`);
+ohne den Wert speichert das Anfrageformular nichts.
+
+Einmalig im mStudio (Projekt `p-c1s8hh`) anlegen:
+
+1. **Datenbanken → MySQL → neue Datenbank**, z. B. Beschreibung „baumarkt-test“,
+   gleiche MySQL-Version wie die Live-Datenbank, Zeichensatz `utf8mb4`.
+2. Dazu einen **eigenen Benutzer** mit eigenem Passwort (nicht den Live-Benutzer).
+3. Für diesen Benutzer **denselben Zugriffsweg** freigeben, über den der Arbeitsrechner
+   heute die Live-Datenbank erreicht (externer Zugriff bzw. SSH-Tunnel).
+4. Host, Port, Datenbankname, Benutzer und Passwort in `.env.local` als
+   `BAUMARKT_MYSQL_*` eintragen, dazu `BAUMARKT_DB_UMGEBUNG=test`.
+5. Inhalte einspielen: Struktur aus `db/mysql/001_schema.sql` … `006_anfragen.sql`,
+   Inhalte am einfachsten aus dem Backup der Live-Datenbank (Abschnitt unten).
+
+## Backup vor Änderungen an der Live-Datenbank
+
+Vor jedem Eingriff in die Live-Datenbank (z. B. `006_anfragen.sql`) ein Backup ziehen:
+im mStudio unter **Datenbanken → Backups** oder per `mysqldump` über SSH.
+Erst danach das SQL ausführen.

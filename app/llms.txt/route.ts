@@ -3,6 +3,7 @@ import { bereichsSeiten, etappen, seitenUrl } from "@/lib/altbau";
 import { FOERDERRECHNER_OEFFENTLICH, FOERDERRECHNER_URL } from "@/lib/foerderung/sichtbarkeit";
 import { BASE_URL, UEBER_UNS_URL, VERANTWORTLICH } from "@/lib/redaktion";
 import { FOERDERRECHNER_META, RATGEBER_META, UEBER_UNS_META } from "@/lib/seiten";
+import { gewerkseitenUrl, indexierbareGewerkseiten } from "@/lib/gewerke";
 import { freigegebeneStadtseiten, stadtseitenUrl } from "@/lib/staedte";
 
 // /llms.txt nach llmstxt.org. Erzeugt aus denselben Quellen wie die Sitemap
@@ -29,6 +30,7 @@ export async function GET() {
   const artikel = await artikelFuerSitemap();
   const altbau = [...bereichsSeiten(), ...etappen()];
   const staedte = freigegebeneStadtseiten();
+  const gewerke = indexierbareGewerkseiten();
 
   const abschnitte: [string, Eintrag[]][] = [
     ...(FOERDERRECHNER_OEFFENTLICH
@@ -67,6 +69,18 @@ export async function GET() {
             staedte.map((s) => ({
               titel: s.seoTitel,
               url: stadtseitenUrl(s),
+              beschreibung: s.seoBeschreibung,
+            })),
+          ] as [string, Eintrag[]],
+        ]
+      : []),
+    ...(gewerke.length > 0
+      ? [
+          [
+            "Handwerk nach Stadt",
+            gewerke.map((s) => ({
+              titel: s.seoTitel,
+              url: gewerkseitenUrl(s),
               beschreibung: s.seoBeschreibung,
             })),
           ] as [string, Eintrag[]],

@@ -1,7 +1,8 @@
+import { Fragment } from "react";
 import type { Metadata } from "next";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import { KONTAKT_EMAIL, KONTAKT_TELEFON } from "@/lib/kontakt";
+import { KONTAKT_EMAIL, KONTAKT_TELEFON, IMPRESSUM_ANBIETER } from "@/lib/kontakt";
 
 export const metadata: Metadata = {
   title: "Impressum",
@@ -20,13 +21,12 @@ export default function Impressum() {
         <h1>Impressum</h1>
 
         <p className="mt-8">
-          Josef Kalenberg
-          <br />
-          Baumarkt Niederrhein
-          <br />
-          Am Königshof 47
-          <br />
-          47807 Krefeld
+          {IMPRESSUM_ANBIETER.map((zeile, i) => (
+            <Fragment key={zeile}>
+              {i > 0 && <br />}
+              {zeile}
+            </Fragment>
+          ))}
         </p>
 
         <h2 className="mt-10 text-h4">Kontakt</h2>
