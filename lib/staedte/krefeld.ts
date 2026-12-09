@@ -19,7 +19,7 @@ import type {
 // Stadtteile (09.12.2026) nach amtlichen Daten der Stadt Krefeld (KRZN, Open Data):
 // Hauskoordinaten https://ckan.open.nrw.de/dataset/adressen-stadt-krefeld-odp, je Adresse
 // dem Stadtteil aus dem WFS Kommunalbezirke (Layer skre_stadtteile) zugeordnet. Namen in
-// der amtlichen Schreibweise. Der Dießemer Bruch liegt in drei Stadtteilen: gerade
+// der amtlichen Schreibweise. BAUHAUS Untergath bleibt ohne Stadtteil. Der Dießemer Bruch liegt in drei Stadtteilen: gerade
 // Hausnummern 10–180 = Oppum, ungerade ab 55 = Dießem/Lehmheide.
 
 const MO_SA: Baumarkt["oeffnungszeiten"][number]["tage"] = ["Mo", "Di", "Mi", "Do", "Fr", "Sa"];
@@ -45,8 +45,8 @@ const maerkte: Baumarkt[] = [
     strasse: "Untergath 89",
     plz: "47805",
     ort: "Krefeld",
-    // TODO: Untergath 89 fehlt im amtlichen Adressbestand (vergeben sind 5–55 und 91, alle in
-    // Fischeln). Hausnummer klären; bis dahin kein Stadtteil.
+    // Ohne Stadtteil, Entscheidung Jo (09.12.2026): Adresse wie bei BAUHAUS angegeben,
+    // Untergath 89 fehlt im amtlichen Adressbestand. Keinen Stadtteil ableiten.
     stadtteil: "",
     oeffnungszeiten: [{ tage: MO_SA, von: "08:00", bis: "20:00" }],
     sortiment:

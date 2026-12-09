@@ -70,12 +70,22 @@ Märkte bzw. Betreiber (abgerufen am 09.12.2026). Die URL steht jeweils im Feld 
   HELLWEG, Globus, B1, Raab Karcher, BAUEN+LEBEN.
 
 ### Krefeld
-- [ ] **BAUHAUS Untergath 89:** Die Hausnummer 89 fehlt im amtlichen Adressbestand der
-  Stadt. Vergeben sind 5–55 und 91, alle im Stadtteil Fischeln. BAUHAUS selbst nennt
-  Untergath 89 (bauhaus.info, 09.12.2026). Bis das geklärt ist, wird kein Stadtteil angezeigt.
-- [ ] **Wilhelm Stapper GmbH & Co. KG**, Siemesdyk 51 (hagebau-Partner, laut hagebau.de
-  Mo–Do 07–16, Fr 07–13 Uhr): wohl ein Baustoff-Fachhändler, kein Baumarkt. Ob er als
-  Fachmarkt aufgenommen werden soll, ist offen.
+- [x] **BAUHAUS Untergath 89:** bleibt ohne Stadtteil (Entscheidung Jo, 09.12.2026). Die
+  Adresse ist wie bei BAUHAUS angegeben. Nr. 89 fehlt im amtlichen Adressbestand; es wird
+  kein Stadtteil abgeleitet.
+- [ ] **Wilhelm Stapper GmbH & Co. KG**, Siemesdyk 51, 47807 Krefeld: **nicht
+  aufgenommen** (Entscheidung Jo: nur, wenn die eigene Website Privatkunden eindeutig
+  bestätigt). Geprüft wurde https://stapper.de am 09.12.2026 mit dem Ergebnis „nicht
+  eindeutig“:
+  - Es gibt keinen Satz zu Privatkunden und auch keinen zu „nur Gewerbe“. Die Seite
+    richtet sich an Profis (Fachhändler für Trockenbau, Brandschutz, Akustik, Dämmstoffe).
+  - Indirekte Hinweise: Der Antrag auf ein Kundenkonto (PDF unter /kontakt/, von 2021)
+    bietet die Auswahl „privat“. Die AGB (§ 8 Abs. 11, unter /impressum/) regeln den
+    Verbrauchsgüterkauf.
+  - Zeiten laut stapper.de/kontakt: Mo–Do 07:00–16:00, Fr 07:00–13:00 Uhr, Sa geschlossen.
+    Telefon 02151 5158-0.
+  - Offen: Telefonisch nachfragen, ob Privatkunden im Lager kaufen können. Danach als
+    Fachmarkt „Baustoffe“ aufnehmen, mit Quelle stapper.de und Datum der Bestätigung.
 - Die offenen Fachmärkte (Kempfer, Hülsmann, Hammer, Teppich Center, Koch) sind
   unverändert, siehe docs/RECHERCHE-krefeld.md.
 
