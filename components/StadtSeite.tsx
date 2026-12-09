@@ -5,18 +5,22 @@ import Footer from "@/components/Footer";
 import RedaktionsBox from "@/components/RedaktionsBox";
 import StandDatum from "@/components/StandDatum";
 import { ladeSeite, seitenUrl } from "@/lib/altbau";
+import { mailtoLink } from "@/lib/kontakt";
 import { FOERDERRECHNER_OEFFENTLICH, FOERDERRECHNER_URL } from "@/lib/foerderung/sichtbarkeit";
 import { BASE_URL } from "@/lib/redaktion";
 import { FOERDERRECHNER_META } from "@/lib/seiten";
 import {
   fachmaerkteNachKategorie,
+  freigegebeneNachbarn,
   maerkteNachStadtteil,
   nurGeprueft,
+  samstagsAmLaengsten,
   SCHEMA_TAG,
   stadtseitenUrl,
   stadtteilAnker,
   tageText,
 } from "@/lib/staedte";
+import { BAUMAERKTE_URL } from "@/lib/weiterleitungen";
 import type {
   Baumarkt,
   FachmarktKategorie,
@@ -63,6 +67,26 @@ function adresse(markt: Pick<Baumarkt, "strasse" | "plz" | "ort">): string {
   return `${markt.strasse}, ${markt.plz} ${markt.ort}`;
 }
 
+/**
+ * Link zur Adresssuche auf OpenStreetMap. Datenschutzfreundlich: Auf unserer Seite wird
+ * keine Karte geladen, erst der Klick öffnet openstreetmap.org.
+ */
+function kartenLink(markt: Pick<Baumarkt, "strasse" | "plz" | "ort">): string {
+  return `https://www.openstreetmap.org/search?query=${encodeURIComponent(adresse(markt))}`;
+}
+
+const DATUM = new Intl.DateTimeFormat("de-DE", {
+  day: "2-digit",
+  month: "2-digit",
+  year: "numeric",
+  timeZone: "UTC",
+});
+
+/** "2026-12-01" → "01.12.2026" */
+function datumText(iso: string): string {
+  return DATUM.format(new Date(`${iso}T12:00:00Z`));
+}
+
 function Zeiten({ zeiten }: { zeiten: Oeffnungszeit[] }) {
   return zeiten.map((o) => (
     <span key={`${o.tage.join()}-${o.von}`} className="block">
@@ -76,18 +100,31 @@ function MarktKarte({ markt, id }: { markt: Baumarkt & { hinweis?: string }; id:
   return (
     <li id={id} className="scroll-mt-24 rounded-2xl border border-stroke p-6">
       <h3 className="text-h5">{markt.name}</h3>
+      {/* Nicht belegte Angaben bleiben leer und erscheinen nicht. */}
       <dl className="mt-3 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-body-sm">
         <dt className="text-text-muted-strong">Adresse</dt>
         <dd>{adresse(markt)}</dd>
-        <dt className="text-text-muted-strong">Stadtteil</dt>
-        <dd>{markt.stadtteil}</dd>
-        <dt className="text-text-muted-strong">Geöffnet</dt>
-        <dd>
-          <Zeiten zeiten={markt.oeffnungszeiten} />
-          {markt.hinweis && <span className="block">{markt.hinweis}</span>}
-        </dd>
-        <dt className="text-text-muted-strong">Sortiment</dt>
-        <dd>{markt.sortiment}</dd>
+        {markt.stadtteil && (
+          <>
+            <dt className="text-text-muted-strong">Stadtteil</dt>
+            <dd>{markt.stadtteil}</dd>
+          </>
+        )}
+        {(markt.oeffnungszeiten.length > 0 || markt.hinweis) && (
+          <>
+            <dt className="text-text-muted-strong">Geöffnet</dt>
+            <dd>
+              <Zeiten zeiten={markt.oeffnungszeiten} />
+              {markt.hinweis && <span className="block">{markt.hinweis}</span>}
+            </dd>
+          </>
+        )}
+        {markt.sortiment && (
+          <>
+            <dt className="text-text-muted-strong">Sortiment</dt>
+            <dd>{markt.sortiment}</dd>
+          </>
+        )}
         {markt.telefon && (
           <>
             <dt className="text-text-muted-strong">Telefon</dt>
@@ -95,9 +132,14 @@ function MarktKarte({ markt, id }: { markt: Baumarkt & { hinweis?: string }; id:
           </>
         )}
       </dl>
-      <a href={markt.website} rel="noopener" className={`mt-3 inline-block text-body-sm ${TEXTLINK}`}>
-        Website von {markt.name}
-      </a>
+      <p className="mt-3 flex flex-wrap gap-x-6 gap-y-2 text-body-sm">
+        <a href={markt.website} rel="noopener" className={TEXTLINK}>
+          Website von {markt.name}
+        </a>
+        <a href={kartenLink(markt)} rel="noopener nofollow" className={TEXTLINK}>
+          Auf der Karte (OpenStreetMap)
+        </a>
+      </p>
     </li>
   );
 }
@@ -134,7 +176,8 @@ function jsonLd(seite: Stadtseite, maerkte: Baumarkt[]) {
     "@type": "BreadcrumbList",
     itemListElement: [
       { "@type": "ListItem", position: 1, name: "Startseite", item: `${BASE_URL}/` },
-      { "@type": "ListItem", position: 2, name: `Baumarkt ${seite.name}`, item: url },
+      { "@type": "ListItem", position: 2, name: "Baumärkte", item: `${BASE_URL}${BAUMAERKTE_URL}` },
+      { "@type": "ListItem", position: 3, name: `Baumarkt ${seite.name}`, item: url },
     ],
   };
 
@@ -207,6 +250,14 @@ export default function StadtSeite({ seite }: { seite: Stadtseite }) {
   const solar = ladeSeite("solarpflicht-nrw");
   const heizung = ladeSeite("heizungsfoerderung-kfw-458");
   const isfp = ladeSeite("energieberatung-isfp");
+  const samstag = samstagsAmLaengsten(maerkte);
+  const nachbarn = freigegebeneNachbarn(seite);
+  // Sprungmarken nach Typ, nur für Abschnitte mit Einträgen.
+  const sprungmarken = [
+    { anker: "maerkte-titel", text: "Baumärkte", anzahl: maerkte.length },
+    { anker: "fachmaerkte-titel", text: "Fachmärkte", anzahl: fachmaerkte.length },
+    { anker: "umland-titel", text: "Umland", anzahl: umland.length },
+  ].filter((s) => s.anzahl > 0);
 
   return (
     <>
@@ -223,6 +274,12 @@ export default function StadtSeite({ seite }: { seite: Stadtseite }) {
             <li>
               <Link href="/" className="transition-colors hover:text-primary-strong">
                 Startseite
+              </Link>
+            </li>
+            <li aria-hidden="true">›</li>
+            <li>
+              <Link href={BAUMAERKTE_URL} className="transition-colors hover:text-primary-strong">
+                Baumärkte
               </Link>
             </li>
             <li aria-hidden="true">›</li>
@@ -254,9 +311,27 @@ export default function StadtSeite({ seite }: { seite: Stadtseite }) {
             </p>
           ))}
 
+          {/* Sprungmarken nach Typ (Baumarkt, Fachmarkt, Umland) */}
+          {sprungmarken.length > 1 && (
+            <nav aria-label="Märkte nach Typ" className="mt-6">
+              <ul className="flex flex-wrap gap-2">
+                {sprungmarken.map((s) => (
+                  <li key={s.anker}>
+                    <a
+                      href={`#${s.anker}`}
+                      className="inline-block rounded-full border border-stroke px-4 py-1.5 text-body-sm text-text transition-colors hover:border-primary-strong hover:text-primary-strong"
+                    >
+                      {s.text} ({s.anzahl})
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          )}
+
           {/* b) Baumärkte */}
           <section aria-labelledby="maerkte-titel" className={ABSCHNITT}>
-            <h2 id="maerkte-titel">Baumärkte in {seite.name}</h2>
+            <h2 id="maerkte-titel" className="scroll-mt-24">Baumärkte in {seite.name}</h2>
             {maerkte.length === 0 ? (
               <p className="mt-4">
                 Die Liste der Baumärkte in {seite.name} ist im Aufbau. Wir tragen nur Märkte ein,
@@ -315,7 +390,7 @@ export default function StadtSeite({ seite }: { seite: Stadtseite }) {
           {/* c2) Fachmärkte im Stadtgebiet, nach Kategorie. Nicht in FAQ-Baumarktliste und JSON-LD. */}
           {fachmaerkte.length > 0 && (
             <section aria-labelledby="fachmaerkte-titel" className={ABSCHNITT}>
-              <h2 id="fachmaerkte-titel">Fachmärkte in {seite.name}</h2>
+              <h2 id="fachmaerkte-titel" className="scroll-mt-24">Fachmärkte in {seite.name}</h2>
               <p className="mt-4">
                 Fachhandel in {seite.name}, nach Sortiment geordnet. Wir tragen nur Fachmärkte ein,
                 deren Adresse und Öffnungszeiten wir geprüft haben.
@@ -336,7 +411,7 @@ export default function StadtSeite({ seite }: { seite: Stadtseite }) {
           {/* c3) Baumärkte im Umland: Ketten ohne Markt im Stadtgebiet */}
           {umland.length > 0 && (
             <section aria-labelledby="umland-titel" className={ABSCHNITT}>
-              <h2 id="umland-titel">Baumärkte im Umland</h2>
+              <h2 id="umland-titel" className="scroll-mt-24">Baumärkte im Umland</h2>
               <p className="mt-4">
                 Diese Ketten haben keinen Markt in {seite.name}, aber in Nachbarstädten:
               </p>
@@ -347,9 +422,11 @@ export default function StadtSeite({ seite }: { seite: Stadtseite }) {
                       {u.name}
                     </a>
                     <span className="block text-body-sm">{adresse(u)}</span>
-                    <span className="block text-body-sm">
-                      <Zeiten zeiten={u.oeffnungszeiten} />
-                    </span>
+                    {u.oeffnungszeiten.length > 0 && (
+                      <span className="block text-body-sm">
+                        <Zeiten zeiten={u.oeffnungszeiten} />
+                      </span>
+                    )}
                   </li>
                 ))}
               </ul>
@@ -429,10 +506,29 @@ export default function StadtSeite({ seite }: { seite: Stadtseite }) {
                   {maerkte.map((m, i) => (
                     <span key={anker.get(m)}>
                       {i > 0 && (i === maerkte.length - 1 ? " und " : ", ")}
-                      {m.name} ({m.stadtteil})
+                      {m.name}
+                      {m.stadtteil && ` (${m.stadtteil})`}
                     </span>
                   ))}
                   . Adressen und Öffnungszeiten findest du oben.
+                </p>
+              </Frage>
+            )}
+
+            {/* Nur aus den geprüften Öffnungszeiten der Baumärkte, ab zwei Märkten mit Samstag */}
+            {samstag && (
+              <Frage frage={`Welcher Baumarkt in ${seite.name} hat samstags am längsten offen?`}>
+                <p>
+                  {samstag.maerkte.length === samstag.verglichen
+                    ? `${samstag.verglichen === 2 ? "Beide" : `Alle ${samstag.verglichen}`} Baumärkte in unserer Liste haben samstags bis ${samstag.bis} Uhr geöffnet: ${aufzaehlung(
+                        samstag.maerkte.map((m) => m.name),
+                        "und"
+                      )}.`
+                    : `Am längsten, bis ${samstag.bis} Uhr, hat samstags ${aufzaehlung(
+                        samstag.maerkte.map((m) => m.name),
+                        "und"
+                      )} geöffnet.`}{" "}
+                  Feiertage und Sonderöffnungszeiten stehen auf den Websites der Märkte.
                 </p>
               </Frage>
             )}
@@ -453,8 +549,8 @@ export default function StadtSeite({ seite }: { seite: Stadtseite }) {
                         {i > 0 && (i === liste.length - 1 ? " und " : ", ")}
                         <a href={`#${fachAnker.get(f)}`} className={TEXTLINK}>
                           {f.name}
-                        </a>{" "}
-                        ({f.stadtteil})
+                        </a>
+                        {f.stadtteil && ` (${f.stadtteil})`}
                       </span>
                     ))}
                     .
@@ -551,6 +647,41 @@ export default function StadtSeite({ seite }: { seite: Stadtseite }) {
               )}
             </Frage>
           </section>
+
+          {/* g) Weitere Städte: nur freigegebene Stadtseiten, dazu die Übersicht */}
+          <section aria-labelledby="staedte-titel" className={ABSCHNITT}>
+            <h2 id="staedte-titel">Baumärkte in anderen Städten</h2>
+            <ul className="mt-4 flex flex-wrap gap-2">
+              {nachbarn.map((n) => (
+                <li key={n.slug}>
+                  <Link
+                    href={stadtseitenUrl(n)}
+                    className="inline-block rounded-full border border-stroke px-4 py-1.5 text-body-sm text-text transition-colors hover:border-primary-strong hover:text-primary-strong"
+                  >
+                    Baumarkt {n.name}
+                  </Link>
+                </li>
+              ))}
+              <li>
+                <Link
+                  href={BAUMAERKTE_URL}
+                  className="inline-block rounded-full border border-stroke px-4 py-1.5 text-body-sm text-text transition-colors hover:border-primary-strong hover:text-primary-strong"
+                >
+                  Alle Städte
+                </Link>
+              </li>
+            </ul>
+          </section>
+
+          {/* h) Haftungshinweis und Fehlermeldung */}
+          <p className="mt-12 rounded-2xl border border-stroke p-6 text-body-sm text-text-muted-strong">
+            Angaben ohne Gewähr, Stand: {datumText(seite.stand)}. Öffnungszeiten können sich
+            ändern, an Feiertagen gelten oft andere Zeiten. Etwas stimmt nicht oder ein Markt
+            fehlt?{" "}
+            <a href={mailtoLink(`Fehler melden: Baumarkt ${seite.name}`)} className={TEXTLINK}>
+              Fehler melden
+            </a>
+          </p>
         </article>
 
         <RedaktionsBox />

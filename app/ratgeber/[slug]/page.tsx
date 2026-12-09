@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { andereArtikel, artikelNachSlug, artikelSlugs } from "@/lib/artikel";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import BaumaerkteVorOrt from "@/components/BaumaerkteVorOrt";
 import RedaktionsBox from "@/components/RedaktionsBox";
 import StandDatum from "@/components/StandDatum";
 import Markdown from "@/components/Markdown";
@@ -206,6 +207,7 @@ export default async function ArtikelSeite({
             <Markdown>{artikel.inhalt}</Markdown>
           </div>
 
+          <BaumaerkteVorOrt />
           <RedaktionsBox />
         </article>
 

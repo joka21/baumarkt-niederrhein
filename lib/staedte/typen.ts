@@ -2,8 +2,14 @@
 // lib/staedte/ und wird in lib/staedte/index.ts eingetragen.
 //
 // Grundregel: Nichts erfinden. Jeder Eintrag mit Fakten (Markt, Förderprogramm,
-// Beratungsstelle) hat ein Feld "geprueft". Nur Einträge mit geprueft: true
-// erscheinen auf der Seite, im JSON-LD und in den FAQ-Antworten.
+// Beratungsstelle) hat ein Feld "geprueft" und eine "quelle". Nur Einträge mit
+// geprueft: true UND einer Quelle erscheinen auf der Seite, im JSON-LD und in den
+// FAQ-Antworten (lib/staedte/index.ts, nurGeprueft).
+//
+// Was nicht belegt ist, bleibt leer ("" bzw. []) und wird nicht angezeigt: Stadtteil,
+// Öffnungszeiten, Sortiment, Telefon. Pflicht für einen sichtbaren Markt sind Name,
+// Anschrift, Website und Quelle. "TODO" markiert offene Punkte für die Redaktion;
+// ein Eintrag mit "TODO" gilt nie als geprüft.
 
 export type Wochentag = "Mo" | "Di" | "Mi" | "Do" | "Fr" | "Sa" | "So";
 
@@ -22,16 +28,20 @@ export type Baumarkt = {
   plz: string;
   /** Ort laut Anschrift, meist der Stadtname. */
   ort: string;
-  /** Stadtteil für "Baumärkte nach Stadtteil", z. B. "Rheydt". */
+  /** Stadtteil für "Märkte nach Stadtteil", z. B. "Rheydt". Leer, wenn nicht belegt. */
   stadtteil: string;
+  /** Leer, wenn nicht belegt. */
   oeffnungszeiten: Oeffnungszeit[];
-  /** Sortiment-Schwerpunkt in einem kurzen Satz. */
+  /** Sortiment-Schwerpunkt und Services in einem kurzen Satz. Leer, wenn nicht belegt. */
   sortiment: string;
   /** Vollständige Adresse der Website des Marktes (https://…). */
   website: string;
   telefon?: string;
-  /** Woher die Angaben stammen und wann geprüft (nur intern, wird nicht angezeigt). */
-  quelle?: string;
+  /**
+   * Pflicht: URL der offiziellen Seite (Markt bzw. Kette) und Datum der Prüfung, z. B.
+   * "bauhaus.info, Fachcentrum-Seite, geprüft 01.12.2026". Wird nicht angezeigt.
+   */
+  quelle: string;
 };
 
 /** Kategorien der Fachmärkte, zugleich Überschriften auf der Stadtseite. */
@@ -98,8 +108,13 @@ export type Stadtseite = {
    * "Baumärkte" und auf der Startseite.
    */
   freigegeben: boolean;
-  /** ISO-Datum der letzten inhaltlichen Änderung, z. B. "2026-11-30". */
+  /** ISO-Datum der letzten inhaltlichen Änderung, z. B. "2026-11-30". Steht auch im Hinweis "Angaben ohne Gewähr". */
   stand: string;
+  /**
+   * Slugs anderer Stadtseiten, die unten verlinkt werden, z. B. ["kempen", "brueggen"].
+   * Verlinkt werden nur freigegebene Seiten.
+   */
+  nachbarstaedte: string[];
   seoTitel: string;
   seoBeschreibung: string;
   h1: string;

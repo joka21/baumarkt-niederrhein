@@ -18,3 +18,9 @@ export const UEBER_UNS_META = {
   beschreibung:
     "Wer hinter Baumarkt Niederrhein steht: die Redaktion aus Krefeld, verantwortet von Josef Kalenberg. So entstehen unsere Texte zu Förderung, Altbau und energetischer Sanierung.",
 };
+
+export const BAUMAERKTE_META = {
+  titel: "Baumärkte am Niederrhein: alle Städte im Überblick | Baumarkt Niederrhein",
+  beschreibung:
+    "Baumärkte und Fachmärkte am Niederrhein nach Stadt: Adressen, Öffnungszeiten und Services, geprüft auf den Websites der Märkte. Mit Stand-Datum je Stadt.",
+};

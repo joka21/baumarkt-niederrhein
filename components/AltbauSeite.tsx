@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import BaumaerkteVorOrt from "@/components/BaumaerkteVorOrt";
 import RedaktionsBox from "@/components/RedaktionsBox";
 import StandDatum from "@/components/StandDatum";
 import { autorenSchema, BASE_URL } from "@/lib/redaktion";
@@ -134,6 +135,8 @@ export default function AltbauSeite({
         </article>
 
         {unterhalb}
+
+        <BaumaerkteVorOrt />
 
         <RedaktionsBox />
       </main>

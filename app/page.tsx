@@ -15,6 +15,7 @@ import {
   UEBER_UNS_URL,
 } from "@/lib/redaktion";
 import { freigegebeneStadtseiten, stadtseiteKurzinfo, stadtseitenUrl } from "@/lib/staedte";
+import { BAUMAERKTE_URL } from "@/lib/weiterleitungen";
 
 // Statisch erzeugt, stündlich aktualisiert (ISR).
 export const revalidate = 3600;
@@ -208,8 +209,7 @@ export default async function Home() {
           </section>
         )}
 
-        {/* 5. Baumärkte nach Stadt – nur freigegebene Stadtseiten. Ziel des Menüpunkts
-            "Baumärkte", sobald mehr als eine Stadt freigegeben ist. */}
+        {/* 5. Baumärkte nach Stadt – nur freigegebene Stadtseiten, dazu Link zur Übersicht. */}
         {staedte.length > 0 && (
           <section
             id="baumaerkte"
@@ -244,6 +244,9 @@ export default async function Home() {
                 );
               })}
             </ul>
+            <Link href={BAUMAERKTE_URL} className={`mt-6 inline-block ${TEXTLINK}`}>
+              Alle Städte im Überblick →
+            </Link>
           </section>
         )}
 

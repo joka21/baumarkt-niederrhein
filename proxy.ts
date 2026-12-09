@@ -1,25 +1,8 @@
 import { NextResponse, type NextRequest } from "next/server";
+import { istGeloeschterTestanbieter, zielFuerAlteUrl } from "@/lib/weiterleitungen";
 
-// Altlasten aus der Google Search Console (siehe Commit-Nachricht).
-
-// Testanbieter, im Oktober 2026 gelöscht. Diese Adressen antworten mit 410 (Gone),
-// damit Google sie aus dem Index nimmt. Andere Slugs unter /anbieter/ laufen in die 404.
-const GELOESCHTE_ANBIETER = new Set([
-  "heizung-und-sanitaer-gerads-neuss",
-  "landschaftsbau-cremers-viersen",
-  "bad-und-heizung-beckers-moenchengladbach",
-  "gruenwerk-wenders-moers",
-  "fliesen-pesch-dinslaken",
-  "bodenstudio-koesters-neuss",
-  "malermeister-lenssen-kleve",
-  "elektrotechnik-viehausen-geldern",
-  "fliesenleger-heussen-goch",
-  "maler-tenbrink-geldern",
-  "lichttechnik-wienen-kamp-lintfort",
-  "trockenbau-straeter-willich",
-  "elektroservice-kannenberg-wesel",
-  "malerwerkstatt-coenen-wesel",
-]);
+// Alte Adressen aus der Google Search Console, Regeln in lib/weiterleitungen.ts:
+// 410 für die gelöschten Testanbieter, sonst 301 in einem Schritt auf ein Ziel mit Status 200.
 
 const GONE_HTML = `<!doctype html>
 <html lang="de">
@@ -30,30 +13,16 @@ const GONE_HTML = `<!doctype html>
 export function proxy(request: NextRequest) {
   const { pathname, searchParams } = request.nextUrl;
 
-  // Team-Seiten mit den erfundenen Figuren, im November 2026 entfernt: /team und alle
-  // Unterseiten (Profile, alte Bilder) per 301 auf "Über uns".
-  if (pathname === "/team" || pathname.startsWith("/team/")) {
-    const ziel = request.nextUrl.clone();
-    ziel.pathname = "/ueber-uns";
-    ziel.search = "";
-    return NextResponse.redirect(ziel, 301);
-  }
-
-  // Alte Filter-Adressen der Startseite (?kategorie=…): 301 auf denselben Pfad ohne den
-  // Parameter, andere Parameter bleiben.
-  if (searchParams.has("kategorie")) {
-    const ziel = request.nextUrl.clone();
-    ziel.searchParams.delete("kategorie");
-    return NextResponse.redirect(ziel, 301);
-  }
-
-  const slug = pathname.match(/^\/anbieter\/([^/]+)$/)?.[1];
-  if (slug && GELOESCHTE_ANBIETER.has(slug)) {
+  if (istGeloeschterTestanbieter(pathname)) {
     return new Response(GONE_HTML, {
       status: 410,
       headers: { "Content-Type": "text/html; charset=utf-8" },
     });
   }
+
+  const ziel = zielFuerAlteUrl(pathname, searchParams);
+  if (!ziel) return;
+  return NextResponse.redirect(new URL(ziel, request.nextUrl.origin), 301);
 }
 
 export const config = {
@@ -61,6 +30,7 @@ export const config = {
     "/team",
     "/team/:path*",
     "/anbieter/:slug",
+    "/agb",
     { source: "/:path*", has: [{ type: "query", key: "kategorie" }] },
   ],
 };

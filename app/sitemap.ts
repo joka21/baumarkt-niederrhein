@@ -5,6 +5,7 @@ import { FOERDERRECHNER_OEFFENTLICH, FOERDERRECHNER_URL } from "@/lib/foerderung
 import { STAND_DER_REGELN } from "@/lib/foerderung/parameter";
 import { gewerkseitenUrl, indexierbareGewerkseiten } from "@/lib/gewerke";
 import { freigegebeneStadtseiten, stadtseitenUrl } from "@/lib/staedte";
+import { BAUMAERKTE_URL } from "@/lib/weiterleitungen";
 
 const BASE_URL = "https://www.baumarkt-niederrhein.de";
 
@@ -18,6 +19,7 @@ const STAND = {
   datenschutz: "2026-11-16",
   startseite: "2026-12-01",
   ueberUns: "2026-11-29",
+  baumaerkte: "2026-12-09",
 };
 
 const spaetestes = (...daten: (string | null | undefined)[]) =>
@@ -42,6 +44,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...(FOERDERRECHNER_OEFFENTLICH
       ? [{ url: `${BASE_URL}${FOERDERRECHNER_URL}`, lastModified: STAND_DER_REGELN }]
       : []),
+    // Übersicht: Stand der jüngsten freigegebenen Stadtseite. Entwürfe fehlen hier ganz.
+    {
+      url: `${BASE_URL}${BAUMAERKTE_URL}`,
+      lastModified: spaetestes(...freigegebeneStadtseiten().map((s) => s.stand), STAND.baumaerkte),
+    },
     ...freigegebeneStadtseiten().map((s) => ({
       url: `${BASE_URL}${stadtseitenUrl(s)}`,
       lastModified: s.stand,

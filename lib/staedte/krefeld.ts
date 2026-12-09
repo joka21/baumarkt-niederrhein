@@ -297,14 +297,15 @@ export const krefeld: Stadtseite = {
   pfad: "baumarkt-krefeld",
   name: "Krefeld",
   freigegeben: true,
-  stand: "2026-12-01",
-  seoTitel: "Baumarkt Krefeld: Märkte, Öffnungszeiten & Sanierung",
+  stand: "2026-12-09",
+  nachbarstaedte: ["moenchengladbach", "viersen", "moers", "kempen", "neuss"],
+  seoTitel: "Baumarkt Krefeld: alle Baumärkte mit Öffnungszeiten | Baumarkt Niederrhein",
   seoBeschreibung:
-    "Baumärkte in Krefeld mit Adresse und Öffnungszeiten, dazu Energieberatung und Förderung für deine Sanierung.",
-  h1: "Baumärkte und Sanieren in Krefeld",
+    "BAUHAUS und HORNBACH in Krefeld mit Adresse und Öffnungszeiten, dazu Fliesen, Baustoffe und Bodenbedarf in Dießem und Bockum. Geprüft auf den Seiten der Märkte.",
+  h1: "Baumärkte in Krefeld",
   einleitung: [
-    "Du renovierst in Krefeld oder planst die Sanierung eines älteren Hauses? Hier findest du die Baumärkte in Krefeld mit Adresse und Öffnungszeiten.",
-    "Dazu kommt, was für die Sanierung in Krefeld zählt: Förderung, Energieberatung und die richtige Reihenfolge der Arbeiten.",
+    "Zwei der drei Krefelder Baumärkte liegen an der Mevissenstraße in Inrath: BAUHAUS und HORNBACH. Den zweiten BAUHAUS findest du an der Untergath in Königshof.",
+    "Fliesen, Baustoffe und Bodenbelag findest du vor allem am Dießemer Bruch, Baustoffe auch in Bockum. Dazu kommen Förderung und Energieberatung für deine Sanierung in Krefeld.",
   ],
   bild: "/bilder/startseite-altbau-sanieren-niederrhein.webp",
   bildAlt:

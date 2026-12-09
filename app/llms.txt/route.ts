@@ -2,9 +2,10 @@ import { artikelFuerSitemap } from "@/lib/artikel";
 import { bereichsSeiten, etappen, seitenUrl } from "@/lib/altbau";
 import { FOERDERRECHNER_OEFFENTLICH, FOERDERRECHNER_URL } from "@/lib/foerderung/sichtbarkeit";
 import { BASE_URL, UEBER_UNS_URL, VERANTWORTLICH } from "@/lib/redaktion";
-import { FOERDERRECHNER_META, RATGEBER_META, UEBER_UNS_META } from "@/lib/seiten";
+import { BAUMAERKTE_META, FOERDERRECHNER_META, RATGEBER_META, UEBER_UNS_META } from "@/lib/seiten";
 import { gewerkseitenUrl, indexierbareGewerkseiten } from "@/lib/gewerke";
 import { freigegebeneStadtseiten, stadtseitenUrl } from "@/lib/staedte";
+import { BAUMAERKTE_URL } from "@/lib/weiterleitungen";
 
 // /llms.txt nach llmstxt.org. Erzeugt aus denselben Quellen wie die Sitemap
 // (Markdown-Dateien, MySQL, feste Seiten), neue Seiten erscheinen also von selbst.
@@ -66,11 +67,18 @@ export async function GET() {
       ? [
           [
             "Baumärkte nach Stadt",
-            staedte.map((s) => ({
+            [
+              {
+                titel: BAUMAERKTE_META.titel,
+                url: BAUMAERKTE_URL,
+                beschreibung: BAUMAERKTE_META.beschreibung,
+              },
+              ...staedte.map((s) => ({
               titel: s.seoTitel,
               url: stadtseitenUrl(s),
               beschreibung: s.seoBeschreibung,
-            })),
+              })),
+            ],
           ] as [string, Eintrag[]],
         ]
       : []),
