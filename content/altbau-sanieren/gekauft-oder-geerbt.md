@@ -35,7 +35,7 @@ Ein Angebot kann günstig wirken und trotzdem ein schlechter Ausgangspunkt sein,
 
 Deshalb würden wir drei Spalten anlegen: **muss sein**, **sollte sein**, **wäre schön**. So wird aus einer großen Wunschliste eine Entscheidung.
 
-**Rechenbeispiel: Haus von 1964:** Im Musterhaus (Rechenmodell) sollen zuerst die Böden neu. Unter den Böden liegen aber noch alte Leitungen. Wer den neuen Boden vorher verlegt, bezahlt ihn wahrscheinlich zweimal.
+**Rechenbeispiel: Haus von 1964:** Im Musterhaus sollen zuerst die Böden neu. Unter den Böden liegen aber noch alte Leitungen. Wer den neuen Boden vorher verlegt, bezahlt ihn wahrscheinlich zweimal.
 
 ## Wann ist ein Gutachten sinnvoll?
 

@@ -71,7 +71,7 @@ Für den Antrag brauchst du einen Liefer- oder Leistungsvertrag mit einer aufsch
 
 **Zuschuss oder Steuerbonus:** Statt des KfW-Zuschusses kannst du 20 % der Kosten über drei Jahre von der Steuer abziehen, aber nicht beides für dieselbe Heizung ([BEG EM, Nr. 8.6](https://www.bundesanzeiger.de/pub/publication/jLXvW09kHTQoDINAdoC/content/jLXvW09kHTQoDINAdoC/BAnz%20AT%2027.08.2026%20B1.pdf?inline)). Bei der Heizung bringt der Zuschuss rechnerisch meist mehr, weil schon die Grundförderung 30 % beträgt. Mehr dazu: [Steuerbonus § 35c](/altbau-sanieren/steuerbonus-35c).
 
-**Rechenbeispiel: Haus von 1964:** Im Musterhaus (Rechenmodell) wird nicht zuerst ein Gerät bestellt. Zuerst wird geprüft, wie viel Wärme das Haus nach der Sanierung überhaupt noch braucht.
+**Rechenbeispiel: Haus von 1964:** Im Musterhaus wird nicht zuerst ein Gerät bestellt. Zuerst wird geprüft, wie viel Wärme das Haus nach der Sanierung überhaupt noch braucht.
 
 ## Häufige Fragen
 
