@@ -5,7 +5,7 @@ seoTitel: "Steuerbonus § 35c: Sanierung von der Steuer absetzen"
 seoBeschreibung: "20 % der Sanierungskosten über drei Jahre von der Steuer abziehen: Voraussetzungen, Höchstbetrag, Ablauf und warum Zuschuss und Steuerbonus für dieselbe Maßnahme nicht gehen."
 stand: "2026-12-09"
 reihenfolge: 10
-freigegeben: "nein"
+freigegeben: "ja"
 ---
 **Kurz gesagt:** Nach § 35c EStG kannst du **20 % der Kosten** einer energetischen Sanierung von deiner Einkommensteuer abziehen: je **7 %** im Jahr des Abschlusses und im Folgejahr, **6 %** im dritten Jahr, insgesamt höchstens **40.000 € je Haus oder Wohnung**. Voraussetzung: Du wohnst selbst darin, das Gebäude ist älter als zehn Jahre, ein Fachunternehmen führt die Arbeiten aus und bescheinigt sie. **Für dieselbe Maßnahme gibt es entweder den Steuerbonus oder einen Zuschuss von KfW oder BAFA**, nicht beides. Das steht so im Gesetz und in der Förderrichtlinie.
 

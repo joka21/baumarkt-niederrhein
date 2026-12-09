@@ -16,7 +16,7 @@ export const FOERDERUNG_URL = "/foerderung";
 // Freigabe der Übersicht. false: noindex, nicht in Sitemap, llms.txt, Menü und Startseite.
 // Hier steht der Schalter, weil auch das Menü (Client-Komponente) ihn braucht. Das Frontmatter
 // `freigegeben` in uebersicht.md muss dazu passen, sonst bricht der Build ab.
-export const FOERDERUNG_FREIGEGEBEN = false;
+export const FOERDERUNG_FREIGEGEBEN = true;
 
 // Vermittlung: Knopf "Betrieb aus deiner Stadt anfragen" unter dem Ergebnis des Rechners.
 //

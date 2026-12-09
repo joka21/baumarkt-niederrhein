@@ -5,7 +5,7 @@ seoTitel: "Dämmung fördern 2027: BAFA-Zuschuss, Steuerbonus, Ablauf"
 seoBeschreibung: "Fassade, Dach oder Kellerdecke dämmen: 15 % BAFA-Zuschuss, Bonus mit Sanierungsfahrplan, 20 % Steuerbonus als Alternative. Mit Rechenbeispielen und Ablauf."
 stand: "2026-12-09"
 reihenfolge: 9
-freigegeben: "nein"
+freigegeben: "ja"
 ---
 **Kurz gesagt:** Für die Dämmung von Fassade, Dach, Geschossdecken oder Bodenflächen zahlt das BAFA **15 %** der förderfähigen Kosten, bis **30.000 €** für die erste Wohneinheit. Mit einem Sanierungsfahrplan (iSFP) steigt die Grenze auf **60.000 €**, und auf den Teil über 30.000 € gibt es **5 Prozentpunkte** mehr. Statt des Zuschusses kannst du **20 %** über drei Jahre von der Steuer abziehen, aber nicht beides für dieselbe Maßnahme. Für besonders schlecht gedämmte Häuser ist ab dem ersten Quartal 2027 ein zusätzlicher Bonus angekündigt.
 

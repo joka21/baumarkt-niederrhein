@@ -91,4 +91,4 @@ Korrigiert (alt → neu):
 
 - Name und Link kommen von Jo, nach der Liste der unteren Bauaufsichtsbehörden auf bauportal.nrw (Stand 02/2024): „Fachbereich 63 – Bauaufsicht“, Oberschlesienstraße 16, 47807 Krefeld, Seite „Allgemeine Bauberatung (Infobüro)“.
 - Automatisch nicht prüfbar, weil krefeld.de automatische Abrufe sperrt.
-- [ ] Jo prüft den Namen und den Link https://www.krefeld.de/de/organisation/630t2-allgemeine-bauberatung-infobuero/ im Browser, vor dem Deploy.
+- [x] Link von Jo im Browser geprüft (09.12.2026): stimmt.

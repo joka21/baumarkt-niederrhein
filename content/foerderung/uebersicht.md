@@ -5,7 +5,7 @@ seoTitel: "Förderung Sanierung NRW 2027: KfW, BAFA und Steuerbonus"
 seoBeschreibung: "Alle Förderwege für die Sanierung in NRW 2027: KfW-Heizungsförderung, BAFA-Zuschuss für Dämmung und Fenster, Steuerbonus § 35c und NRW.BANK. Mit Quellen."
 stand: "2026-12-09"
 reihenfolge: 0
-freigegeben: "nein"
+freigegeben: "ja"
 ---
 Für eine Sanierung gibt es in NRW fünf Geldquellen: die KfW für die Heizung, das BAFA für Dämmung, Fenster und Energieberatung, das Finanzamt über den Steuerbonus nach § 35c, die NRW.BANK mit Darlehen des Landes und manchmal die eigene Stadt. Welcher Weg für dich passt, hängt davon ab, was du machst, ob du selbst im Haus wohnst und wann du den Antrag stellst. Für die Heizung zählt das besonders: Ab dem 1. Februar 2027 sinken dort zwei Bausteine.
 
