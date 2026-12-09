@@ -3,6 +3,7 @@ slug: etappe-5
 titel: "Etappe 5: Solar gehört in den Plan, nicht an dessen Ende"
 seoTitel: "Etappe 5: Solar gehört in den Plan, nicht an dessen Ende"
 seoBeschreibung: "Die Dachkonstruktion haben wir bereits in Etappe 3 geprüft. Jetzt geht es um die Photovoltaikanlage."
+freigegeben: "nein"
 stand: "2026-11-29"
 reihenfolge: 5
 ---

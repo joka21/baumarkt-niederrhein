@@ -3,6 +3,7 @@ slug: etappe-6
 titel: "Etappe 6: Böden, Bad und der letzte Kontrollgang"
 seoTitel: "Etappe 6: Böden, Bad und der letzte Kontrollgang"
 seoBeschreibung: "Jetzt geht es endlich um den Bodenbelag. Innenausbau, Böden und Bad – und zum Schluss der letzte Kontrollgang."
+freigegeben: "nein"
 stand: "2026-11-29"
 reihenfolge: 6
 ---

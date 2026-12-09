@@ -34,7 +34,7 @@ Wie alt ist die Dachkonstruktion? Ist die Statik geeignet? Gibt es Verschattung?
 
 **Unser Tipp:** Frag lieber vorher: Muss da Solar aufs Dach? Wer das erst nach dem neuen Dach klärt, macht es sich unnötig kompliziert.
 
-[JO: lokaler Tipp]
+> **Jos Tipp:** Ob die Pflicht bei meinem Dach greift, würde ich bei der Bauaufsicht der Stadt erfragen, in Mönchengladbach ist das der [Fachbereich Bauordnung und Denkmalschutz](https://www.moenchengladbach.de/rathaus/buergerinfo-a-z/planen-bauen-mobilitaet-umwelt-dezernat-vi/fachbereich-bauordnung-und-denkmalschutz-63). Vom Dachdecker würde ich mir vorher genau aufschreiben lassen, was erneuert wird. Bei der Solarpflicht kommt es unter anderem darauf an, ob die Dachhaut vollständig erneuert wird.
 
 ## Gibt es Förderung für Dach und Solaranlage?
 
@@ -48,7 +48,7 @@ Die Solarpflicht selbst ist keine Förderung, sondern eine Vorgabe. Für die Tei
 
 <!-- foerderrechner-kasten -->
 
-[JO: deine Einschätzung]
+> **Jos Einschätzung:** Bei einem geeigneten Dach würde ich PV gleich mitrechnen lassen. Wenn das Gerüst schon steht, kann man die Arbeiten zusammen planen. Ich würde mir ein Angebot fürs Dach und eins mit PV geben lassen, den Speicher bitte extra ausgewiesen, damit ich sehe, was die Anlage allein kostet.
 
 ## Häufige Fragen
 
@@ -64,9 +64,7 @@ Die Solarpflicht selbst ist keine Förderung, sondern eine Vorgabe. Für die Tei
 
 ## Dachsanierung nicht zweimal planen
 
-Wenn du Dach, Dämmung und PV zusammen angehen willst, kläre den rechtlichen Teil vor der Dachbeauftragung. Wie Dach, Fenster und Solar zusammen geplant werden, zeigt [Etappe 3 unseres Sanierungsprojekts](/altbau-sanieren/unser-projekt/etappe-3). Das ersetzt keine Energieberatung: Ob und wie groß die Anlage auf deinem Dach sinnvoll ist, klärt eine Fachperson vor Ort.
-
-[JO: Foto?]
+Wenn du Dach, Dämmung und PV zusammen angehen willst, kläre den rechtlichen Teil vor der Dachbeauftragung. Das ersetzt keine Energieberatung: Ob und wie groß die Anlage auf deinem Dach sinnvoll ist, klärt eine Fachperson vor Ort.
 
 **Stand und Quellen:** Solarpflicht geprüft am 01.12.2026, Förderangaben am 09.12.2026  
 - [Land NRW – BauO NRW 2018, § 42a (Fassung gültig ab 01.09.2026)](https://recht.nrw.de/lrgv/gesetz/01092026-landesbauordnung-2018-bauo-nrw-2018/)  

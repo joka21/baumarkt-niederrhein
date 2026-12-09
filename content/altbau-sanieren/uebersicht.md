@@ -42,7 +42,7 @@ Wir begleiten auf diesen Seiten ein erfundenes Haus aus den 1960er-Jahren. Nicht
 
 Wie alt ist das Haus? Wie groß ist es? Welche Arbeiten sind bereits gemacht? Gibt es Feuchtigkeit, alte Leitungen oder einen unklaren Dachzustand? Erst wenn diese Fragen beantwortet sind, lassen sich Angebote sinnvoll vergleichen.
 
-Unsere [35-Punkte-Checkliste](/altbau-sanieren/checkliste) hilft beim Einstieg. Und wie die Entscheidungen an einem konkreten Haus aussehen, zeigt [unser Sanierungsprojekt](/altbau-sanieren/unser-projekt).
+Unsere [35-Punkte-Checkliste](/altbau-sanieren/checkliste) hilft beim Einstieg.
 
 ## Häufige Fragen
 

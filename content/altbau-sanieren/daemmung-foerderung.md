@@ -17,8 +17,6 @@ Quellen: [BAFA Gebäudehülle](https://www.bafa.de/DE/Energie/Effiziente_Gebaeud
 
 Die Richtlinie nennt die „Dämmung der Gebäudehülle (von Außenwänden, Dachflächen, Geschossdecken und Bodenflächen)“ ([BEG EM, Nr. 5.1 a](https://www.bundesanzeiger.de/pub/publication/jLXvW09kHTQoDINAdoC/content/jLXvW09kHTQoDINAdoC/BAnz%20AT%2027.08.2026%20B1.pdf?inline)). Fenster und Außentüren laufen über dasselbe Programm, aber als eigene Maßnahme. Welche technischen Mindestwerte erreicht werden müssen, steht im Infoblatt des BAFA zu den förderfähigen Maßnahmen; das prüft die Energieeffizienz-Expertin oder der -Experte, die du für den Antrag ohnehin brauchst.
 
-[JO: Foto?]
-
 ## Fördermöglichkeiten
 
 | Baustein | Höhe | Bedingung | Quelle |
@@ -36,8 +34,6 @@ Die 30.000-Euro-Schwelle für den iSFP-Bonus muss in einem Antrag erreicht werde
 
 Was die Dämmung bei dir kostet, hängt von Fläche, Material, Gerüst und Anschlüssen ab. Verlässlich ist nur ein Angebot für dein Haus.
 
-[JO: Kosten aus unserem Projekt?]
-
 Die Rechnung für eine Wohneinheit, wenn alle Voraussetzungen erfüllt sind:
 
 | Förderfähige Kosten | BAFA ohne iSFP | BAFA mit iSFP | Steuerbonus § 35c (20 %) |
@@ -50,7 +46,7 @@ Der Steuerbonus ist rechnerisch höher, kommt aber verteilt über drei Jahre (7 
 
 *Vereinfachte Rechnung, ein Antrag, ohne WPB-Bonus. Keine Förderzusage.*
 
-[JO: deine Einschätzung]
+> **Jos Einschätzung:** Wenn der Dachboden kalt bleiben soll und die oberste Geschossdecke kaum gedämmt ist, würde ich dort anfangen und die Kellerdecke gleich mit anschauen. Bei einer Klinkerfassade würde ich prüfen lassen, ob es einen geeigneten Hohlraum für eine Kerndämmung gibt. Wenn die Fassade ohnehin gemacht werden muss, würde ich die Dämmung direkt mit anbieten lassen.
 
 ## Ablauf in Schritten
 
@@ -69,7 +65,7 @@ Der Steuerbonus ist rechnerisch höher, kommt aber verteilt über drei Jahre (7 
 - **WPB-Bonus für Fenster erwarten.** Er ist nur für Dämmung angekündigt.
 - **Dämmung ohne Blick auf Feuchte und Lüftung.** Wie Dämmung, Fenster und Luftwechsel zusammenhängen, steht in [Neue Fenster im Altbau](/altbau-sanieren/fenster-lueftung).
 
-[JO: lokaler Tipp]
+> **Jos Tipp:** Bei alten Backstein-, Zechen- und Siedlungshäusern würde ich genau hinschauen: Wie ist die Wand aufgebaut? Gibt es feuchte Stellen? Soll die sichtbare Fassade erhalten bleiben, oder steht das Haus unter Denkmalschutz? Das würde ich klären, bevor ich mich für eine Dämmung entscheide.
 
 ## Das ersetzt keine Energieberatung
 

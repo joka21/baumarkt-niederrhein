@@ -34,7 +34,7 @@ function liste(eintraege: Eintrag[]): string {
 
 export async function GET() {
   const artikel = await artikelFuerSitemap();
-  const altbau = [...bereichsSeiten(), ...etappen()];
+  const altbau = [...bereichsSeiten(), ...etappen().filter((s) => s.freigegeben)];
   const staedte = freigegebeneStadtseiten();
   const gewerke = indexierbareGewerkseiten();
   const foerderung = FOERDERUNG_FREIGEGEBEN ? ladeFoerderUebersicht() : null;

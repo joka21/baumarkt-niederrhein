@@ -3,6 +3,7 @@ slug: etappe-2
 titel: "Etappe 2: Der Keller spricht mit"
 seoTitel: "Etappe 2: Der Keller spricht mit"
 seoBeschreibung: "Eigentlich wollten wir möglichst schnell ans Dach. Doch aus dem Keller kommt eine andere Nachricht. Die Feuchtespuren sind nicht eindeutig."
+freigegeben: "nein"
 stand: "2026-11-29"
 reihenfolge: 2
 ---

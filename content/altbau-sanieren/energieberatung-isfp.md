@@ -12,7 +12,7 @@ Ein Haus hat kein Problem damit, wenn Dach, Fenster und Heizung in einer sinnvol
 
 Wir würden ihn nicht nur wegen eines Förderbonus beauftragen. Interessant wird er, wenn er verhindert, dass man die falschen Dinge zur falschen Zeit macht.
 
-[JO: deine Einschätzung]
+> **Jos Einschätzung:** Wenn ich ein Einfamilienhaus über mehrere Jahre sanieren will, finde ich den Fahrplan sein Geld wert. Dann weiß ich zum Beispiel schon beim Fenstertausch, wie die Fenster sitzen müssen, wenn später die Fassade gedämmt wird. Habe ich nur eine einzelne, klar umrissene Maßnahme vor, würde ich erst einmal eine gezielte Beratung nehmen.
 
 ## Was macht die Energieberatung?
 
@@ -62,7 +62,7 @@ Ein Förderantrag muss rechtzeitig gestellt werden. Bei Maßnahmen gilt häufig 
 
 Wer das ganze Haus anfassen will, sollte beide Wege prüfen: einzelne Zuschüsse oder eine geförderte Effizienzhaus-Sanierung. Die Richtlinie für Einzelmaßnahmen sagt dazu: „Eine Kombination mit der BEG WG beziehungsweise der BEG NWG ist ausgeschlossen.“ BEG WG ist die Effizienzhaus-Förderung ([BEG EM, Nr. 8.6](https://www.bundesanzeiger.de/pub/publication/jLXvW09kHTQoDINAdoC/content/jLXvW09kHTQoDINAdoC/BAnz%20AT%2027.08.2026%20B1.pdf?inline)). Hier lohnt sich eine konkrete Förderstrategie, bevor Aufträge vergeben werden.
 
-[JO: lokaler Tipp]
+> **Jos Tipp:** Für einen Sanierungsfahrplan würde ich in der [Energieeffizienz-Expertenliste](https://www.energie-effizienz-experten.de/) unter „Wohngebäude“ mit meiner Postleitzahl suchen. Ich würde zwei oder drei Büros anrufen und allen dieselben Fragen stellen: Wann könnt ihr euch das Haus anschauen? Wann ist der Fahrplan fertig? Was kostet mich das am Ende?
 
 ## Häufige Fragen
 
@@ -79,8 +79,6 @@ Wer das ganze Haus anfassen will, sollte beide Wege prüfen: einzelne Zuschüsse
 Du musst nicht zuerst eine bestimmte Heizung kaufen. Such dir zuerst eine unabhängige Energieberatung. Geförderte Beraterinnen und Berater findest du in der Energieeffizienz-Expertenliste der dena unter „Wohngebäude“.
 
 Alle Förderwege im Überblick: [Förderung für die Sanierung in NRW](/foerderung).
-
-[JO: Foto?]
 
 **Stand und Quellen: 09.12.2026**  
 - [BAFA – Bundesförderung der Energieberatung für Wohngebäude](https://www.bafa.de/DE/Energie/Energieberatung/Energieberatung_Wohngebaeude/energieberatung_wohngebaeude_node.html)  

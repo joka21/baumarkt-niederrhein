@@ -3,6 +3,7 @@ slug: unser-projekt
 titel: "Ein altes Haus, viele Entscheidungen"
 seoTitel: "Unser Altbau-Projekt: Sechs Etappen, ein Beispielhaus"
 seoBeschreibung: "Ein fiktives Einfamilienhaus am Niederrhein, Baujahr 1964, 145 m² und ein Sanierungsbudget von 235.000 €: Wir erklären jede Etappe."
+freigegeben: "nein"
 stand: "2026-11-29"
 reihenfolge: 10
 ---

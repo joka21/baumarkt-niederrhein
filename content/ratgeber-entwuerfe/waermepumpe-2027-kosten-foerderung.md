@@ -37,7 +37,7 @@ Das steht fest und gilt für Anträge ab dem 1. Februar 2027:
 
 Entscheidend ist das Datum deines Antrags, nicht das Datum des Einbaus. Grundförderung und Einkommensbonus bleiben gleich. Quellen: [Richtlinie BEG EM, Nr. 8.3.1 und 8.4.4](https://www.bundesanzeiger.de/pub/publication/jLXvW09kHTQoDINAdoC/content/jLXvW09kHTQoDINAdoC/BAnz%20AT%2027.08.2026%20B1.pdf?inline), [KfW 458](https://www.kfw.de/inlandsfoerderung/Privatpersonen/Bestehende-Immobilie/F%C3%B6rderprodukte/Heizungsf%C3%B6rderung-f%C3%BCr-Privatpersonen-Wohngeb%C3%A4ude-(458)/); Stand 09.12.2026.
 
-[JO: deine Einschätzung]
+> **Jos Einschätzung:** Einem Freund würde ich sagen: Lass dir erst zeigen, welche Vorlauftemperatur dein Haus braucht, wo das Außengerät stehen soll und was der Einbau komplett kostet. Wenn das passt und der Tausch sowieso ansteht, würde ich allein für den Herkunftsbonus nicht warten. Nach dem Entwurf des Bundeswirtschaftsministeriums soll die Grundförderung ab Juli 2027 von 30 auf 15 Prozent sinken. Geräte, die die Herkunftsvorgaben erfüllen, sollen über den Bonus wieder auf 30 Prozent kommen. Stand 9. Dezember 2026 ist das noch ein Entwurf.
 
 ## Was ab Juli 2027 geplant ist
 
@@ -93,11 +93,7 @@ Der KfW-Antrag muss gestellt sein, **bevor du mit dem Vorhaben beginnst**. Dafü
 - **Alle Regeln zu KfW 458** im Detail: [KfW 458: Heizungsförderung im Altbau](/altbau-sanieren/heizungsfoerderung-kfw-458).
 - **Alle Förderwege im Überblick:** [Förderung für die Sanierung in NRW](/foerderung).
 
-[JO: lokaler Tipp]
-
 Das ersetzt keine Energieberatung: Ob eine Wärmepumpe zu deinem Haus passt, klärt eine Heizlastberechnung vor Ort.
-
-[JO: Foto?]
 
 ## Quellen
 

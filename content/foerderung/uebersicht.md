@@ -9,7 +9,7 @@ freigegeben: "nein"
 ---
 Für eine Sanierung gibt es in NRW fünf Geldquellen: die KfW für die Heizung, das BAFA für Dämmung, Fenster und Energieberatung, das Finanzamt über den Steuerbonus nach § 35c, die NRW.BANK mit Darlehen des Landes und manchmal die eigene Stadt. Welcher Weg für dich passt, hängt davon ab, was du machst, ob du selbst im Haus wohnst und wann du den Antrag stellst. Für die Heizung zählt das besonders: Ab dem 1. Februar 2027 sinken dort zwei Bausteine.
 
-[JO: deine Einschätzung]
+> **Jos Einschätzung:** Wenn die Heizung noch läuft, würde ich mit einer Energieberatung anfangen und erst klären, was am Haus in den nächsten Jahren sowieso ansteht. Wenn ich ohnehin dämmen will, würde ich das bei der Größe der neuen Heizung gleich mitrechnen. Ist die Heizung kaputt, muss ich schneller entscheiden. Auch dann würde ich die neue nach dem Wärmebedarf auslegen lassen.
 
 <!-- foerderrechner-kasten -->
 
@@ -86,7 +86,7 @@ Städtische Programme nennen wir nur, wenn die Stadt sie selbst veröffentlicht 
 
 **Krefeld:** Das städtische Programm „Klimafreundliches Wohnen in Krefeld“ (Photovoltaik, Speicher, Wallbox, Begrünung) ist laut Stadt ausgeschöpft ([krefeld.de](https://www.krefeld.de/klimafreundlicheswohnen), geprüft am 01.12.2026).
 
-[JO: lokaler Tipp]
+> **Jos Tipp:** Ich würde bei der [Energieberatung der Verbraucherzentrale NRW](https://www.verbraucherzentrale.nrw/beratungsstellen/energie) anfangen. Beratungsstellen gibt es in [Krefeld](https://www.verbraucherzentrale.nrw/beratungsstellen/krefeld) und [Mönchengladbach](https://www.verbraucherzentrale.nrw/beratungsstellen/moenchengladbach). Zum Termin würde ich die letzte Heizkostenabrechnung und, wenn vorhanden, den Energieausweis mitnehmen. Dann kann man am eigenen Haus besprechen, was sinnvoll ist und welche Förderung dafür infrage kommt.
 
 ## Häufige Fragen
 
@@ -101,8 +101,6 @@ Städtische Programme nennen wir nur, wenn die Stadt sie selbst veröffentlicht 
 ## Das ersetzt keine Energieberatung
 
 Diese Übersicht zeigt, welche Wege es gibt. Ob eine Maßnahme technisch zu deinem Haus passt und welche Reihenfolge sinnvoll ist, klärt eine Energieberatung vor Ort. Die Hälfte des Honorars übernimmt das BAFA.
-
-[JO: Foto?]
 
 **Stand und Quellen: 09.12.2026**  
 - [BMWE – Richtlinie BEG Einzelmaßnahmen vom 17. August 2026 (Bundesanzeiger, PDF)](https://www.bundesanzeiger.de/pub/publication/jLXvW09kHTQoDINAdoC/content/jLXvW09kHTQoDINAdoC/BAnz%20AT%2027.08.2026%20B1.pdf?inline)  

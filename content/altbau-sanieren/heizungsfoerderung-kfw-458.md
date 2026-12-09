@@ -44,7 +44,7 @@ Grundförderung und Einkommensbonus bleiben gleich. Quellen: [Richtlinie BEG EM,
 
 **Angekündigt für Wärmepumpen:** Die Richtlinie sieht „ab dem ersten Quartal 2027“ eine Grundförderung von 15 % für Wärmepumpen vor, dazu einen Wertschöpfungsbonus von 15 Prozentpunkten, wenn die Wärmepumpe ihren Ursprung in der EU hat ([BEG EM, Nr. 8.4.1 und 8.4.6](https://www.bundesanzeiger.de/pub/publication/jLXvW09kHTQoDINAdoC/content/jLXvW09kHTQoDINAdoC/BAnz%20AT%2027.08.2026%20B1.pdf?inline)). Einen festen Tag gibt es noch nicht; die KfW schreibt, der Bonus „soll“ im 1. Quartal 2027 eingeführt werden. Mehr dazu im Ratgeber [Wärmepumpe im Altbau 2027](/ratgeber/waermepumpe-2027-kosten-foerderung).
 
-[JO: deine Einschätzung]
+> **Jos Einschätzung:** Wenn die Heizung vernünftig geplant ist und das Angebot passt, würde ich den Antrag bis zum 31. Januar 2027 stellen. Ab dem 1. Februar sinkt der Klimageschwindigkeitsbonus für Berechtigte von 16 auf 12 Prozent. Gleichzeitig sinkt der Betrag, den die KfW für die erste Wohneinheit bei der Berechnung berücksichtigt, von 28.000 auf 27.250 Euro. Für die Frist würde ich aber keine Heizung übers Knie brechen.
 
 ## Drei einfache Beispiele
 
@@ -73,8 +73,6 @@ Für den Antrag brauchst du einen Liefer- oder Leistungsvertrag mit einer aufsch
 
 **Aus unserem Beispielhaus:** Wir haben nicht erst ein Gerät bestellt. Wir haben zuerst geprüft, wie viel Wärme das Haus nach der Sanierung überhaupt noch braucht.
 
-[JO: lokaler Tipp]
-
 ## Häufige Fragen
 
 **Sind 80 % Förderung für jeden möglich?** Nein. Die höhere Obergrenze gilt für selbstnutzende Eigentümer mit einem zu versteuernden Haushaltsjahreseinkommen bis 30.000 €, mit Familienzuschlag bis 40.000 €.
@@ -92,8 +90,6 @@ Für den Antrag brauchst du einen Liefer- oder Leistungsvertrag mit einer aufsch
 Bevor du ein Gerät aussuchst, lohnt sich der Blick auf das ganze Haus: [was eine Energieberatung bringt](/altbau-sanieren/energieberatung-isfp) und [in welcher Reihenfolge saniert wird](/altbau-sanieren/reihenfolge). Die Technik entscheidet sich nicht am Werbeprospekt. Das ersetzt keine Energieberatung: Heizlast und passende Technik klärt eine Fachperson vor Ort.
 
 Alle anderen Förderwege, von Dämmung bis Steuerbonus: [Förderung für die Sanierung in NRW im Überblick](/foerderung).
-
-[JO: Foto?]
 
 **Stand und Quellen: 09.12.2026**  
 - [BMWE – Richtlinie BEG Einzelmaßnahmen vom 17. August 2026 (Bundesanzeiger, PDF)](https://www.bundesanzeiger.de/pub/publication/jLXvW09kHTQoDINAdoC/content/jLXvW09kHTQoDINAdoC/BAnz%20AT%2027.08.2026%20B1.pdf?inline)  

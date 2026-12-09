@@ -71,5 +71,3 @@ Du kannst die Liste hier durchgehen oder als PDF ausdrucken. Sie ist bewusst ein
 ## Warum die Reihenfolge zählt
 
 Erst schauen, was das Haus braucht. Dann Schäden beheben, Hülle und Technik abstimmen und erst danach den Innenausbau schön machen. Es klingt einfach, spart aber oft unnötige Doppelarbeit. [Die sechs Phasen im Detail](/altbau-sanieren/reihenfolge).
-
-**Wie es an einem Beispiel aussieht:** [Unser Sanierungsprojekt in sechs Etappen](/altbau-sanieren/unser-projekt).

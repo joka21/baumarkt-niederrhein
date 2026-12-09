@@ -3,6 +3,7 @@ slug: etappe-3
 titel: "Etappe 3: Dach, Fassade und Fenster gehören zusammen"
 seoTitel: "Etappe 3: Dach, Fassade und Fenster gehören zusammen"
 seoBeschreibung: "Jetzt wird sichtbar etwas verändert. Wir planen die Dachsanierung, die Dämmung, die Fenster und Außentüren."
+freigegeben: "nein"
 stand: "2026-11-29"
 reihenfolge: 3
 ---

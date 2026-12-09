@@ -3,6 +3,7 @@ slug: etappe-4
 titel: "Etappe 4: Erst die Leitungen, dann der schöne Boden"
 seoTitel: "Etappe 4: Erst die Leitungen, dann der schöne Boden"
 seoBeschreibung: "Die alte Heizung muss raus. Gleichzeitig sollen Elektroleitungen, Wasseranschlüsse und Teile der Abwassertechnik geprüft und erneuert werden."
+freigegeben: "nein"
 stand: "2026-11-29"
 reihenfolge: 4
 ---

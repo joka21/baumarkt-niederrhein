@@ -3,6 +3,7 @@ slug: etappe-1
 titel: "Etappe 1: Der erste Rundgang verändert den Plan"
 seoTitel: "Etappe 1: Der erste Rundgang verändert den Plan"
 seoBeschreibung: "Die künftigen Bewohner haben schon Bilder von Böden und einer neuen Küche gespeichert. Der Altbau von 1964 soll endlich ihr Zuhause werden."
+freigegeben: "nein"
 stand: "2026-11-29"
 reihenfolge: 1
 ---

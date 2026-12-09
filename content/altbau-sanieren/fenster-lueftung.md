@@ -30,7 +30,7 @@ Gerade im Altbau würden wir auch auf Schallschutz, sommerliche Hitze und eine s
 
 **Gut zu wissen:** Mit neuen Fenstern kaufst du nicht nur bessere Scheiben. Du veränderst auch, wie dein Haus atmet – es verliert danach eben nicht mehr unkontrolliert Luft.
 
-[JO: lokaler Tipp]
+> **Jos Tipp:** Beim Angebot würde ich konkret fragen, wie die Anschlüsse an die Wand ausgeführt werden und wer das Thema Lüftung mitplant.
 
 ## Welche Förderung es für Fenster und Lüftung gibt
 
@@ -46,7 +46,7 @@ Gerade im Altbau würden wir auch auf Schallschutz, sommerliche Hitze und eine s
 
 <!-- foerderrechner-kasten -->
 
-[JO: deine Einschätzung]
+> **Jos Einschätzung:** Wenn beides ansteht, würde ich Fenster und Fassade zusammen planen. Müssen die Fenster zuerst raus, würde ich vor dem Einbau klären, wo sie sitzen und wie Laibung und Fensterbank später an die Dämmung anschließen. Bei dichteren Fenstern würde ich auch gleich prüfen lassen, ob ein Lüftungskonzept nötig ist. Sonst kann sich Feuchtigkeit an kalten Stellen sammeln.
 
 ## Wenn schon Schimmel da ist
 
@@ -64,9 +64,7 @@ Nicht überstreichen und hoffen. Zuerst die Ursache klären: Leckage, aufsteigen
 
 ## Fenster nicht isoliert entscheiden
 
-Wie Fenster, Dämmung und Lüftung zusammen geplant werden, zeigt [Etappe 3 unseres Sanierungsprojekts](/altbau-sanieren/unser-projekt/etappe-3). Erst die Zusammenhänge, dann die Lösung. Das ersetzt keine Energieberatung: Ob und welches Lüftungskonzept dein Haus braucht, klärt eine Fachperson vor Ort.
-
-[JO: Foto?]
+Fenster, Dämmung und Lüftung gehören in einen gemeinsamen Plan: erst die Zusammenhänge, dann die Lösung. Das ersetzt keine Energieberatung: Ob und welches Lüftungskonzept dein Haus braucht, klärt eine Fachperson vor Ort.
 
 **Stand und Quellen: 09.12.2026**  
 - [BAFA – Einzelmaßnahmen an der Gebäudehülle](https://www.bafa.de/DE/Energie/Effiziente_Gebaeude/Sanierung_Wohngebaeude/Gebaeudehuelle/gebaeudehuelle_node.html)  

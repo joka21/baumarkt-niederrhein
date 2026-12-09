@@ -1,5 +1,6 @@
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
+import { joKastenArt, knotenText } from "@/lib/jo-kasten";
 import { joLueckenBehandeln } from "@/lib/jo-luecken";
 
 // react-markdown gibt jeder eigenen Komponente den Syntaxbaum-Knoten ("node", mit
@@ -39,12 +40,26 @@ export const markdownComponents = {
   a: (props: React.AnchorHTMLAttributes<HTMLAnchorElement>) => (
     <a className="text-primary-strong underline underline-offset-2 hover:opacity-80" {...ohneNode(props)} />
   ),
-  blockquote: (props: React.HTMLAttributes<HTMLQuoteElement>) => (
-    <blockquote
-      className="mt-4 border-l-4 border-stroke pl-4 italic text-text"
-      {...ohneNode(props)}
-    />
-  ),
+  // "> **Jos Tipp:** …" und "> **Jos Einschätzung:** …" werden zum Kasten (lib/jo-kasten.ts).
+  blockquote: (props: React.HTMLAttributes<HTMLQuoteElement> & { node?: unknown }) => {
+    const art = joKastenArt(knotenText(props.node as Parameters<typeof knotenText>[0]));
+    if (art) {
+      return (
+        <aside
+          aria-label={art}
+          className="mt-6 rounded-r-lg border-l-4 border-primary bg-secondary/40 px-5 py-1 pb-4 text-text"
+        >
+          {props.children}
+        </aside>
+      );
+    }
+    return (
+      <blockquote
+        className="mt-4 border-l-4 border-stroke pl-4 italic text-text"
+        {...ohneNode(props)}
+      />
+    );
+  },
   code: (props: React.HTMLAttributes<HTMLElement>) => (
     <code className="rounded bg-surface px-1.5 py-0.5 text-sm text-text" {...ohneNode(props)} />
   ),

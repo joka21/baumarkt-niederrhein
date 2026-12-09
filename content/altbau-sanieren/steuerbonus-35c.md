@@ -48,7 +48,7 @@ Wir haben das in beiden Regelwerken geprüft:
 
 **Verschiedene Maßnahmen darfst du kombinieren.** Die Richtlinie nennt selbst das Beispiel: Heizung mit Zuschuss, Dämmung über die Steuer.
 
-[JO: deine Einschätzung]
+> **Jos Einschätzung:** Meine Faustregel: Rechne beide Varianten in Euro aus, bevor du den Auftrag vergibst. Bei einem selbst bewohnten Eigenheim kann sich der Steuerbonus lohnen, wenn du in allen drei Jahren genug Einkommensteuer zahlst und unterm Strich mehr herauskommt als beim Zuschuss. Die Steuerermäßigung verteilt sich auf 7, 7 und 6 Prozent. Für dieselbe Maßnahme musst du dich entscheiden.
 
 ## Rechenbeispiel
 
@@ -75,8 +75,6 @@ Zum Vergleich: Für dieselben 30.000 € gäbe es vom BAFA 15 %, also 4.500 € 
 4. **Bescheinigung anfordern:** Das Fachunternehmen stellt sie nach amtlichem Muster aus.
 5. **In der Steuererklärung angeben**, für das Jahr, in dem die Maßnahme abgeschlossen ist, und in den beiden Folgejahren.
 
-[JO: lokaler Tipp]
-
 ## Typische Fehler
 
 - **Bar bezahlt.** Das Gesetz verlangt die Zahlung auf das Konto des Unternehmens.
@@ -100,8 +98,6 @@ Ob eine Maßnahme technisch passt, klärt eine Energieberatung vor Ort. Wie sich
 **Wie viel kann ich höchstens absetzen?** 40.000 € Steuerermäßigung je Haus oder Wohnung, verteilt auf drei Jahre.
 
 **Bis wann gilt der Steuerbonus?** Für Maßnahmen, die vor dem 1. Januar 2030 abgeschlossen sind.
-
-[JO: Foto?]
 
 ## Weiter
 
