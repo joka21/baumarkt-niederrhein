@@ -6,7 +6,7 @@ import type { Baumarkt, Fachmarkt, Stadtseite } from "@/lib/staedte/typen";
 // Live schalten: Angaben prüfen, offene TODOs klären, freigegeben auf true, stand anpassen.
 //
 // Recherche vom 09.12.2026, nur Angaben von den offiziellen Seiten der Märkte bzw.
-// Betreiber. Branchenverzeichnisse sind keine Quelle. Offene Punkte: docs/STADTSEITEN-TODO.md.
+// Betreiber. Branchenverzeichnisse sind keine Quelle. Offene Punkte: lib/staedte/TODO.md.
 
 const MO_FR: Baumarkt["oeffnungszeiten"][number]["tage"] = ["Mo", "Di", "Mi", "Do", "Fr"];
 const MO_SA: Baumarkt["oeffnungszeiten"][number]["tage"] = [...MO_FR, "Sa"];

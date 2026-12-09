@@ -1,15 +1,16 @@
 import { Fragment } from "react";
 import type { Metadata } from "next";
+import { seitenMetadata } from "@/lib/seiten";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { KONTAKT_EMAIL, KONTAKT_TELEFON, IMPRESSUM_ANBIETER } from "@/lib/kontakt";
 
-export const metadata: Metadata = {
-  title: "Impressum",
-  description:
+export const metadata: Metadata = seitenMetadata({
+  titel: "Impressum",
+  beschreibung:
     "Impressum von Baumarkt Niederrhein: Anbieterkennzeichnung, Kontakt, Umsatzsteuer-ID und redaktionell Verantwortlicher des Ratgebers vom Niederrhein.",
-  alternates: { canonical: "/impressum" },
-};
+  url: "/impressum",
+});
 
 const LINK = "text-primary-strong underline underline-offset-2 hover:opacity-80";
 

@@ -16,8 +16,11 @@ import type {
 // der Verbraucherzentrale. Quellen und offene Punkte, auch zu Fachmärkten und Umland:
 // docs/RECHERCHE-krefeld.md.
 //
-// Stadtteile vom Betreiber bestätigt (01.12.2026): Mevissenstraße = Inrath,
-// Untergath = Königshof.
+// Stadtteile (09.12.2026) nach amtlichen Daten der Stadt Krefeld (KRZN, Open Data):
+// Hauskoordinaten https://ckan.open.nrw.de/dataset/adressen-stadt-krefeld-odp, je Adresse
+// dem Stadtteil aus dem WFS Kommunalbezirke (Layer skre_stadtteile) zugeordnet. Namen in
+// der amtlichen Schreibweise. Der Dießemer Bruch liegt in drei Stadtteilen: gerade
+// Hausnummern 10–180 = Oppum, ungerade ab 55 = Dießem/Lehmheide.
 
 const MO_SA: Baumarkt["oeffnungszeiten"][number]["tage"] = ["Mo", "Di", "Mi", "Do", "Fr", "Sa"];
 
@@ -28,7 +31,7 @@ const maerkte: Baumarkt[] = [
     strasse: "Mevissenstraße 75",
     plz: "47803",
     ort: "Krefeld",
-    stadtteil: "Inrath",
+    stadtteil: "Kempener Feld",
     oeffnungszeiten: [{ tage: MO_SA, von: "07:00", bis: "20:00" }],
     sortiment:
       "Großes Fachcentrum mit Drive-in-Arena und Profi-Depot, Holzzuschnitt und Farbmischcenter.",
@@ -42,13 +45,15 @@ const maerkte: Baumarkt[] = [
     strasse: "Untergath 89",
     plz: "47805",
     ort: "Krefeld",
-    stadtteil: "Königshof",
+    // TODO: Untergath 89 fehlt im amtlichen Adressbestand (vergeben sind 5–55 und 91, alle in
+    // Fischeln). Hausnummer klären; bis dahin kein Stadtteil.
+    stadtteil: "",
     oeffnungszeiten: [{ tage: MO_SA, von: "08:00", bis: "20:00" }],
     sortiment:
       "Fachcentrum mit Stadtgarten, Holzzuschnitt, Farbmischcenter, Schlüssel- und Schärfdienst.",
     website: "https://www.bauhaus.info/fc/krefeld-untergath/541",
     telefon: "02151 3738-0",
-    quelle: "bauhaus.info, Fachcentrum-Seite, geprüft 01.12.2026",
+    quelle: "https://www.bauhaus.info/fc/krefeld-untergath/541, geprüft 01.12.2026 und erneut 09.12.2026",
   },
   {
     geprueft: true,
@@ -56,7 +61,7 @@ const maerkte: Baumarkt[] = [
     strasse: "Mevissenstraße 45",
     plz: "47803",
     ort: "Krefeld",
-    stadtteil: "Inrath",
+    stadtteil: "Kempener Feld",
     oeffnungszeiten: [{ tage: MO_SA, von: "07:00", bis: "20:00" }],
     sortiment: "Bau- und Gartenmarkt mit Baustoffen, Holz, Farben und Gartencenter.",
     website: "https://www.hornbach.de/mein-markt/baumarkt-hornbach-krefeld/",
@@ -93,7 +98,6 @@ const fachmaerkte: Fachmarkt[] = [
     strasse: "Dießemer Bruch 167",
     plz: "47805",
     ort: "Krefeld",
-    // Stadtteil vom Betreiber bestätigt (01.12.2026), einheitlich mit den Nachbarn am Dießemer Bruch.
     stadtteil: "Dießem/Lehmheide",
     oeffnungszeiten: [
       { tage: MO_FR, von: "07:00", bis: "17:00" },
@@ -105,14 +109,13 @@ const fachmaerkte: Fachmarkt[] = [
     quelle: "bauenundleben.de, Standortseite, geprüft 01.12.2026",
   },
   {
-    // Stadtteil vom Betreiber bestätigt (01.12.2026).
     geprueft: true,
     kategorie: "Fliesen",
     name: "Fliesenmax Krefeld",
     strasse: "Dießemer Bruch 150",
     plz: "47805",
     ort: "Krefeld",
-    stadtteil: "Dießem/Lehmheide",
+    stadtteil: "Oppum",
     oeffnungszeiten: [
       { tage: MO_FR, von: "07:30", bis: "18:00" },
       { tage: ["Sa"], von: "09:00", bis: "15:00" },
@@ -120,10 +123,9 @@ const fachmaerkte: Fachmarkt[] = [
     sortiment: "Fliesen, Designböden, Sanitär, Wandfarben",
     website: "https://www.fliesenmax.de/fliesen-krefeld.html",
     telefon: "02151 5247515",
-    quelle: "fliesenmax.de, Standortseite, geprüft 01.12.2026; Stadtteil vom Betreiber bestätigt",
+    quelle: "fliesenmax.de, Standortseite, geprüft 01.12.2026; Stadtteil laut amtlichen Daten (09.12.2026)",
   },
   {
-    // Stadtteil vom Betreiber bestätigt (01.12.2026).
     geprueft: true,
     kategorie: "Bad",
     name: "badpunkt Krefeld – Zimmer und Kellermann",
@@ -139,10 +141,9 @@ const fachmaerkte: Fachmarkt[] = [
     sortiment: "Badausstellung",
     website: "https://www.badpunkt.de/ausstellungen/zimmer-und-kellermann/krefeld/",
     telefon: "02151 8053-0",
-    quelle: "badpunkt.de, Ausstellungsseite, geprüft 01.12.2026; Stadtteil vom Betreiber bestätigt",
+    quelle: "badpunkt.de, Ausstellungsseite, geprüft 01.12.2026; Stadtteil laut amtlichen Daten (09.12.2026)",
   },
   {
-    // Stadtteil vom Betreiber bestätigt (01.12.2026).
     geprueft: true,
     kategorie: "Boden & Renovierung",
     name: "tedox Krefeld",
@@ -158,7 +159,7 @@ const fachmaerkte: Fachmarkt[] = [
     sortiment: "Boden, Tapeten, Malerbedarf",
     website: "https://www.tedox.de/standorte/krefeld",
     telefon: "02151 645350",
-    quelle: "tedox.de, Standortseite, geprüft 01.12.2026; Stadtteil vom Betreiber bestätigt",
+    quelle: "tedox.de, Standortseite, geprüft 01.12.2026; Stadtteil laut amtlichen Daten (09.12.2026)",
   },
 
   // --- Offen (nur aus Branchenverzeichnissen bekannt, vor Verwendung prüfen) ---
@@ -301,11 +302,12 @@ export const krefeld: Stadtseite = {
   nachbarstaedte: ["moenchengladbach", "viersen", "moers", "kempen", "neuss"],
   seoTitel: "Baumarkt Krefeld: alle Baumärkte mit Öffnungszeiten | Baumarkt Niederrhein",
   seoBeschreibung:
-    "BAUHAUS und HORNBACH in Krefeld mit Adresse und Öffnungszeiten, dazu Fliesen, Baustoffe und Bodenbedarf in Dießem und Bockum. Geprüft auf den Seiten der Märkte.",
+    "BAUHAUS und HORNBACH in Krefeld mit Adresse und Öffnungszeiten, dazu Fliesen, Baustoffe und Bodenbedarf am Dießemer Bruch und in Bockum. Geprüft auf den Seiten der Märkte.",
   h1: "Baumärkte in Krefeld",
+  // Freigegeben von Jo am 09.12.2026. "drei" geprüft: OBI, toom und hagebaumarkt haben laut
+  // offizieller Marktliste bzw. Sitemap der Ketten keinen Markt in Krefeld (09.12.2026).
   einleitung: [
-    "Zwei der drei Krefelder Baumärkte liegen an der Mevissenstraße in Inrath: BAUHAUS und HORNBACH. Den zweiten BAUHAUS findest du an der Untergath in Königshof.",
-    "Fliesen, Baustoffe und Bodenbelag findest du vor allem am Dießemer Bruch, Baustoffe auch in Bockum. Dazu kommen Förderung und Energieberatung für deine Sanierung in Krefeld.",
+    "In Krefeld gibt es drei große Baumärkte: BAUHAUS und HORNBACH liegen beide an der Mevissenstraße, ein zweiter BAUHAUS an der Untergath. Für Fliesen, Baustoffe und Bodenbeläge lohnen sich die Fachmärkte am Dießemer Bruch und in Bockum. Unten findest du alle Adressen und Öffnungszeiten – und wenn du sanieren willst, auch Förderung und Energieberatung in Krefeld.",
   ],
   bild: "/bilder/startseite-altbau-sanieren-niederrhein.webp",
   bildAlt:

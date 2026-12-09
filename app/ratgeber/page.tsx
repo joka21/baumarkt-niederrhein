@@ -4,16 +4,16 @@ import Link from "next/link";
 import { artikelUebersicht } from "@/lib/artikel";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import { RATGEBER_META } from "@/lib/seiten";
+import { RATGEBER_META, seitenMetadata } from "@/lib/seiten";
 
 // Statisch erzeugt, stündlich aktualisiert (ISR).
 export const revalidate = 3600;
 
-export const metadata: Metadata = {
-  title: RATGEBER_META.titel,
-  description: RATGEBER_META.beschreibung,
-  alternates: { canonical: "/ratgeber" },
-};
+export const metadata: Metadata = seitenMetadata({
+  titel: RATGEBER_META.titel,
+  beschreibung: RATGEBER_META.beschreibung,
+  url: "/ratgeber",
+});
 
 const datumFormat = new Intl.DateTimeFormat("de-DE", { dateStyle: "long" });
 

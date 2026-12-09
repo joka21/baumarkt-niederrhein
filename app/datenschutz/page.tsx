@@ -1,16 +1,17 @@
 import type { Metadata } from "next";
+import { seitenMetadata } from "@/lib/seiten";
 import Link from "next/link";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import MatomoOptOut from "@/components/MatomoOptOut";
 import { KONTAKT_EMAIL } from "@/lib/kontakt";
 
-export const metadata: Metadata = {
-  title: "Datenschutzerklärung",
-  description:
+export const metadata: Metadata = seitenMetadata({
+  titel: "Datenschutzerklärung",
+  beschreibung:
     "Datenschutzerklärung von Baumarkt Niederrhein: welche Daten beim Besuch der Website und bei Kontakt per E-Mail verarbeitet werden und welche Rechte gelten.",
-  alternates: { canonical: "/datenschutz" },
-};
+  url: "/datenschutz",
+});
 
 // Quelle: Datenschutz-Generator.de (Dr. Thomas Schwenke), Stand 2. Oktober 2026.
 // Übernommen wurden nur die Abschnitte, die auf diese Website zutreffen.

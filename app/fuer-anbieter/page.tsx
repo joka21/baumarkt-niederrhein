@@ -1,15 +1,16 @@
 import type { Metadata } from "next";
+import { seitenMetadata } from "@/lib/seiten";
 import Image from "next/image";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { mailtoLink } from "@/lib/kontakt";
 
-export const metadata: Metadata = {
-  title: "Für Betriebe am Niederrhein",
-  description:
+export const metadata: Metadata = seitenMetadata({
+  titel: "Für Betriebe am Niederrhein",
+  beschreibung:
     "Handwerksbetriebe und Händler vom Niederrhein können sich für das Verzeichnis von Baumarkt Niederrhein vormerken lassen.",
-  alternates: { canonical: "/fuer-anbieter" },
-};
+  url: "/fuer-anbieter",
+});
 
 const aufnahme = [
   "Handwerksbetriebe aller Gewerke",

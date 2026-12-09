@@ -13,15 +13,15 @@ import {
   VERANTWORTLICH,
 } from "@/lib/redaktion";
 
-import { UEBER_UNS_META } from "@/lib/seiten";
+import { UEBER_UNS_META, seitenMetadata } from "@/lib/seiten";
 
 const BESCHREIBUNG = UEBER_UNS_META.beschreibung;
 
-export const metadata: Metadata = {
-  title: UEBER_UNS_META.titel,
-  description: BESCHREIBUNG,
-  alternates: { canonical: UEBER_UNS_URL },
-};
+export const metadata: Metadata = seitenMetadata({
+  titel: UEBER_UNS_META.titel,
+  beschreibung: BESCHREIBUNG,
+  url: UEBER_UNS_URL,
+});
 
 const TEXTLINK = "text-primary-strong underline underline-offset-2 hover:opacity-80";
 

@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+
 // Titel und Beschreibungen fester Seiten. Die Seiten nutzen sie für ihre Metadaten,
 // app/llms.txt liest sie mit, damit beide gleich bleiben.
 
@@ -24,3 +26,34 @@ export const BAUMAERKTE_META = {
   beschreibung:
     "Baumärkte und Fachmärkte am Niederrhein nach Stadt: Adressen, Öffnungszeiten und Services, geprüft auf den Websites der Märkte. Mit Stand-Datum je Stadt.",
 };
+
+/**
+ * Metadaten einer festen Seite: Titel, Beschreibung, Canonical und passende Open-Graph-
+ * und Twitter-Angaben. Ohne eigenes openGraph erbt eine Seite og:url "/" und den Titel der
+ * Startseite aus dem Layout.
+ */
+export function seitenMetadata({
+  titel,
+  beschreibung,
+  url,
+}: {
+  titel: string;
+  beschreibung: string;
+  url: string;
+}): Metadata {
+  const vollerTitel = `${titel} | Baumarkt Niederrhein`;
+  return {
+    title: titel,
+    description: beschreibung,
+    alternates: { canonical: url },
+    openGraph: {
+      type: "website",
+      locale: "de_DE",
+      url,
+      siteName: "Baumarkt Niederrhein",
+      title: vollerTitel,
+      description: beschreibung,
+    },
+    twitter: { card: "summary_large_image", title: vollerTitel, description: beschreibung },
+  };
+}
