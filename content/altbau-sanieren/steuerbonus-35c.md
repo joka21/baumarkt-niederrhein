@@ -9,7 +9,7 @@ freigegeben: "nein"
 ---
 **Kurz gesagt:** Nach § 35c EStG kannst du **20 % der Kosten** einer energetischen Sanierung von deiner Einkommensteuer abziehen: je **7 %** im Jahr des Abschlusses und im Folgejahr, **6 %** im dritten Jahr, insgesamt höchstens **40.000 € je Haus oder Wohnung**. Voraussetzung: Du wohnst selbst darin, das Gebäude ist älter als zehn Jahre, ein Fachunternehmen führt die Arbeiten aus und bescheinigt sie. **Für dieselbe Maßnahme gibt es entweder den Steuerbonus oder einen Zuschuss von KfW oder BAFA**, nicht beides. Das steht so im Gesetz und in der Förderrichtlinie.
 
-Quellen: [§ 35c EStG](https://www.gesetze-im-internet.de/estg/__35c.html), [Richtlinie BEG EM, Nr. 8.6](https://www.energiewechsel.de/KAENEF/Redaktion/DE/PDF-Anlagen/BEG/beg-richtlinien-juli-2026/20260720-beg-einzelmassnahmen.pdf?__blob=publicationFile); Stand 09.12.2026.
+Quellen: [§ 35c EStG](https://www.gesetze-im-internet.de/estg/__35c.html), [Richtlinie BEG EM, Nr. 8.6](https://www.bundesanzeiger.de/pub/publication/jLXvW09kHTQoDINAdoC/content/jLXvW09kHTQoDINAdoC/BAnz%20AT%2027.08.2026%20B1.pdf?inline); Stand 09.12.2026.
 
 <!-- foerderrechner-kasten -->
 
@@ -113,6 +113,6 @@ Ob eine Maßnahme technisch passt, klärt eine Energieberatung vor Ort. Wie sich
 - [§ 35c EStG](https://www.gesetze-im-internet.de/estg/__35c.html)  
 - [§ 52 Abs. 35a EStG](https://www.gesetze-im-internet.de/estg/__52.html)  
 - [Energetische Sanierungsmaßnahmen-Verordnung (ESanMV)](https://www.gesetze-im-internet.de/esanmv/)  
-- [BMWE – Richtlinie BEG Einzelmaßnahmen, Fassung Juli 2026, Nr. 8.6 (PDF)](https://www.energiewechsel.de/KAENEF/Redaktion/DE/PDF-Anlagen/BEG/beg-richtlinien-juli-2026/20260720-beg-einzelmassnahmen.pdf?__blob=publicationFile)  
+- [BMWE – Richtlinie BEG Einzelmaßnahmen vom 17. August 2026, Nr. 8.6 (Bundesanzeiger, PDF)](https://www.bundesanzeiger.de/pub/publication/jLXvW09kHTQoDINAdoC/content/jLXvW09kHTQoDINAdoC/BAnz%20AT%2027.08.2026%20B1.pdf?inline)  
 - [BAFA – Einzelmaßnahmen an der Gebäudehülle](https://www.bafa.de/DE/Energie/Effiziente_Gebaeude/Sanierung_Wohngebaeude/Gebaeudehuelle/gebaeudehuelle_node.html)  
 - [KfW – Heizungsförderung für Privatpersonen (458)](https://www.kfw.de/inlandsfoerderung/Privatpersonen/Bestehende-Immobilie/F%C3%B6rderprodukte/Heizungsf%C3%B6rderung-f%C3%BCr-Privatpersonen-Wohngeb%C3%A4ude-(458)/)

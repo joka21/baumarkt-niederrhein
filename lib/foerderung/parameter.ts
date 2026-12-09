@@ -25,8 +25,8 @@ export const QUELLEN: { titel: string; url: string }[] = [
     url: "https://www.kfw.de/inlandsfoerderung/Privatpersonen/Bestehende-Immobilie/F%C3%B6rderprodukte/Heizungsf%C3%B6rderung-f%C3%BCr-Privatpersonen-Wohngeb%C3%A4ude-(458)/",
   },
   {
-    titel: "BMWE: Richtlinie BEG Einzelmaßnahmen, Fassung Juli 2026 (PDF)",
-    url: "https://www.energiewechsel.de/KAENEF/Redaktion/DE/PDF-Anlagen/BEG/beg-richtlinien-juli-2026/20260720-beg-einzelmassnahmen.pdf?__blob=publicationFile",
+    titel: "BMWE: Richtlinie BEG Einzelmaßnahmen vom 17. August 2026, BAnz AT 27.08.2026 B1 (PDF)",
+    url: "https://www.bundesanzeiger.de/pub/publication/jLXvW09kHTQoDINAdoC/content/jLXvW09kHTQoDINAdoC/BAnz%20AT%2027.08.2026%20B1.pdf?inline",
   },
   {
     titel: "BAFA: Einzelmaßnahmen an der Gebäudehülle",
@@ -35,6 +35,10 @@ export const QUELLEN: { titel: string; url: string }[] = [
   {
     titel: "BAFA: Energieberatung für Wohngebäude",
     url: "https://www.bafa.de/DE/Energie/Energieberatung/Energieberatung_Wohngebaeude/energieberatung_wohngebaeude_node.html",
+  },
+  {
+    titel: "BMWE: Konsultationsentwurf Wertschöpfungsanforderungen für Wärmepumpen, November 2026 (PDF)",
+    url: "https://www.energiewechsel.de/KAENEF/Redaktion/DE/Downloads/konsultation-beg-wertschoepfungsanforderung.pdf?__blob=publicationFile&v=3",
   },
   {
     titel: "§ 35c EStG (gesetze-im-internet.de)",
@@ -204,13 +208,14 @@ export const SOLARPFLICHT = {
 
 export const ANGEKUENDIGT = {
   /** KfW 458: Wertschöpfungsbonus für Wärmepumpen. Richtlinie BEG EM Nr. 8.4.1 c und 8.4.6:
-   *  "ab Quartal 1 2027", ohne Tag; KfW (Seite Anpassungen 2026, 09.12.2026): "soll"
+   *  "ab dem ersten Quartal 2027", ohne Tag; KfW (Seite Anpassungen 2026, 09.12.2026): "soll"
    *  im 1. Quartal 2027 eingeführt werden. Kein festes Datum, daher nur Hinweis. */
   waermepumpe: {
     startdatum: null as string | null,
     /** ursprünglich von der KfW angekündigt, für den Hinweistext ("für das …") */
     zeitraum: "erste Quartal 2027",
-    /** geplanter Start laut Umsetzungskonzept (Konsultationsentwurf) des BMWE vom 18.11.2026,
+    /** geplanter Start laut Regelungsentwurf des BMWE (Konsultation November/Dezember 2026,
+     *  Nr. 4.1.3.3: "ab dem 01.07.2027"; geprüft 09.12.2026),
      *  https://www.energiewechsel.de/KAENEF/Redaktion/DE/Downloads/konsultation-beg-wertschoepfungsanforderung.pdf
      *  Nur Text für den Hinweis; gerechnet wird erst, wenn startdatum gesetzt ist. */
     geplanterStart: "1. Juli 2027",
@@ -220,7 +225,7 @@ export const ANGEKUENDIGT = {
     wertschoepfungsbonus: 15,
   },
   /** BAFA: Bonus für Worst Performing Buildings (WPB), nur Dämmung (Nr. 5.1 a), nicht Fenster.
-   *  Richtlinie BEG EM Nr. 8.4.3: "ab Quartal 1 2027" 5 Prozentpunkte, mit iSFP, höchstens
+   *  Richtlinie BEG EM Nr. 8.4.3: "ab dem ersten Quartal 2027" 5 Prozentpunkte, mit iSFP, höchstens
    *  drei Anträge; BAFA: "Ab voraussichtlich Q1 2027". Kein festes Datum, daher nur Hinweis. */
   daemmbonus: {
     startdatum: null as string | null,

@@ -34,13 +34,13 @@ Gerade im Altbau würden wir auch auf Schallschutz, sommerliche Hitze und eine s
 
 ## Welche Förderung es für Fenster und Lüftung gibt
 
-**Fenster und Außentüren:** Das BAFA zahlt **15 %** der förderfähigen Kosten, bis 30.000 € für die erste Wohneinheit, mit Sanierungsfahrplan bis 60.000 € und 5 Prozentpunkten mehr auf den Teil über 30.000 €. Für den Antrag brauchst du eine Energieeffizienz-Expertin oder einen -Experten, und du stellst ihn vor dem Auftrag, mit einem Vertrag unter Fördervorbehalt ([BAFA](https://www.bafa.de/DE/Energie/Effiziente_Gebaeude/Sanierung_Wohngebaeude/Gebaeudehuelle/gebaeudehuelle_node.html); [Richtlinie BEG EM, Nr. 5.1 b und 9.2.1](https://www.energiewechsel.de/KAENEF/Redaktion/DE/PDF-Anlagen/BEG/beg-richtlinien-juli-2026/20260720-beg-einzelmassnahmen.pdf?__blob=publicationFile)).
+**Fenster und Außentüren:** Das BAFA zahlt **15 %** der förderfähigen Kosten, bis 30.000 € für die erste Wohneinheit, mit Sanierungsfahrplan bis 60.000 € und 5 Prozentpunkten mehr auf den Teil über 30.000 €. Für den Antrag brauchst du eine Energieeffizienz-Expertin oder einen -Experten, und du stellst ihn vor dem Auftrag, mit einem Vertrag unter Fördervorbehalt ([BAFA](https://www.bafa.de/DE/Energie/Effiziente_Gebaeude/Sanierung_Wohngebaeude/Gebaeudehuelle/gebaeudehuelle_node.html); [Richtlinie BEG EM, Nr. 5.1 b und 9.2.1](https://www.bundesanzeiger.de/pub/publication/jLXvW09kHTQoDINAdoC/content/jLXvW09kHTQoDINAdoC/BAnz%20AT%2027.08.2026%20B1.pdf?inline)).
 
-**Lüftungsanlage:** Einbau oder Austausch einer Lüftungsanlage, auch mit Wärmerückgewinnung, ist über dasselbe Programm als Anlagentechnik mit **15 %** förderfähig ([BEG EM, Nr. 5.2 a und 8.4.1](https://www.energiewechsel.de/KAENEF/Redaktion/DE/PDF-Anlagen/BEG/beg-richtlinien-juli-2026/20260720-beg-einzelmassnahmen.pdf?__blob=publicationFile)).
+**Lüftungsanlage:** Einbau oder Austausch einer Lüftungsanlage, auch mit Wärmerückgewinnung, ist über dasselbe Programm als Anlagentechnik mit **15 %** förderfähig ([BEG EM, Nr. 5.2 a und 8.4.1](https://www.bundesanzeiger.de/pub/publication/jLXvW09kHTQoDINAdoC/content/jLXvW09kHTQoDINAdoC/BAnz%20AT%2027.08.2026%20B1.pdf?inline)).
 
 **Steuerbonus statt Zuschuss:** Neue Fenster und Außentüren sowie eine Lüftungsanlage stehen auch in der Liste des § 35c: **20 %** der Kosten über drei Jahre, wenn du selbst im Haus wohnst und es älter als zehn Jahre ist ([§ 35c EStG](https://www.gesetze-im-internet.de/estg/__35c.html)). Für dieselbe Maßnahme geht nur Zuschuss oder Steuer.
 
-**Nicht für Fenster:** Der für 2027 angekündigte Bonus für besonders schlecht gedämmte Häuser gilt nur für Dämmung ([BEG EM, Nr. 8.4.3](https://www.energiewechsel.de/KAENEF/Redaktion/DE/PDF-Anlagen/BEG/beg-richtlinien-juli-2026/20260720-beg-einzelmassnahmen.pdf?__blob=publicationFile)).
+**Nicht für Fenster:** Der für 2027 angekündigte Bonus für besonders schlecht gedämmte Häuser gilt nur für Dämmung ([BEG EM, Nr. 8.4.3](https://www.bundesanzeiger.de/pub/publication/jLXvW09kHTQoDINAdoC/content/jLXvW09kHTQoDINAdoC/BAnz%20AT%2027.08.2026%20B1.pdf?inline)).
 
 *Stand der Förderangaben: 09.12.2026.* Alle Wege im Überblick: [Förderung für die Sanierung in NRW](/foerderung).
 
@@ -70,5 +70,5 @@ Wie Fenster, Dämmung und Lüftung zusammen geplant werden, zeigt [Etappe 3 unse
 
 **Stand und Quellen: 09.12.2026**  
 - [BAFA – Einzelmaßnahmen an der Gebäudehülle](https://www.bafa.de/DE/Energie/Effiziente_Gebaeude/Sanierung_Wohngebaeude/Gebaeudehuelle/gebaeudehuelle_node.html)  
-- [BMWE – Richtlinie BEG Einzelmaßnahmen, Fassung Juli 2026 (PDF)](https://www.energiewechsel.de/KAENEF/Redaktion/DE/PDF-Anlagen/BEG/beg-richtlinien-juli-2026/20260720-beg-einzelmassnahmen.pdf?__blob=publicationFile)  
+- [BMWE – Richtlinie BEG Einzelmaßnahmen vom 17. August 2026 (Bundesanzeiger, PDF)](https://www.bundesanzeiger.de/pub/publication/jLXvW09kHTQoDINAdoC/content/jLXvW09kHTQoDINAdoC/BAnz%20AT%2027.08.2026%20B1.pdf?inline)  
 - [§ 35c EStG](https://www.gesetze-im-internet.de/estg/__35c.html)

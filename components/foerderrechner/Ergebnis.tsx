@@ -356,8 +356,8 @@ function Hinweise({ daten }: { daten: Daten }) {
       inhalt: (
         <>
           Für Wärmepumpen ist ein Wertschöpfungsbonus geplant. Die KfW hatte ihn für das{" "}
-          {wp.zeitraum} angekündigt; laut aktuellem Umsetzungskonzept des
-          Bundeswirtschaftsministeriums soll er zum {wp.geplanterStart} starten. Beschlossen ist
+          {wp.zeitraum} angekündigt; laut Regelungsentwurf des Bundeswirtschaftsministeriums
+          (Konsultation im November 2026) soll er zum {wp.geplanterStart} starten. Beschlossen ist
           das noch nicht. Dann sinkt die Grundförderung für Wärmepumpen auf{" "}
           {prozent(wp.grundfoerderung)}, Geräte aus der EU und gleichgestellten Märkten erhalten{" "}
           {prozent(wp.wertschoepfungsbonus)} Bonus. Bis dahin rechnen wir mit {prozent(grundHeute)}.

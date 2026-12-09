@@ -24,7 +24,7 @@ Die Heizungsförderung läuft über das Programm KfW 458. Für eine Wärmepumpe 
 - **Klimageschwindigkeitsbonus:** 16 Prozent, wenn du eine funktionierende Öl-, Kohle-, Nachtspeicher- oder Gasetagenheizung ersetzt oder eine Gas- oder Biomasseheizung, die mindestens 20 Jahre alt ist.
 - **Einkommensbonus:** 10 bis 40 Prozent bei einem zu versteuernden Haushaltseinkommen bis 50.000 Euro, mit Kind unter 18 bis 60.000 Euro.
 
-Zusammen gibt es höchstens 70 Prozent, bei einem zu versteuernden Haushaltseinkommen bis 30.000 Euro (mit Kind bis 40.000 Euro) 80 Prozent. Gefördert werden für die erste Wohneinheit Kosten bis 28.000 Euro. Quellen: [KfW 458](https://www.kfw.de/inlandsfoerderung/Privatpersonen/Bestehende-Immobilie/F%C3%B6rderprodukte/Heizungsf%C3%B6rderung-f%C3%BCr-Privatpersonen-Wohngeb%C3%A4ude-(458)/), [Richtlinie BEG EM, Nr. 8.4](https://www.energiewechsel.de/KAENEF/Redaktion/DE/PDF-Anlagen/BEG/beg-richtlinien-juli-2026/20260720-beg-einzelmassnahmen.pdf?__blob=publicationFile); Stand 09.12.2026.
+Zusammen gibt es höchstens 70 Prozent, bei einem zu versteuernden Haushaltseinkommen bis 30.000 Euro (mit Kind bis 40.000 Euro) 80 Prozent. Gefördert werden für die erste Wohneinheit Kosten bis 28.000 Euro. Quellen: [KfW 458](https://www.kfw.de/inlandsfoerderung/Privatpersonen/Bestehende-Immobilie/F%C3%B6rderprodukte/Heizungsf%C3%B6rderung-f%C3%BCr-Privatpersonen-Wohngeb%C3%A4ude-(458)/), [Richtlinie BEG EM, Nr. 8.4](https://www.bundesanzeiger.de/pub/publication/jLXvW09kHTQoDINAdoC/content/jLXvW09kHTQoDINAdoC/BAnz%20AT%2027.08.2026%20B1.pdf?inline); Stand 09.12.2026.
 
 <!-- foerderrechner-kasten -->
 
@@ -35,15 +35,15 @@ Das steht fest und gilt für Anträge ab dem 1. Februar 2027:
 - Der **Klimageschwindigkeitsbonus sinkt von 16 auf 12 Prozent**. Danach sinkt er jedes halbe Jahr um weitere 4 Punkte, am 1. August 2027 also auf 8 Prozent. Für Anträge ab dem 1. August 2028 gibt es ihn nicht mehr.
 - Die **förderfähigen Kosten** für die erste Wohneinheit sinken von 28.000 auf 27.250 Euro und danach halbjährlich um weitere 750 Euro.
 
-Entscheidend ist das Datum deines Antrags, nicht das Datum des Einbaus. Grundförderung und Einkommensbonus bleiben gleich. Quellen: [Richtlinie BEG EM, Nr. 8.3.1 und 8.4.4](https://www.energiewechsel.de/KAENEF/Redaktion/DE/PDF-Anlagen/BEG/beg-richtlinien-juli-2026/20260720-beg-einzelmassnahmen.pdf?__blob=publicationFile), [KfW 458](https://www.kfw.de/inlandsfoerderung/Privatpersonen/Bestehende-Immobilie/F%C3%B6rderprodukte/Heizungsf%C3%B6rderung-f%C3%BCr-Privatpersonen-Wohngeb%C3%A4ude-(458)/); Stand 09.12.2026.
+Entscheidend ist das Datum deines Antrags, nicht das Datum des Einbaus. Grundförderung und Einkommensbonus bleiben gleich. Quellen: [Richtlinie BEG EM, Nr. 8.3.1 und 8.4.4](https://www.bundesanzeiger.de/pub/publication/jLXvW09kHTQoDINAdoC/content/jLXvW09kHTQoDINAdoC/BAnz%20AT%2027.08.2026%20B1.pdf?inline), [KfW 458](https://www.kfw.de/inlandsfoerderung/Privatpersonen/Bestehende-Immobilie/F%C3%B6rderprodukte/Heizungsf%C3%B6rderung-f%C3%BCr-Privatpersonen-Wohngeb%C3%A4ude-(458)/); Stand 09.12.2026.
 
 [JO: deine Einschätzung]
 
 ## Was ab Juli 2027 geplant ist
 
-Für Wärmepumpen ist ein **Wertschöpfungsbonus** geplant. Die Förderrichtlinie nennt dafür „ab Quartal 1 2027“, ohne festen Tag, und die KfW schreibt, er „soll“ im ersten Quartal 2027 kommen ([Richtlinie BEG EM, Nr. 8.4.1 und 8.4.6](https://www.energiewechsel.de/KAENEF/Redaktion/DE/PDF-Anlagen/BEG/beg-richtlinien-juli-2026/20260720-beg-einzelmassnahmen.pdf?__blob=publicationFile); [KfW](https://www.kfw.de/inlandsfoerderung/Bundesf%C3%B6rderung-f%C3%BCr-effiziente-Geb%C3%A4ude/Anpassungen-2026/)). Laut Umsetzungskonzept des Bundeswirtschaftsministeriums vom 18. November 2026 soll er zum **1. Juli 2027** starten. Beschlossen ist der Tag noch nicht. Dann sinkt die Grundförderung für Wärmepumpen auf **15 Prozent**, Geräte aus der EU und gleichgestellten Märkten erhalten **15 Prozent Bonus**.
+Für Wärmepumpen ist ein **Wertschöpfungsbonus** geplant. Die Förderrichtlinie nennt dafür „ab dem ersten Quartal 2027“, ohne festen Tag, und die KfW schreibt, er „soll“ im ersten Quartal 2027 kommen ([Richtlinie BEG EM, Nr. 8.4.1 und 8.4.6](https://www.bundesanzeiger.de/pub/publication/jLXvW09kHTQoDINAdoC/content/jLXvW09kHTQoDINAdoC/BAnz%20AT%2027.08.2026%20B1.pdf?inline); [KfW](https://www.kfw.de/inlandsfoerderung/Bundesf%C3%B6rderung-f%C3%BCr-effiziente-Geb%C3%A4ude/Anpassungen-2026/)). Laut Regelungsentwurf des Bundeswirtschaftsministeriums, im November 2026 zur Konsultation gestellt, soll er zum **1. Juli 2027** starten ([BMWE, Konsultationsentwurf (PDF)](https://www.energiewechsel.de/KAENEF/Redaktion/DE/Downloads/konsultation-beg-wertschoepfungsanforderung.pdf?__blob=publicationFile&v=3)). Beschlossen ist der Tag noch nicht. Dann sinkt die Grundförderung für Wärmepumpen auf **15 Prozent**, Geräte aus der EU und gleichgestellten Märkten erhalten **15 Prozent Bonus**.
 
-- **Noch ein Entwurf:** Das Ministerium hat die Regelung am 18. November 2026 als Entwurf zur Konsultation gestellt; eine endgültige Fassung steht noch aus.
+- **Noch ein Entwurf:** Das Ministerium hat die Regelung im November 2026 als Entwurf zur Konsultation gestellt, Stellungnahmen waren bis 4. Dezember möglich. Nach dem Entwurf soll die endgültige Fassung im Januar 2027 veröffentlicht werden.
 - **Gleichgestellte Märkte** sind laut Entwurf die Länder der Zollunion und Länder und Gebiete mit Freihandelsabkommen mit der EU. Die Liste im Entwurf nennt 85, darunter Schweiz, Vereinigtes Königreich, Türkei, Japan und „Korea, Republik“. Der Entwurf nennt diese Liste ausdrücklich unverbindlich; die verbindliche Liste soll mit der Regelung veröffentlicht werden.
 - Den Nachweis über die Herkunft liefert laut Entwurf der Hersteller.
 
@@ -62,7 +62,7 @@ Annahme: Du ersetzt eine 25 Jahre alte Ölheizung in deinem selbst bewohnten Ein
 
 Wer bis Ende Januar beantragt, bekommt in diesem Beispiel 1.435 Euro mehr als im Februar. Mit Einkommensbonus fällt der Unterschied anders aus. Was bei dir drin ist, rechnet der [Förderrechner](/foerderrechner) aus.
 
-**Steuerbonus statt Zuschuss?** Für dieselbe Wärmepumpe geht nur eins von beiden ([Richtlinie BEG EM, Nr. 8.6](https://www.energiewechsel.de/KAENEF/Redaktion/DE/PDF-Anlagen/BEG/beg-richtlinien-juli-2026/20260720-beg-einzelmassnahmen.pdf?__blob=publicationFile)). Der Steuerbonus nach § 35c bringt 20 Prozent über drei Jahre, die KfW-Grundförderung allein schon 30 Prozent. Mehr dazu: [Steuerbonus § 35c](/altbau-sanieren/steuerbonus-35c).
+**Steuerbonus statt Zuschuss?** Für dieselbe Wärmepumpe geht nur eins von beiden ([Richtlinie BEG EM, Nr. 8.6](https://www.bundesanzeiger.de/pub/publication/jLXvW09kHTQoDINAdoC/content/jLXvW09kHTQoDINAdoC/BAnz%20AT%2027.08.2026%20B1.pdf?inline)). Der Steuerbonus nach § 35c bringt 20 Prozent über drei Jahre, die KfW-Grundförderung allein schon 30 Prozent. Mehr dazu: [Steuerbonus § 35c](/altbau-sanieren/steuerbonus-35c).
 
 ## Neue Bauweise, die Kosten senken soll
 
@@ -103,10 +103,10 @@ Das ersetzt keine Energieberatung: Ob eine Wärmepumpe zu deinem Haus passt, kl�
 
 Förderangaben geprüft am 09.12.2026.
 
-- Bundesministerium für Wirtschaft und Energie: [Richtlinie BEG Einzelmaßnahmen, Fassung Juli 2026](https://www.energiewechsel.de/KAENEF/Redaktion/DE/PDF-Anlagen/BEG/beg-richtlinien-juli-2026/20260720-beg-einzelmassnahmen.pdf?__blob=publicationFile) (PDF)
+- Bundesministerium für Wirtschaft und Energie: [Richtlinie BEG Einzelmaßnahmen vom 17. August 2026 (Bundesanzeiger)](https://www.bundesanzeiger.de/pub/publication/jLXvW09kHTQoDINAdoC/content/jLXvW09kHTQoDINAdoC/BAnz%20AT%2027.08.2026%20B1.pdf?inline) (PDF)
 - KfW: [Anpassungen 2026](https://www.kfw.de/inlandsfoerderung/Bundesf%C3%B6rderung-f%C3%BCr-effiziente-Geb%C3%A4ude/Anpassungen-2026/)
 - KfW: [Heizungsförderung für Privatpersonen – Wohngebäude (458)](https://www.kfw.de/inlandsfoerderung/Privatpersonen/Bestehende-Immobilie/F%C3%B6rderprodukte/Heizungsf%C3%B6rderung-f%C3%BCr-Privatpersonen-Wohngeb%C3%A4ude-(458)/)
-- Bundesministerium für Wirtschaft und Energie: [Konsultation zur Einführung von Wertschöpfungsanforderungen für Wärmepumpen in der BEG](https://www.energiewechsel.de/KAENEF/Redaktion/DE/Downloads/konsultation-beg-wertschoepfungsanforderung.pdf?__blob=publicationFile&v=3) (Entwurf vom 18.11.2026)
+- Bundesministerium für Wirtschaft und Energie: [Konsultation zur Einführung von Wertschöpfungsanforderungen für Wärmepumpen in der BEG](https://www.energiewechsel.de/KAENEF/Redaktion/DE/Downloads/konsultation-beg-wertschoepfungsanforderung.pdf?__blob=publicationFile&v=3) (Konsultationsentwurf, November 2026, geprüft am 09.12.2026)
 - Viessmann: [Vitocal 200-A ie](https://www.viessmann.de/de/produkte/waermepumpe/vitocal-200-a-ie.html) (Herstellerangaben)
 - F.A.Z., Technik und Motor: Bericht über die neue Monoblock-Wärmepumpe von Viessmann
 - Verbraucherzentrale NRW: [Energieberatung](https://www.verbraucherzentrale.nrw/beratungsangebote/energieberatung-der-verbraucherzentrale-nordrheinwestfalen-121546)

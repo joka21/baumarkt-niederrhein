@@ -41,8 +41,8 @@ Wie alt ist die Dachkonstruktion? Ist die Statik geeignet? Gibt es Verschattung?
 Die Solarpflicht selbst ist keine Förderung, sondern eine Vorgabe. Für die Teile drumherum gibt es Geld, aber aus unterschiedlichen Töpfen:
 
 - **Dachdämmung:** Wird das Dach bei der Erneuerung gedämmt, zahlt das BAFA 15 % der förderfähigen Kosten, mit Sanierungsfahrplan mehr. Alternativ geht der Steuerbonus nach § 35c. Details: [Dämmung und Fassade: Förderung, Kosten, Ablauf](/altbau-sanieren/daemmung-foerderung).
-- **Photovoltaik:** Die Bundesförderung für Einzelmaßnahmen nennt Photovoltaik nicht unter den geförderten Maßnahmen ([Richtlinie BEG EM, Nr. 5](https://www.energiewechsel.de/KAENEF/Redaktion/DE/PDF-Anlagen/BEG/beg-richtlinien-juli-2026/20260720-beg-einzelmassnahmen.pdf?__blob=publicationFile)), und im Steuerbonus nach § 35c steht sie nicht in der Liste ([§ 35c EStG](https://www.gesetze-im-internet.de/estg/__35c.html)). Finanzieren lässt sich eine PV-Anlage mit Speicher über die [NRW.BANK.Gebäudesanierung](https://www.nrwbank.de/de/foerderung/foerderprodukte/15603/nrwbank-gebaeudesanierung.html), ein Darlehen bis 150.000 € für selbst genutztes Wohneigentum.
-- **Solarthermie:** Eine solarthermische Anlage ist in der Heizungsförderung der KfW enthalten, mit 30 % Grundförderung ([BEG EM, Nr. 5.3 und 8.4.1](https://www.energiewechsel.de/KAENEF/Redaktion/DE/PDF-Anlagen/BEG/beg-richtlinien-juli-2026/20260720-beg-einzelmassnahmen.pdf?__blob=publicationFile)).
+- **Photovoltaik:** Die Bundesförderung für Einzelmaßnahmen nennt Photovoltaik nicht unter den geförderten Maßnahmen ([Richtlinie BEG EM, Nr. 5](https://www.bundesanzeiger.de/pub/publication/jLXvW09kHTQoDINAdoC/content/jLXvW09kHTQoDINAdoC/BAnz%20AT%2027.08.2026%20B1.pdf?inline)), und im Steuerbonus nach § 35c steht sie nicht in der Liste ([§ 35c EStG](https://www.gesetze-im-internet.de/estg/__35c.html)). Finanzieren lässt sich eine PV-Anlage mit Speicher über die [NRW.BANK.Gebäudesanierung](https://www.nrwbank.de/de/foerderung/foerderprodukte/15603/nrwbank-gebaeudesanierung.html), ein Darlehen bis 150.000 € für selbst genutztes Wohneigentum.
+- **Solarthermie:** Eine solarthermische Anlage ist in der Heizungsförderung der KfW enthalten, mit 30 % Grundförderung ([BEG EM, Nr. 5.3 und 8.4.1](https://www.bundesanzeiger.de/pub/publication/jLXvW09kHTQoDINAdoC/content/jLXvW09kHTQoDINAdoC/BAnz%20AT%2027.08.2026%20B1.pdf?inline)).
 
 *Stand der Förderangaben: 09.12.2026.* Alle Wege im Überblick: [Förderung für die Sanierung in NRW](/foerderung).
 
@@ -72,6 +72,6 @@ Wenn du Dach, Dämmung und PV zusammen angehen willst, kläre den rechtlichen Te
 - [Land NRW – BauO NRW 2018, § 42a (Fassung gültig ab 01.09.2026)](https://recht.nrw.de/lrgv/gesetz/01092026-landesbauordnung-2018-bauo-nrw-2018/)  
 - [Land NRW – Solaranlagen-Verordnung (SAN-VO NRW) vom 6. Juni 2024, § 4 Abs. 2](https://recht.nrw.de/gvnrw/2024-s332/)  
 - [Verbraucherzentrale NRW – Solarpflicht](https://www.verbraucherzentrale.nrw/wissen/energie/erneuerbare-energien/solarpflicht-in-nrw-wann-photovoltaik-aufs-dach-muss-122177)  
-- [BMWE – Richtlinie BEG Einzelmaßnahmen, Fassung Juli 2026 (PDF)](https://www.energiewechsel.de/KAENEF/Redaktion/DE/PDF-Anlagen/BEG/beg-richtlinien-juli-2026/20260720-beg-einzelmassnahmen.pdf?__blob=publicationFile)  
+- [BMWE – Richtlinie BEG Einzelmaßnahmen vom 17. August 2026 (Bundesanzeiger, PDF)](https://www.bundesanzeiger.de/pub/publication/jLXvW09kHTQoDINAdoC/content/jLXvW09kHTQoDINAdoC/BAnz%20AT%2027.08.2026%20B1.pdf?inline)  
 - [§ 35c EStG](https://www.gesetze-im-internet.de/estg/__35c.html)  
 - [NRW.BANK – Gebäudesanierung](https://www.nrwbank.de/de/foerderung/foerderprodukte/15603/nrwbank-gebaeudesanierung.html)

@@ -9,13 +9,13 @@ freigegeben: "nein"
 ---
 **Kurz gesagt:** Für die Dämmung von Fassade, Dach, Geschossdecken oder Bodenflächen zahlt das BAFA **15 %** der förderfähigen Kosten, bis **30.000 €** für die erste Wohneinheit. Mit einem Sanierungsfahrplan (iSFP) steigt die Grenze auf **60.000 €**, und auf den Teil über 30.000 € gibt es **5 Prozentpunkte** mehr. Statt des Zuschusses kannst du **20 %** über drei Jahre von der Steuer abziehen, aber nicht beides für dieselbe Maßnahme. Für besonders schlecht gedämmte Häuser ist ab dem ersten Quartal 2027 ein zusätzlicher Bonus angekündigt.
 
-Quellen: [BAFA Gebäudehülle](https://www.bafa.de/DE/Energie/Effiziente_Gebaeude/Sanierung_Wohngebaeude/Gebaeudehuelle/gebaeudehuelle_node.html), [Richtlinie BEG EM](https://www.energiewechsel.de/KAENEF/Redaktion/DE/PDF-Anlagen/BEG/beg-richtlinien-juli-2026/20260720-beg-einzelmassnahmen.pdf?__blob=publicationFile), [§ 35c EStG](https://www.gesetze-im-internet.de/estg/__35c.html); Stand 09.12.2026.
+Quellen: [BAFA Gebäudehülle](https://www.bafa.de/DE/Energie/Effiziente_Gebaeude/Sanierung_Wohngebaeude/Gebaeudehuelle/gebaeudehuelle_node.html), [Richtlinie BEG EM](https://www.bundesanzeiger.de/pub/publication/jLXvW09kHTQoDINAdoC/content/jLXvW09kHTQoDINAdoC/BAnz%20AT%2027.08.2026%20B1.pdf?inline), [§ 35c EStG](https://www.gesetze-im-internet.de/estg/__35c.html); Stand 09.12.2026.
 
 <!-- foerderrechner-kasten -->
 
 ## Was zur Dämmung zählt
 
-Die Richtlinie nennt die „Dämmung der Gebäudehülle (von Außenwänden, Dachflächen, Geschossdecken und Bodenflächen)“ ([BEG EM, Nr. 5.1 a](https://www.energiewechsel.de/KAENEF/Redaktion/DE/PDF-Anlagen/BEG/beg-richtlinien-juli-2026/20260720-beg-einzelmassnahmen.pdf?__blob=publicationFile)). Fenster und Außentüren laufen über dasselbe Programm, aber als eigene Maßnahme. Welche technischen Mindestwerte erreicht werden müssen, steht im Infoblatt des BAFA zu den förderfähigen Maßnahmen; das prüft die Energieeffizienz-Expertin oder der -Experte, die du für den Antrag ohnehin brauchst.
+Die Richtlinie nennt die „Dämmung der Gebäudehülle (von Außenwänden, Dachflächen, Geschossdecken und Bodenflächen)“ ([BEG EM, Nr. 5.1 a](https://www.bundesanzeiger.de/pub/publication/jLXvW09kHTQoDINAdoC/content/jLXvW09kHTQoDINAdoC/BAnz%20AT%2027.08.2026%20B1.pdf?inline)). Fenster und Außentüren laufen über dasselbe Programm, aber als eigene Maßnahme. Welche technischen Mindestwerte erreicht werden müssen, steht im Infoblatt des BAFA zu den förderfähigen Maßnahmen; das prüft die Energieeffizienz-Expertin oder der -Experte, die du für den Antrag ohnehin brauchst.
 
 [JO: Foto?]
 
@@ -24,8 +24,8 @@ Die Richtlinie nennt die „Dämmung der Gebäudehülle (von Außenwänden, Dach
 | Baustein | Höhe | Bedingung | Quelle |
 |---|---|---|---|
 | BAFA-Zuschuss | 15 % | förderfähig bis 30.000 € für die erste Wohneinheit, je 15.000 € für die zweite bis sechste | [BAFA](https://www.bafa.de/DE/Energie/Effiziente_Gebaeude/Sanierung_Wohngebaeude/Gebaeudehuelle/gebaeudehuelle_node.html) |
-| iSFP-Bonus | + 5 Prozentpunkte | nur mit gefördertem Sanierungsfahrplan, nur auf den Betrag über 30.000 €, Grenze dann 60.000 € | [BAFA](https://www.bafa.de/DE/Energie/Effiziente_Gebaeude/Sanierung_Wohngebaeude/Gebaeudehuelle/gebaeudehuelle_node.html), [BEG EM Nr. 8.4.2](https://www.energiewechsel.de/KAENEF/Redaktion/DE/PDF-Anlagen/BEG/beg-richtlinien-juli-2026/20260720-beg-einzelmassnahmen.pdf?__blob=publicationFile) |
-| WPB-Bonus (angekündigt) | + 5 Prozentpunkte | „ab Quartal 1 2027“, nur Dämmung, für sehr schlecht gedämmte Häuser (Worst Performing Building), mit Sanierungsfahrplan, ohne Mindestsumme, höchstens drei Anträge | [BEG EM Nr. 8.4.3](https://www.energiewechsel.de/KAENEF/Redaktion/DE/PDF-Anlagen/BEG/beg-richtlinien-juli-2026/20260720-beg-einzelmassnahmen.pdf?__blob=publicationFile) |
+| iSFP-Bonus | + 5 Prozentpunkte | nur mit gefördertem Sanierungsfahrplan, nur auf den Betrag über 30.000 €, Grenze dann 60.000 € | [BAFA](https://www.bafa.de/DE/Energie/Effiziente_Gebaeude/Sanierung_Wohngebaeude/Gebaeudehuelle/gebaeudehuelle_node.html), [BEG EM Nr. 8.4.2](https://www.bundesanzeiger.de/pub/publication/jLXvW09kHTQoDINAdoC/content/jLXvW09kHTQoDINAdoC/BAnz%20AT%2027.08.2026%20B1.pdf?inline) |
+| WPB-Bonus (angekündigt) | + 5 Prozentpunkte | „ab dem ersten Quartal 2027“, nur Dämmung, für sehr schlecht gedämmte Häuser (Worst Performing Building), mit Sanierungsfahrplan, ohne Mindestsumme, höchstens drei Anträge | [BEG EM Nr. 8.4.3](https://www.bundesanzeiger.de/pub/publication/jLXvW09kHTQoDINAdoC/content/jLXvW09kHTQoDINAdoC/BAnz%20AT%2027.08.2026%20B1.pdf?inline) |
 | Fachplanung und Baubegleitung | 50 % | förderfähig bis 5.000 € beim Ein- und Zweifamilienhaus, nur zusammen mit einer geförderten Maßnahme | [BAFA](https://www.bafa.de/DE/Energie/Effiziente_Gebaeude/Sanierung_Wohngebaeude/Fachplanung_Baubegleitung/fachplanung_baubegleitung_node.html) |
 | Steuerbonus statt Zuschuss | 20 % über drei Jahre | selbst bewohnt, Haus älter als zehn Jahre, Fachunternehmen, höchstens 40.000 € Steuerermäßigung je Objekt | [§ 35c EStG](https://www.gesetze-im-internet.de/estg/__35c.html) |
 | Darlehen des Landes | bis 150.000 € | selbst genutztes Wohneigentum | [NRW.BANK](https://www.nrwbank.de/de/foerderung/foerderprodukte/15603/nrwbank-gebaeudesanierung.html) |
@@ -46,7 +46,7 @@ Die Rechnung für eine Wohneinheit, wenn alle Voraussetzungen erfüllt sind:
 | 40.000 € | 4.500 € | 6.500 € | 8.000 € |
 | 60.000 € | 4.500 € | 10.500 € | 12.000 € |
 
-Der Steuerbonus ist rechnerisch höher, kommt aber verteilt über drei Jahre (7 %, 7 %, 6 %) und mindert die tarifliche Einkommensteuer: Er bringt nur so viel, wie du in diesen Jahren an Einkommensteuer zahlst. Den Zuschuss zahlt das BAFA nach Prüfung deines Nachweises aus ([BEG EM Nr. 9.5](https://www.energiewechsel.de/KAENEF/Redaktion/DE/PDF-Anlagen/BEG/beg-richtlinien-juli-2026/20260720-beg-einzelmassnahmen.pdf?__blob=publicationFile)). Beides zusammen geht für dieselbe Dämmung nicht ([BEG EM Nr. 8.6](https://www.energiewechsel.de/KAENEF/Redaktion/DE/PDF-Anlagen/BEG/beg-richtlinien-juli-2026/20260720-beg-einzelmassnahmen.pdf?__blob=publicationFile), [§ 35c Abs. 3 EStG](https://www.gesetze-im-internet.de/estg/__35c.html)).
+Der Steuerbonus ist rechnerisch höher, kommt aber verteilt über drei Jahre (7 %, 7 %, 6 %) und mindert die tarifliche Einkommensteuer: Er bringt nur so viel, wie du in diesen Jahren an Einkommensteuer zahlst. Den Zuschuss zahlt das BAFA nach Prüfung deines Nachweises aus ([BEG EM Nr. 9.5](https://www.bundesanzeiger.de/pub/publication/jLXvW09kHTQoDINAdoC/content/jLXvW09kHTQoDINAdoC/BAnz%20AT%2027.08.2026%20B1.pdf?inline)). Beides zusammen geht für dieselbe Dämmung nicht ([BEG EM Nr. 8.6](https://www.bundesanzeiger.de/pub/publication/jLXvW09kHTQoDINAdoC/content/jLXvW09kHTQoDINAdoC/BAnz%20AT%2027.08.2026%20B1.pdf?inline), [§ 35c Abs. 3 EStG](https://www.gesetze-im-internet.de/estg/__35c.html)).
 
 *Vereinfachte Rechnung, ein Antrag, ohne WPB-Bonus. Keine Förderzusage.*
 
@@ -54,12 +54,12 @@ Der Steuerbonus ist rechnerisch höher, kommt aber verteilt über drei Jahre (7 
 
 ## Ablauf in Schritten
 
-1. **Energieberatung und Fahrplan (empfohlen):** Ein geförderter Sanierungsfahrplan ist Voraussetzung für den iSFP-Bonus und den angekündigten WPB-Bonus. Er muss schon beim Antrag vorliegen ([BEG EM Nr. 8.4.2](https://www.energiewechsel.de/KAENEF/Redaktion/DE/PDF-Anlagen/BEG/beg-richtlinien-juli-2026/20260720-beg-einzelmassnahmen.pdf?__blob=publicationFile)).
+1. **Energieberatung und Fahrplan (empfohlen):** Ein geförderter Sanierungsfahrplan ist Voraussetzung für den iSFP-Bonus und den angekündigten WPB-Bonus. Er muss schon beim Antrag vorliegen ([BEG EM Nr. 8.4.2](https://www.bundesanzeiger.de/pub/publication/jLXvW09kHTQoDINAdoC/content/jLXvW09kHTQoDINAdoC/BAnz%20AT%2027.08.2026%20B1.pdf?inline)).
 2. **Energieeffizienz-Experten einbinden:** Für Maßnahmen an der Gebäudehülle ist das Pflicht. Er erstellt vor dem Antrag eine technische Projektbeschreibung; deren Nummer (TPB-ID) gilt zwei Monate ([BAFA](https://www.bafa.de/DE/Energie/Effiziente_Gebaeude/Informationen_fuer_Antragstellende/informationen_fuer_antragstellende_node.html)).
-3. **Angebot und Vertrag mit Fördervorbehalt:** Beim Antrag muss ein Liefer- oder Leistungsvertrag vorliegen, der unter einer auflösenden oder aufschiebenden Bedingung der Förderzusage steht und das voraussichtliche Datum der Umsetzung nennt ([BEG EM Nr. 9.2.1](https://www.energiewechsel.de/KAENEF/Redaktion/DE/PDF-Anlagen/BEG/beg-richtlinien-juli-2026/20260720-beg-einzelmassnahmen.pdf?__blob=publicationFile)).
+3. **Angebot und Vertrag mit Fördervorbehalt:** Beim Antrag muss ein Liefer- oder Leistungsvertrag vorliegen, der unter einer auflösenden oder aufschiebenden Bedingung der Förderzusage steht und das voraussichtliche Datum der Umsetzung nennt ([BEG EM Nr. 9.2.1](https://www.bundesanzeiger.de/pub/publication/jLXvW09kHTQoDINAdoC/content/jLXvW09kHTQoDINAdoC/BAnz%20AT%2027.08.2026%20B1.pdf?inline)).
 4. **Antrag beim BAFA, vor Beginn:** Als Beginn gilt der Abschluss eines Vertrags ohne diesen Vorbehalt. Planung und Beratung dürfen vorher stattfinden.
 5. **Bescheid abwarten:** Wer nach dem Antrag, aber vor dem Bescheid anfängt, tut das auf eigenes Risiko.
-6. **Umsetzen und nachweisen:** Nach Abschluss reichst du den Nachweis mit den Rechnungen ein. Ausgezahlt wird nach positiver Prüfung ([BEG EM Nr. 9.5](https://www.energiewechsel.de/KAENEF/Redaktion/DE/PDF-Anlagen/BEG/beg-richtlinien-juli-2026/20260720-beg-einzelmassnahmen.pdf?__blob=publicationFile)).
+6. **Umsetzen und nachweisen:** Nach Abschluss reichst du den Nachweis mit den Rechnungen ein. Ausgezahlt wird nach positiver Prüfung ([BEG EM Nr. 9.5](https://www.bundesanzeiger.de/pub/publication/jLXvW09kHTQoDINAdoC/content/jLXvW09kHTQoDINAdoC/BAnz%20AT%2027.08.2026%20B1.pdf?inline)).
 
 ## Typische Fehler
 
@@ -95,6 +95,6 @@ Diese Seite erklärt die Förderung. Welche Dämmung zu deinem Haus passt, welch
 - [BAFA – Einzelmaßnahmen an der Gebäudehülle](https://www.bafa.de/DE/Energie/Effiziente_Gebaeude/Sanierung_Wohngebaeude/Gebaeudehuelle/gebaeudehuelle_node.html)  
 - [BAFA – Fachplanung und Baubegleitung](https://www.bafa.de/DE/Energie/Effiziente_Gebaeude/Sanierung_Wohngebaeude/Fachplanung_Baubegleitung/fachplanung_baubegleitung_node.html)  
 - [BAFA – Informationen für Antragstellende](https://www.bafa.de/DE/Energie/Effiziente_Gebaeude/Informationen_fuer_Antragstellende/informationen_fuer_antragstellende_node.html)  
-- [BMWE – Richtlinie BEG Einzelmaßnahmen, Fassung Juli 2026 (PDF)](https://www.energiewechsel.de/KAENEF/Redaktion/DE/PDF-Anlagen/BEG/beg-richtlinien-juli-2026/20260720-beg-einzelmassnahmen.pdf?__blob=publicationFile)  
+- [BMWE – Richtlinie BEG Einzelmaßnahmen vom 17. August 2026 (Bundesanzeiger, PDF)](https://www.bundesanzeiger.de/pub/publication/jLXvW09kHTQoDINAdoC/content/jLXvW09kHTQoDINAdoC/BAnz%20AT%2027.08.2026%20B1.pdf?inline)  
 - [§ 35c EStG](https://www.gesetze-im-internet.de/estg/__35c.html)  
 - [NRW.BANK – Gebäudesanierung](https://www.nrwbank.de/de/foerderung/foerderprodukte/15603/nrwbank-gebaeudesanierung.html)

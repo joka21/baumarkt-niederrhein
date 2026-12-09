@@ -1,5 +1,5 @@
 // Testfälle aus der Prüfung vom 09.12.2026 gegen die offiziellen Quellen
-// (Richtlinie BEG EM Fassung Juli 2026, KfW 458, BAFA, § 35c EStG, NRW.BANK).
+// (Richtlinie BEG EM vom 17. August 2026, BAnz AT 27.08.2026 B1, KfW 458, BAFA, § 35c EStG, NRW.BANK).
 import { describe, expect, it } from "vitest";
 import type { Antworten } from "./fragen";
 import { passendeSeiten } from "./naechster-schritt";
@@ -107,7 +107,7 @@ describe("Stand und Quellen", () => {
     expect(STAND_DER_REGELN).toBe("2026-12-09");
   });
   it("nur offizielle Quellen (KfW, BAFA, BMWE, Gesetze, NRW.BANK)", () => {
-    const erlaubt = ["www.kfw.de", "www.bafa.de", "www.energiewechsel.de", "www.gesetze-im-internet.de", "www.nrwbank.de"];
+    const erlaubt = ["www.kfw.de", "www.bafa.de", "www.energiewechsel.de", "www.bundesanzeiger.de", "www.gesetze-im-internet.de", "www.nrwbank.de"];
     for (const q of QUELLEN) expect(erlaubt).toContain(new URL(q.url).hostname);
   });
   it("NRW.BANK-Eigentumsförderung: Werte nur für 2026, für 2027 noch keine", () => {

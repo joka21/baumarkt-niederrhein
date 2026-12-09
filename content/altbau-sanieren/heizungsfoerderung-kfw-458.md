@@ -26,7 +26,7 @@ Eine Wärmepumpe ist nicht automatisch falsch, nur weil das Haus alt ist. Sie is
 **Einkommensbonus:** für selbstnutzende Eigentümer, nach dem zu versteuernden Haushaltsjahreseinkommen: bis 30.000 € **40 %**, bis 40.000 € **30 %**, bis 50.000 € **10 %**. Lebt mindestens ein Kind unter 18 im Haushalt, wird das Einkommen einmalig um 10.000 € reduziert (Familienzuschlag).  
 **Obergrenze:** in der Regel **70 %**, bei einem zu versteuernden Haushaltsjahreseinkommen bis 30.000 € (mit Familienzuschlag bis 40.000 €) **80 %**.
 
-Quelle der Sätze: [Richtlinie BEG EM, Nr. 8.4](https://www.energiewechsel.de/KAENEF/Redaktion/DE/PDF-Anlagen/BEG/beg-richtlinien-juli-2026/20260720-beg-einzelmassnahmen.pdf?__blob=publicationFile), [KfW 458](https://www.kfw.de/inlandsfoerderung/Privatpersonen/Bestehende-Immobilie/F%C3%B6rderprodukte/Heizungsf%C3%B6rderung-f%C3%BCr-Privatpersonen-Wohngeb%C3%A4ude-(458)/); Stand 09.12.2026.
+Quelle der Sätze: [Richtlinie BEG EM, Nr. 8.4](https://www.bundesanzeiger.de/pub/publication/jLXvW09kHTQoDINAdoC/content/jLXvW09kHTQoDINAdoC/BAnz%20AT%2027.08.2026%20B1.pdf?inline), [KfW 458](https://www.kfw.de/inlandsfoerderung/Privatpersonen/Bestehende-Immobilie/F%C3%B6rderprodukte/Heizungsf%C3%B6rderung-f%C3%BCr-Privatpersonen-Wohngeb%C3%A4ude-(458)/); Stand 09.12.2026.
 
 ## Was sich ab Februar 2027 ändert
 
@@ -40,9 +40,9 @@ Ab dem **1. Februar 2027** wird es weniger. Das steht in der Richtlinie fest und
 | 01.02. bis 31.07.2028 | 25.750 € | 4 % |
 | ab 01.08.2028 | 25.000 €, danach weiter sinkend bis 22.000 € ab 01.08.2030 | entfällt |
 
-Grundförderung und Einkommensbonus bleiben gleich. Quellen: [Richtlinie BEG EM, Nr. 8.3.1 und 8.4.4](https://www.energiewechsel.de/KAENEF/Redaktion/DE/PDF-Anlagen/BEG/beg-richtlinien-juli-2026/20260720-beg-einzelmassnahmen.pdf?__blob=publicationFile), [KfW-Infografik (PDF)](https://www.kfw.de/PDF/Download-Center/F%C3%B6rderprogramme-(Inlandsf%C3%B6rderung)/PDF-Dokumente/Infografik_Heizungsf%C3%B6rderung_Anpassungen_Juli_2026.pdf); Stand 09.12.2026.
+Grundförderung und Einkommensbonus bleiben gleich. Quellen: [Richtlinie BEG EM, Nr. 8.3.1 und 8.4.4](https://www.bundesanzeiger.de/pub/publication/jLXvW09kHTQoDINAdoC/content/jLXvW09kHTQoDINAdoC/BAnz%20AT%2027.08.2026%20B1.pdf?inline), [KfW-Infografik (PDF)](https://www.kfw.de/PDF/Download-Center/F%C3%B6rderprogramme-(Inlandsf%C3%B6rderung)/PDF-Dokumente/Infografik_Heizungsf%C3%B6rderung_Anpassungen_Juli_2026.pdf); Stand 09.12.2026.
 
-**Angekündigt für Wärmepumpen:** Die Richtlinie sieht „ab Quartal 1 2027“ eine Grundförderung von 15 % für Wärmepumpen vor, dazu einen Wertschöpfungsbonus von 15 Prozentpunkten, wenn die Wärmepumpe ihren Ursprung in der EU hat ([BEG EM, Nr. 8.4.1 und 8.4.6](https://www.energiewechsel.de/KAENEF/Redaktion/DE/PDF-Anlagen/BEG/beg-richtlinien-juli-2026/20260720-beg-einzelmassnahmen.pdf?__blob=publicationFile)). Einen festen Tag gibt es noch nicht; die KfW schreibt, der Bonus „soll“ im 1. Quartal 2027 eingeführt werden. Mehr dazu im Ratgeber [Wärmepumpe im Altbau 2027](/ratgeber/waermepumpe-2027-kosten-foerderung).
+**Angekündigt für Wärmepumpen:** Die Richtlinie sieht „ab dem ersten Quartal 2027“ eine Grundförderung von 15 % für Wärmepumpen vor, dazu einen Wertschöpfungsbonus von 15 Prozentpunkten, wenn die Wärmepumpe ihren Ursprung in der EU hat ([BEG EM, Nr. 8.4.1 und 8.4.6](https://www.bundesanzeiger.de/pub/publication/jLXvW09kHTQoDINAdoC/content/jLXvW09kHTQoDINAdoC/BAnz%20AT%2027.08.2026%20B1.pdf?inline)). Einen festen Tag gibt es noch nicht; die KfW schreibt, der Bonus „soll“ im 1. Quartal 2027 eingeführt werden. Mehr dazu im Ratgeber [Wärmepumpe im Altbau 2027](/ratgeber/waermepumpe-2027-kosten-foerderung).
 
 [JO: deine Einschätzung]
 
@@ -69,7 +69,7 @@ Förderfähig sind nur bestimmte Maßnahmen und Kosten. Die Fachunternehmer müs
 
 Für den Antrag brauchst du einen Liefer- oder Leistungsvertrag mit einer aufschiebenden oder auflösenden Bedingung der Förderzusage; nachträglich lässt sich die Bedingung nicht in den Vertrag schreiben. Die Bestätigung zum Antrag (BzA) erstellt eine Energieeffizienz-Expertin, ein Energieeffizienz-Experte oder der Fachbetrieb ([KfW 458](https://www.kfw.de/inlandsfoerderung/Privatpersonen/Bestehende-Immobilie/F%C3%B6rderprodukte/Heizungsf%C3%B6rderung-f%C3%BCr-Privatpersonen-Wohngeb%C3%A4ude-(458)/)).
 
-**Zuschuss oder Steuerbonus:** Statt des KfW-Zuschusses kannst du 20 % der Kosten über drei Jahre von der Steuer abziehen, aber nicht beides für dieselbe Heizung ([BEG EM, Nr. 8.6](https://www.energiewechsel.de/KAENEF/Redaktion/DE/PDF-Anlagen/BEG/beg-richtlinien-juli-2026/20260720-beg-einzelmassnahmen.pdf?__blob=publicationFile)). Bei der Heizung bringt der Zuschuss rechnerisch meist mehr, weil schon die Grundförderung 30 % beträgt. Mehr dazu: [Steuerbonus § 35c](/altbau-sanieren/steuerbonus-35c).
+**Zuschuss oder Steuerbonus:** Statt des KfW-Zuschusses kannst du 20 % der Kosten über drei Jahre von der Steuer abziehen, aber nicht beides für dieselbe Heizung ([BEG EM, Nr. 8.6](https://www.bundesanzeiger.de/pub/publication/jLXvW09kHTQoDINAdoC/content/jLXvW09kHTQoDINAdoC/BAnz%20AT%2027.08.2026%20B1.pdf?inline)). Bei der Heizung bringt der Zuschuss rechnerisch meist mehr, weil schon die Grundförderung 30 % beträgt. Mehr dazu: [Steuerbonus § 35c](/altbau-sanieren/steuerbonus-35c).
 
 **Aus unserem Beispielhaus:** Wir haben nicht erst ein Gerät bestellt. Wir haben zuerst geprüft, wie viel Wärme das Haus nach der Sanierung überhaupt noch braucht.
 
@@ -96,7 +96,7 @@ Alle anderen Förderwege, von Dämmung bis Steuerbonus: [Förderung für die San
 [JO: Foto?]
 
 **Stand und Quellen: 09.12.2026**  
-- [BMWE – Richtlinie BEG Einzelmaßnahmen, Fassung Juli 2026 (PDF)](https://www.energiewechsel.de/KAENEF/Redaktion/DE/PDF-Anlagen/BEG/beg-richtlinien-juli-2026/20260720-beg-einzelmassnahmen.pdf?__blob=publicationFile)  
+- [BMWE – Richtlinie BEG Einzelmaßnahmen vom 17. August 2026 (Bundesanzeiger, PDF)](https://www.bundesanzeiger.de/pub/publication/jLXvW09kHTQoDINAdoC/content/jLXvW09kHTQoDINAdoC/BAnz%20AT%2027.08.2026%20B1.pdf?inline)  
 - [KfW – Anpassungen 2026](https://www.kfw.de/inlandsfoerderung/Bundesf%C3%B6rderung-f%C3%BCr-effiziente-Geb%C3%A4ude/Anpassungen-2026/)  
 - [KfW – Heizungsförderung für Privatpersonen – Wohngebäude (458)](https://www.kfw.de/inlandsfoerderung/Privatpersonen/Bestehende-Immobilie/F%C3%B6rderprodukte/Heizungsf%C3%B6rderung-f%C3%BCr-Privatpersonen-Wohngeb%C3%A4ude-(458)/)  
 - [KfW – Infografik: Neue Bedingungen der Heizungsförderung, Juli 2026 (PDF)](https://www.kfw.de/PDF/Download-Center/F%C3%B6rderprogramme-(Inlandsf%C3%B6rderung)/PDF-Dokumente/Infografik_Heizungsf%C3%B6rderung_Anpassungen_Juli_2026.pdf)  
