@@ -3,7 +3,7 @@ slug: kosten
 titel: "Was kostet eine Altbausanierung wirklich?"
 seoTitel: "Was kostet eine Altbausanierung? Kosten ehrlich planen"
 seoBeschreibung: "Dach, Fenster, Dämmung, Elektrik, Heizung und Böden: Wir zeigen die wichtigsten Kostenblöcke und eine Beispielrechnung mit Reserve."
-stand: "2026-11-29"
+stand: "2026-12-09"
 reihenfolge: 4
 bild: "/bilder/altbausanierung-kosten.webp"
 bildAlt: "Ein Mann rechnet am Schreibtisch mit dem Taschenrechner, daneben Farbmuster und ein Modell seines Hauses"
@@ -23,9 +23,9 @@ Deshalb rechnen wir lieber in Bauteilen und Entscheidungen. Und wir sagen auch, 
 **Solar:** Photovoltaik, Elektrik, eventuell Speicher.  
 **Planung:** Beratung, Fachplanung, Gutachten, Genehmigungen, Bauleitung.
 
-## Eine Modellrechnung für unser Beispielhaus
+## Rechenbeispiel: Musterhaus von 1964 (Rechenmodell)
 
-Unser fiktives Einfamilienhaus steht am Niederrhein, stammt aus dem Jahr 1964 und hat 145 m² Wohnfläche. Es ist keine Preisauskunft für reale Häuser. Die Beträge sind bewusst **angenommene Budgetposten**, um die Systematik zu zeigen.
+Das Musterhaus ist ein Rechenmodell, kein echtes Haus: ein Einfamilienhaus am Niederrhein, Baujahr 1964, 145 m² Wohnfläche. Es ist keine Preisauskunft für reale Häuser. Die Beträge sind bewusst **angenommene Budgetposten**, um die Systematik zu zeigen.
 
 | Kostenblock | Modellbudget |
 |---|---:|

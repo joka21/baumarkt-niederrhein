@@ -22,8 +22,8 @@ const STAND = {
   fuerBetriebe: "2026-10-08",
   impressum: "2026-10-08",
   datenschutz: "2026-11-16",
-  startseite: "2026-12-01",
-  ueberUns: "2026-11-29",
+  startseite: "2026-12-09",
+  ueberUns: "2026-12-09",
   baumaerkte: "2026-12-09",
 };
 

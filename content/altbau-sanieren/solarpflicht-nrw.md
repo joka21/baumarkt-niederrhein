@@ -34,7 +34,7 @@ Wie alt ist die Dachkonstruktion? Ist die Statik geeignet? Gibt es Verschattung?
 
 **Unser Tipp:** Frag lieber vorher: Muss da Solar aufs Dach? Wer das erst nach dem neuen Dach klärt, macht es sich unnötig kompliziert.
 
-> **Jos Tipp:** Ob die Pflicht bei meinem Dach greift, würde ich bei der Bauaufsicht der Stadt erfragen, in Mönchengladbach ist das der [Fachbereich Bauordnung und Denkmalschutz](https://www.moenchengladbach.de/rathaus/buergerinfo-a-z/planen-bauen-mobilitaet-umwelt-dezernat-vi/fachbereich-bauordnung-und-denkmalschutz-63). Vom Dachdecker würde ich mir vorher genau aufschreiben lassen, was erneuert wird. Bei der Solarpflicht kommt es unter anderem darauf an, ob die Dachhaut vollständig erneuert wird.
+> **Jos Tipp:** Ob die Pflicht bei meinem Dach greift, würde ich bei der Stadt erfragen: in Krefeld bei der [Allgemeinen Bauberatung (Infobüro) des Fachbereichs Bauaufsicht](https://www.krefeld.de/de/organisation/630t2-allgemeine-bauberatung-infobuero/), in Mönchengladbach beim [Fachbereich Bauordnung und Denkmalschutz](https://www.moenchengladbach.de/rathaus/buergerinfo-a-z/planen-bauen-mobilitaet-umwelt-dezernat-vi/fachbereich-bauordnung-und-denkmalschutz-63). Vom Dachdecker würde ich mir vorher genau aufschreiben lassen, was erneuert wird. Bei der Solarpflicht kommt es unter anderem darauf an, ob die Dachhaut vollständig erneuert wird.
 
 ## Gibt es Förderung für Dach und Solaranlage?
 

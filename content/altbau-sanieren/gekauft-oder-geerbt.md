@@ -3,7 +3,7 @@ slug: gekauft-oder-geerbt
 titel: "Du hast ein altes Haus gekauft oder geerbt. Was jetzt?"
 seoTitel: "Haus gekauft oder geerbt? Die ersten Schritte im Altbau"
 seoBeschreibung: "Ein altes Haus gekauft oder geerbt? Prüfe zuerst Bausubstanz, Feuchtigkeit, Leitungen und Pflichten. So vermeidest du teure Fehlentscheidungen."
-stand: "2026-11-29"
+stand: "2026-12-09"
 reihenfolge: 2
 bild: "/bilder/altbau-gekauft-oder-geerbt.webp"
 bildAlt: "Ein Mann mit einem alten Schlüssel in der Hand vor einem Backsteinhaus mit verwildertem Garten"
@@ -35,7 +35,7 @@ Ein Angebot kann günstig wirken und trotzdem ein schlechter Ausgangspunkt sein,
 
 Deshalb würden wir drei Spalten anlegen: **muss sein**, **sollte sein**, **wäre schön**. So wird aus einer großen Wunschliste eine Entscheidung.
 
-**Aus unserem Beispielhaus:** Zuerst sollten die Böden neu. Dann zeigte sich, dass darunter noch alte Leitungen liegen. Den neuen Boden hätten wir wahrscheinlich zweimal bezahlt.
+**Rechenbeispiel: Haus von 1964:** Im Musterhaus (Rechenmodell) sollen zuerst die Böden neu. Unter den Böden liegen aber noch alte Leitungen. Wer den neuen Boden vorher verlegt, bezahlt ihn wahrscheinlich zweimal.
 
 ## Wann ist ein Gutachten sinnvoll?
 

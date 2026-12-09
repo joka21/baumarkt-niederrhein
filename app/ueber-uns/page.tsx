@@ -109,8 +109,8 @@ export default function UeberUns() {
               Einkommensteuergesetz. Jede Seite und der Förderrechner nennen ihren Stand.
             </li>
             <li>
-              Kosten sind Richtwerte oder Rechenbeispiele, keine Angebote. Unser Beispielhaus von
-              1964 ist ein Rechenmodell, kein echtes Bauprojekt.
+              Kosten sind Richtwerte oder Rechenbeispiele, keine Angebote. Das Musterhaus von 1964
+              ist ein Rechenmodell, kein echtes Haus.
             </li>
             <li>
               Wir ersetzen keine Energieberatung, Statik oder Fachplanung. Wo es darauf ankommt,

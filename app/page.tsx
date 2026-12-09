@@ -149,7 +149,8 @@ export default async function Home() {
               <p className="mt-4">
                 Wir zeigen, welche Fragen du zuerst klären solltest, in welcher Reihenfolge du
                 vorgehst und wie du Kosten und Förderung sinnvoll zusammen betrachtest. An einem
-                Beispielhaus von 1964 spielen wir die Entscheidungen durch.
+                Musterhaus von 1964 (Rechenmodell, kein echtes Haus) rechnen wir die
+                Entscheidungen durch.
               </p>
             </div>
             <div className="mt-8 flex flex-wrap gap-3">

@@ -1,13 +1,13 @@
 ---
 slug: unser-projekt
 titel: "Ein altes Haus, viele Entscheidungen"
-seoTitel: "Unser Altbau-Projekt: Sechs Etappen, ein Beispielhaus"
+seoTitel: "Altbau-Rechenmodell: Sechs Etappen, ein Musterhaus von 1964"
 seoBeschreibung: "Ein fiktives Einfamilienhaus am Niederrhein, Baujahr 1964, 145 m² und ein Sanierungsbudget von 235.000 €: Wir erklären jede Etappe."
 freigegeben: "nein"
 stand: "2026-11-29"
 reihenfolge: 10
 ---
-Unser Beispielhaus steht am Niederrhein. Es wurde 1964 gebaut, hat 145 Quadratmeter Wohnfläche und einen deutlich spürbaren Sanierungsbedarf. Das Dach ist alt. Fenster und Heizung sind in die Jahre gekommen. Bei Leitungen, Dämmung und Keller müssen wir genauer hinschauen.
+Das Musterhaus (Rechenmodell) steht am Niederrhein. Es wurde 1964 gebaut, hat 145 Quadratmeter Wohnfläche und einen deutlich spürbaren Sanierungsbedarf. Das Dach ist alt. Fenster und Heizung sind in die Jahre gekommen. Bei Leitungen, Dämmung und Keller müssen wir genauer hinschauen.
 
 **Wichtig:** Dieses Haus ist ein bewusst erfundenes Modell. Die Geschichte zeigt Entscheidungen und Zusammenhänge. Sie ist keine echte Baustellen-Dokumentation und keine Kundenreferenz.
 

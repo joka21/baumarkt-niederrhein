@@ -3,7 +3,7 @@ slug: uebersicht
 titel: "Ein altes Haus sanieren. Wo fängt man eigentlich an?"
 seoTitel: "Altbau sanieren am Niederrhein: So fängst du richtig an"
 seoBeschreibung: "Dach, Fenster, Dämmung, Heizung, Böden: Was bei einer Altbausanierung zusammengehört, welche Fehler teuer werden und wie du einen Plan bekommst."
-stand: "2026-11-29"
+stand: "2026-12-09"
 reihenfolge: 1
 ---
 Du hast ein älteres Haus gekauft. Vielleicht geerbt. Oder du wohnst schon lange darin und weißt: Irgendwann müssen Dach, Fenster und Heizung gemacht werden. Am besten alles. Aber wo anfangen? Und wie verhindert man, dass aus einer überschaubaren Renovierung ein Fass ohne Boden wird?
@@ -32,11 +32,11 @@ Deswegen behandeln wir hier nicht nur einzelne Gewerke. Wir betrachten die Zusam
 
 **Fenster und Lüftung.** Neue Fenster allein lösen nicht jedes Problem. Ohne geplanten Luftwechsel können neue entstehen. [Fenster und Lüftung zusammen denken](/altbau-sanieren/fenster-lueftung).
 
-## Ein Beispielhaus, sechs verschiedene Blickwinkel
+## Ein Musterhaus (Rechenmodell), sechs verschiedene Blickwinkel
 
-Wir begleiten auf diesen Seiten ein erfundenes Haus aus den 1960er-Jahren. Nicht als Erfolgsgeschichte mit geschönten Fotos, sondern als Rechen- und Denkmodell. Wir schauen aus unterschiedlichen Blickwinkeln darauf: auf die Bausubstanz, das Handwerk, das Geld, das Wohnen, die Fragen, die sonst keiner stellt, und die Reihenfolge.
+Auf diesen Seiten rechnen wir mit einem Musterhaus aus den 1960er-Jahren. Es ist ein Rechenmodell, kein echtes Haus und keine Erfolgsgeschichte mit geschönten Fotos. Wir schauen aus unterschiedlichen Blickwinkeln darauf: auf die Bausubstanz, das Handwerk, das Geld, das Wohnen, die Fragen, die sonst keiner stellt, und die Reihenfolge.
 
-**Unsere erste Frage:** Nicht, wie das Haus später aussieht. Sondern was passiert, wenn wir eine Wand öffnen und etwas finden, das keiner auf dem Zettel hatte.
+**Unsere erste Frage:** Nicht, wie das Haus später aussieht. Sondern was passiert, wenn eine Wand geöffnet wird und etwas zum Vorschein kommt, das keiner auf dem Zettel hatte.
 
 ## Eine gute Sanierung beginnt mit Fragen
 
