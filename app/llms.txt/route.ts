@@ -1,6 +1,11 @@
 import { artikelFuerSitemap } from "@/lib/artikel";
-import { bereichsSeiten, etappen, seitenUrl } from "@/lib/altbau";
-import { FOERDERRECHNER_OEFFENTLICH, FOERDERRECHNER_URL } from "@/lib/foerderung/sichtbarkeit";
+import { bereichsSeiten, etappen, ladeFoerderUebersicht, seitenUrl } from "@/lib/altbau";
+import {
+  FOERDERRECHNER_OEFFENTLICH,
+  FOERDERRECHNER_URL,
+  FOERDERUNG_FREIGEGEBEN,
+  FOERDERUNG_URL,
+} from "@/lib/foerderung/sichtbarkeit";
 import { BASE_URL, UEBER_UNS_URL, VERANTWORTLICH } from "@/lib/redaktion";
 import { BAUMAERKTE_META, FOERDERRECHNER_META, RATGEBER_META, UEBER_UNS_META } from "@/lib/seiten";
 import { gewerkseitenUrl, indexierbareGewerkseiten } from "@/lib/gewerke";
@@ -32,8 +37,17 @@ export async function GET() {
   const altbau = [...bereichsSeiten(), ...etappen()];
   const staedte = freigegebeneStadtseiten();
   const gewerke = indexierbareGewerkseiten();
+  const foerderung = FOERDERUNG_FREIGEGEBEN ? ladeFoerderUebersicht() : null;
 
   const abschnitte: [string, Eintrag[]][] = [
+    ...(foerderung
+      ? [
+          [
+            "Förderung",
+            [{ titel: foerderung.seoTitel, url: FOERDERUNG_URL, beschreibung: foerderung.seoBeschreibung }],
+          ] as [string, Eintrag[]],
+        ]
+      : []),
     ...(FOERDERRECHNER_OEFFENTLICH
       ? [
           [

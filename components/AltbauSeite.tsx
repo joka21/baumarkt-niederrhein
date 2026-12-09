@@ -5,6 +5,8 @@ import Footer from "@/components/Footer";
 import BaumaerkteVorOrt from "@/components/BaumaerkteVorOrt";
 import RedaktionsBox from "@/components/RedaktionsBox";
 import StandDatum from "@/components/StandDatum";
+import { haeufigeFragen } from "@/lib/markdown-seiten";
+import { joLueckenBehandeln } from "@/lib/jo-luecken";
 import { autorenSchema, BASE_URL } from "@/lib/redaktion";
 import {
   ALTBAU_BASIS,
@@ -14,7 +16,7 @@ import {
   type AltbauSeite as Seite,
 } from "@/lib/altbau";
 
-type Kruemel = { name: string; href: string };
+export type Kruemel = { name: string; href: string };
 
 function brotkrumen(seite: Seite): Kruemel[] {
   const typ = seitentyp(seite.slug);
@@ -28,11 +30,14 @@ function brotkrumen(seite: Seite): Kruemel[] {
   return pfad;
 }
 
-// Strukturierte Daten: WebPage bzw. Article plus BreadcrumbList.
-function jsonLd(seite: Seite, pfad: Kruemel[]) {
+// Strukturierte Daten: WebPage bzw. Article plus BreadcrumbList, dazu FAQPage, wenn die Seite
+// einen sichtbaren Abschnitt "Häufige Fragen" hat (gleicher Text wie auf der Seite).
+function jsonLd(seite: Seite, pfad: Kruemel[], pfadUrl: string, artikel?: boolean) {
   const typ = seitentyp(seite.slug);
-  const url = `${BASE_URL}${seitenUrl(seite.slug)}`;
-  const istArtikel = typ === "loesung" || typ === "etappe";
+  const url = `${BASE_URL}${pfadUrl}`;
+  const istArtikel = artikel ?? (typ === "loesung" || typ === "etappe");
+  // Jo-Lücken wie in der Anzeige behandeln, damit das Schema nur Sichtbares enthält.
+  const fragen = haeufigeFragen(joLueckenBehandeln(seite.inhalt));
 
   const seitenSchema = {
     "@type": istArtikel ? "Article" : "WebPage",
@@ -62,15 +67,33 @@ function jsonLd(seite: Seite, pfad: Kruemel[]) {
     })),
   };
 
-  return { "@context": "https://schema.org", "@graph": [seitenSchema, breadcrumb] };
+  const faq =
+    fragen.length > 0
+      ? [
+          {
+            "@type": "FAQPage",
+            "@id": `${url}#faq`,
+            mainEntity: fragen.map((f) => ({
+              "@type": "Question",
+              name: f.frage,
+              acceptedAnswer: { "@type": "Answer", text: f.antwort },
+            })),
+          },
+        ]
+      : [];
+
+  return { "@context": "https://schema.org", "@graph": [seitenSchema, breadcrumb, ...faq] };
 }
 
-/** Seitenrahmen für alle Seiten unter /altbau-sanieren. */
+/** Seitenrahmen für alle Seiten unter /altbau-sanieren und die Förderübersicht. */
 export default function AltbauSeite({
   seite,
   children,
   unterhalb,
   druckansicht = false,
+  pfad = brotkrumen(seite),
+  url = seitenUrl(seite.slug),
+  artikel,
 }: {
   seite: Seite;
   children: React.ReactNode;
@@ -78,14 +101,18 @@ export default function AltbauSeite({
   unterhalb?: React.ReactNode;
   /** Markiert die Seite für die Druckansicht (siehe app/globals.css). */
   druckansicht?: boolean;
+  /** Brotkrumen, wenn die Seite nicht unter /altbau-sanieren liegt. */
+  pfad?: Kruemel[];
+  /** Adresse der Seite, wenn sie nicht unter /altbau-sanieren liegt. */
+  url?: string;
+  /** Schema Article statt WebPage erzwingen (Standard nach Seitentyp). */
+  artikel?: boolean;
 }) {
-  const pfad = brotkrumen(seite);
-
   return (
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd(seite, pfad)) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd(seite, pfad, url, artikel)) }}
       />
 
       <Header />

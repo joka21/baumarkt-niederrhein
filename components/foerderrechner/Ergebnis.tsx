@@ -10,13 +10,41 @@ import {
   NEBENFOERDERUNG,
   NRW_BANK,
   NRW_BANK_CHANCENPRUEFER,
+  QUELLEN,
   SOLARPFLICHT,
   wertAm,
 } from "@/lib/foerderung/parameter";
+import { passendeSeiten } from "@/lib/foerderung/naechster-schritt";
+import { vermittlungsLink } from "@/lib/foerderung/sichtbarkeit";
 import type { Ergebnis as ErgebnisDaten, SteuerBlock, Tipp } from "@/lib/foerderung/rechnen";
-import { TEXTLINK } from "./stil";
+import { KNOPF_PRIMAER, TEXTLINK } from "./stil";
 
 export type ZielSeite = { slug: string; titel: string; url: string };
+export type ZielStadt = { name: string; url: string };
+
+/** Stand und offizielle Quellen der Förderwerte, immer sichtbar unter dem Rechner. */
+export function QuellenHinweis({ stand }: { stand: string }) {
+  return (
+    <details className="mt-6 rounded-xl border border-stroke p-4 text-body-sm text-text" open>
+      <summary className="cursor-pointer font-bold">
+        Stand der Förderregeln: {datum(stand)} · Quellen
+      </summary>
+      <p className="mt-2">
+        Alle Sätze, Höchstbeträge und Bedingungen im Rechner stammen aus diesen offiziellen
+        Quellen:
+      </p>
+      <ul className="mt-2 list-disc space-y-1 pl-5">
+        {QUELLEN.map((q) => (
+          <li key={q.url}>
+            <a href={q.url} rel="noopener" className={TEXTLINK}>
+              {q.titel}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </details>
+  );
+}
 
 type Daten = Extract<ErgebnisDaten, { art: "ergebnis" }>;
 
@@ -149,7 +177,8 @@ function SteuerAlternative({ daten }: { daten: Daten }) {
       </h3>
       <p className="mt-2 text-text">
         Statt des Zuschusses kannst du {prozent(steuer.satz)} der Kosten über drei Jahre von deiner
-        Steuerschuld abziehen (§ 35c EStG). Für dieselbe Maßnahme geht nur eins von beiden.
+        Steuerschuld abziehen (§ 35c EStG). Für dieselbe Maßnahme geht nur eins von beiden. Auch ein
+        zinsverbilligtes Förderdarlehen für die Maßnahme schließt den Steuerweg aus.
       </p>
       {steuer.bloecke.map((b) => (
         <div key={b.block} className="mt-4 rounded-xl border border-stroke p-4">
@@ -232,9 +261,8 @@ function Hinweise({ daten }: { daten: Daten }) {
           ersten {zahlwort(eigentum.jahreZinsAnfang)} Jahren, danach{" "}
           {prozent(eigentum.zinsDanachProzent)}. In Einkommensgruppe A werden{" "}
           {prozent(eigentum.erlassGruppeAProzent)} erlassen, mit Zuschlägen bis{" "}
-          {prozent(eigentum.erlassMitZuschlaegenProzent)}. Beispiel: Eine Familie mit einem Kind
-          kann bis rund {euro(eigentum.beispielGruppeAFamilieEinKindBrutto)} brutto in Gruppe A
-          fallen. Antrag bei Stadt oder Kreis, vor Beginn. {chancen}
+          {prozent(eigentum.erlassMitZuschlaegenProzent)}. Für kleine und mittlere Einkommen.
+          Antrag bei Stadt oder Kreis, vor Beginn. {chancen}
         </>
       ) : (
         <>
@@ -250,8 +278,8 @@ function Hinweise({ daten }: { daten: Daten }) {
       key: "h2",
       inhalt: (
         <>
-          <strong>NRW.BANK.Gebäudesanierung:</strong> zinsgünstiges Darlehen bis{" "}
-          {euro(sanierung.darlehenHoechstens)} über die Hausbank.
+          <strong>NRW.BANK.Gebäudesanierung:</strong> Darlehen bis{" "}
+          {euro(sanierung.darlehenHoechstens)} für Maßnahmen an selbst genutztem Wohneigentum.
         </>
       ),
     });
@@ -344,7 +372,8 @@ function Hinweise({ daten }: { daten: Daten }) {
       inhalt: (
         <>
           Voraussichtlich ab dem {db.zeitraum} gibt es {prozent(db.bonus)} zusätzlich für die
-          Dämmung besonders schlecht gedämmter Häuser. Das gilt nicht für Fenster.
+          Dämmung besonders schlecht gedämmter Häuser, wenn die Maßnahme im Sanierungsfahrplan
+          steht, für höchstens drei Anträge. Das gilt nicht für Fenster.
         </>
       ),
     });
@@ -366,18 +395,24 @@ function Hinweise({ daten }: { daten: Daten }) {
   );
 }
 
-function NaechsteSchritte({ antworten, seiten }: { antworten: Antworten; seiten: ZielSeite[] }) {
-  const m = antworten.e3 ?? [];
-  const passend = seiten.filter((s) => {
-    if (s.slug === "heizungsfoerderung-kfw-458") return m.includes("heizung");
-    if (s.slug === "solarpflicht-nrw") return m.includes("dach");
-    if (s.slug === "fenster-lueftung") return m.includes("fenster");
-    return true;
-  });
+function NaechsteSchritte({
+  antworten,
+  seiten,
+  staedte,
+  mitSteuer,
+}: {
+  antworten: Antworten;
+  seiten: ZielSeite[];
+  staedte: ZielStadt[];
+  mitSteuer: boolean;
+}) {
+  const passend = passendeSeiten(seiten, antworten.e3 ?? [], mitSteuer);
+  // Vermittlung: ausgeschaltet bis es Partnerbetriebe gibt (lib/foerderung/sichtbarkeit.ts).
+  const vermittlung = vermittlungsLink();
   return (
     <section aria-labelledby="schritte" className="mt-8">
       <h3 id="schritte" className="text-h5">
-        Deine nächsten Schritte
+        Nächster Schritt
       </h3>
       <ol className="mt-3 list-decimal space-y-1 pl-6 text-text">
         <li>Energieberater suchen</li>
@@ -398,6 +433,26 @@ function NaechsteSchritte({ antworten, seiten }: { antworten: Antworten; seiten:
           </ul>
         </>
       )}
+      {staedte.length > 0 && (
+        <p className="mt-4 text-text">
+          Energieberatung, Baumärkte und Material in deiner Stadt:{" "}
+          {staedte.map((s, i) => (
+            <span key={s.url}>
+              {i > 0 && ", "}
+              <Link href={s.url} className={TEXTLINK}>
+                {s.name}
+              </Link>
+            </span>
+          ))}
+        </p>
+      )}
+      {vermittlung && (
+        <p className="mt-6">
+          <Link href={vermittlung} className={KNOPF_PRIMAER}>
+            Betrieb aus deiner Stadt anfragen
+          </Link>
+        </p>
+      )}
     </section>
   );
 }
@@ -406,10 +461,11 @@ type Props = {
   daten: Daten;
   antworten: Antworten;
   seiten: ZielSeite[];
+  staedte: ZielStadt[];
   ueberschriftRef?: Ref<HTMLHeadingElement>;
 };
 
-export default function Ergebnis({ daten, antworten, seiten, ueberschriftRef }: Props) {
+export default function Ergebnis({ daten, antworten, seiten, staedte, ueberschriftRef }: Props) {
   const spanne = daten.summe.von !== daten.summe.bis;
   return (
     <div>
@@ -441,7 +497,12 @@ export default function Ergebnis({ daten, antworten, seiten, ueberschriftRef }: 
       )}
 
       <Hinweise daten={daten} />
-      <NaechsteSchritte antworten={antworten} seiten={seiten} />
+      <NaechsteSchritte
+        antworten={antworten}
+        seiten={seiten}
+        staedte={staedte}
+        mitSteuer={daten.steuer !== undefined}
+      />
 
       <p className="mt-8 text-body-sm text-text-muted-strong">
         Du führst einen Betrieb am Niederrhein?{" "}

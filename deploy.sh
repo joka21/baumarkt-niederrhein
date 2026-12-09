@@ -24,7 +24,9 @@ fi
 
 # Der Build braucht die devDependencies (z. B. TypeScript), auch bei NODE_ENV=production.
 npm ci --include=dev
-npm run build
+# Freigabe-Prüfung: bricht ab, wenn eine freigegebene Seite noch [JO: …]-Lücken hat
+# (lib/altbau.ts). Der alte Prozess läuft dann unverändert weiter.
+BAUMARKT_FREIGABE_PRUEFEN=1 npm run build
 
 # Kein "mittnitectl job restart": Bei Hauskompass meldete es Erfolg, obwohl der
 # alte Prozess weiterlief. Deshalb getrennt stoppen, Port-Freigabe abwarten und starten.

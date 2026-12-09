@@ -8,7 +8,7 @@ import Footer from "@/components/Footer";
 import BaumaerkteVorOrt from "@/components/BaumaerkteVorOrt";
 import RedaktionsBox from "@/components/RedaktionsBox";
 import StandDatum from "@/components/StandDatum";
-import Markdown from "@/components/Markdown";
+import MarkdownMitBausteinen from "@/components/MarkdownMitBausteinen";
 import { AUTOR_NAME, autorenSchema, BASE_URL, REDAKTION_NAME, UEBER_UNS_URL } from "@/lib/redaktion";
 
 const datumFormat = new Intl.DateTimeFormat("de-DE", { dateStyle: "long" });
@@ -204,7 +204,7 @@ export default async function ArtikelSeite({
           )}
 
           <div className="mt-6">
-            <Markdown>{artikel.inhalt}</Markdown>
+            <MarkdownMitBausteinen>{artikel.inhalt}</MarkdownMitBausteinen>
           </div>
 
           <BaumaerkteVorOrt />

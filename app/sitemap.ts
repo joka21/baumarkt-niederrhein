@@ -1,7 +1,12 @@
 import type { MetadataRoute } from "next";
 import { artikelFuerSitemap } from "@/lib/artikel";
-import { alleSeiten as altbauSeiten } from "@/lib/altbau";
-import { FOERDERRECHNER_OEFFENTLICH, FOERDERRECHNER_URL } from "@/lib/foerderung/sichtbarkeit";
+import { alleSeiten as altbauSeiten, ladeFoerderUebersicht } from "@/lib/altbau";
+import {
+  FOERDERRECHNER_OEFFENTLICH,
+  FOERDERRECHNER_URL,
+  FOERDERUNG_FREIGEGEBEN,
+  FOERDERUNG_URL,
+} from "@/lib/foerderung/sichtbarkeit";
 import { STAND_DER_REGELN } from "@/lib/foerderung/parameter";
 import { gewerkseitenUrl, indexierbareGewerkseiten } from "@/lib/gewerke";
 import { freigegebeneStadtseiten, stadtseitenUrl } from "@/lib/staedte";
@@ -43,6 +48,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       .map((s) => ({ url: `${BASE_URL}${s.url}`, lastModified: s.stand })),
     ...(FOERDERRECHNER_OEFFENTLICH
       ? [{ url: `${BASE_URL}${FOERDERRECHNER_URL}`, lastModified: STAND_DER_REGELN }]
+      : []),
+    // Förderübersicht nur, wenn freigegeben (Schalter in lib/foerderung/sichtbarkeit.ts).
+    ...(FOERDERUNG_FREIGEGEBEN
+      ? [{ url: `${BASE_URL}${FOERDERUNG_URL}`, lastModified: ladeFoerderUebersicht()?.stand }]
       : []),
     // Übersicht: Stand der jüngsten freigegebenen Stadtseite. Entwürfe fehlen hier ganz.
     {

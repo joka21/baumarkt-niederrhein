@@ -22,7 +22,7 @@ import {
 import { rechnen, type Ergebnis as ErgebnisDaten } from "@/lib/foerderung/rechnen";
 import AuswahlFrage, { type Option } from "./AuswahlFrage";
 import BetragFrage, { betragAusText } from "./BetragFrage";
-import Ergebnis, { Pflichthinweis, type ZielSeite } from "./Ergebnis";
+import Ergebnis, { Pflichthinweis, type ZielSeite, type ZielStadt } from "./Ergebnis";
 import { KNOPF_PRIMAER, KNOPF_SEKUNDAER } from "./stil";
 
 // Die Antworten bleiben nur im Arbeitsspeicher dieser Seite: keine Adresse, kein
@@ -145,7 +145,13 @@ function fehlerText(id: FrageId): string {
   return "Wähl eine Antwort aus.";
 }
 
-export default function Foerderrechner({ seiten }: { seiten: ZielSeite[] }) {
+export default function Foerderrechner({
+  seiten,
+  staedte = [],
+}: {
+  seiten: ZielSeite[];
+  staedte?: ZielStadt[];
+}) {
   const [antworten, setAntworten] = useState<Antworten>({});
   const [betragText, setBetragText] = useState<{ e4: string; e8: string }>({ e4: "", e8: "" });
   const [schritt, setSchritt] = useState<Schritt>("e1");
@@ -230,6 +236,7 @@ export default function Foerderrechner({ seiten }: { seiten: ZielSeite[] }) {
             daten={ergebnis}
             antworten={bereinigen(antworten)}
             seiten={seiten}
+            staedte={staedte}
             ueberschriftRef={ueberschrift}
           />
         )}

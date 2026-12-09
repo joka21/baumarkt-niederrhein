@@ -1,5 +1,6 @@
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
+import { joLueckenBehandeln } from "@/lib/jo-luecken";
 
 // react-markdown gibt jeder eigenen Komponente den Syntaxbaum-Knoten ("node", mit
 // Positionsangaben) mit. Durchgereicht an die HTML-Elemente landet er in der RSC-Nutzlast
@@ -60,11 +61,12 @@ export const markdownComponents = {
   ),
 };
 
-/** Gerenderter Markdown im Stil der Ratgeber-Artikel. */
+/** Gerenderter Markdown im Stil der Ratgeber-Artikel. Jo-Lücken ("[JO: …]") werden im
+ *  Produktions-Build entfernt und lokal hervorgehoben (lib/jo-luecken.ts). */
 export default function Markdown({ children }: { children: string }) {
   return (
     <ReactMarkdown remarkPlugins={[remarkGfm]} components={markdownComponents}>
-      {children}
+      {joLueckenBehandeln(children)}
     </ReactMarkdown>
   );
 }

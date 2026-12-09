@@ -4,9 +4,14 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import RedaktionsBox from "@/components/RedaktionsBox";
 import StandDatum from "@/components/StandDatum";
-import { ladeSeite, seitenUrl } from "@/lib/altbau";
+import { ladeFoerderUebersicht, ladeFreigegebeneSeite, seitenUrl } from "@/lib/altbau";
 import { mailtoLink } from "@/lib/kontakt";
-import { FOERDERRECHNER_OEFFENTLICH, FOERDERRECHNER_URL } from "@/lib/foerderung/sichtbarkeit";
+import {
+  FOERDERRECHNER_OEFFENTLICH,
+  FOERDERRECHNER_URL,
+  FOERDERUNG_FREIGEGEBEN,
+  FOERDERUNG_URL,
+} from "@/lib/foerderung/sichtbarkeit";
 import { BASE_URL } from "@/lib/redaktion";
 import { FOERDERRECHNER_META } from "@/lib/seiten";
 import {
@@ -36,19 +41,32 @@ const SAN_VO_NRW =
 const ABSCHNITT = "mt-12 border-t border-stroke pt-8";
 
 // Bestehende Ratgeber, auf die jede Stadtseite verweist (Titel aus den Markdown-Dateien).
-const RATGEBER_SLUGS = ["reihenfolge", "heizungsfoerderung-kfw-458", "solarpflicht-nrw", "checkliste"];
+// Nur freigegebene Seiten erscheinen; Entwürfe kommen nach ihrer Freigabe von selbst dazu.
+const RATGEBER_SLUGS = [
+  "reihenfolge",
+  "heizungsfoerderung-kfw-458",
+  "daemmung-foerderung",
+  "steuerbonus-35c",
+  "solarpflicht-nrw",
+  "checkliste",
+];
 
 type Link_ = { titel: string; url: string; beschreibung: string };
 
 function ratgeberLinks(): Link_[] {
   const altbau = RATGEBER_SLUGS.flatMap((slug) => {
-    const seite = ladeSeite(slug);
+    const seite = ladeFreigegebeneSeite(slug);
     return seite
       ? [{ titel: seite.titel, url: seitenUrl(slug), beschreibung: seite.seoBeschreibung }]
       : [];
   });
+  const uebersicht = FOERDERUNG_FREIGEGEBEN ? ladeFoerderUebersicht() : null;
+  const foerderung = uebersicht
+    ? [{ titel: uebersicht.titel, url: FOERDERUNG_URL, beschreibung: uebersicht.seoBeschreibung }]
+    : [];
   return FOERDERRECHNER_OEFFENTLICH
     ? [
+        ...foerderung,
         {
           titel: "Förderrechner",
           url: FOERDERRECHNER_URL,
@@ -56,7 +74,7 @@ function ratgeberLinks(): Link_[] {
         },
         ...altbau,
       ]
-    : altbau;
+    : [...foerderung, ...altbau];
 }
 
 function marktAnker(markt: Baumarkt, index: number): string {
@@ -247,9 +265,9 @@ export default function StadtSeite({ seite }: { seite: Stadtseite }) {
   ]);
   const umland = nurGeprueft(seite.umland);
   const ratgeber = ratgeberLinks();
-  const solar = ladeSeite("solarpflicht-nrw");
-  const heizung = ladeSeite("heizungsfoerderung-kfw-458");
-  const isfp = ladeSeite("energieberatung-isfp");
+  const solar = ladeFreigegebeneSeite("solarpflicht-nrw");
+  const heizung = ladeFreigegebeneSeite("heizungsfoerderung-kfw-458");
+  const isfp = ladeFreigegebeneSeite("energieberatung-isfp");
   const samstag = samstagsAmLaengsten(maerkte);
   const nachbarn = freigegebeneNachbarn(seite);
   // Sprungmarken nach Typ, nur für Abschnitte mit Einträgen.

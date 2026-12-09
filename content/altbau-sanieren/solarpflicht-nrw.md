@@ -3,7 +3,7 @@ slug: solarpflicht-nrw
 titel: "Muss ich bei einer Dachsanierung in NRW Solar aufs Dach bauen?"
 seoTitel: "Solarpflicht NRW 2026: Was gilt bei Dachsanierung?"
 seoBeschreibung: "Wann wird eine PV-Anlage beim alten Haus Pflicht? Dachhaut, 30 % Nettodachfläche, 3 kWp für kleine Wohnhäuser und mögliche Ausnahmen erklärt."
-stand: "2026-12-01"
+stand: "2026-12-09"
 reihenfolge: 7
 bild: "/bilder/dachsanierung-solarpflicht-nrw.webp"
 bildAlt: "Dachdecker decken das Dach eines Backsteinhauses neu, daneben liegen Solarmodule bereit, im Hintergrund eine Windmühle"
@@ -34,6 +34,22 @@ Wie alt ist die Dachkonstruktion? Ist die Statik geeignet? Gibt es Verschattung?
 
 **Unser Tipp:** Frag lieber vorher: Muss da Solar aufs Dach? Wer das erst nach dem neuen Dach klärt, macht es sich unnötig kompliziert.
 
+[JO: lokaler Tipp]
+
+## Gibt es Förderung für Dach und Solaranlage?
+
+Die Solarpflicht selbst ist keine Förderung, sondern eine Vorgabe. Für die Teile drumherum gibt es Geld, aber aus unterschiedlichen Töpfen:
+
+- **Dachdämmung:** Wird das Dach bei der Erneuerung gedämmt, zahlt das BAFA 15 % der förderfähigen Kosten, mit Sanierungsfahrplan mehr. Alternativ geht der Steuerbonus nach § 35c. Details: [Dämmung und Fassade: Förderung, Kosten, Ablauf](/altbau-sanieren/daemmung-foerderung).
+- **Photovoltaik:** Die Bundesförderung für Einzelmaßnahmen nennt Photovoltaik nicht unter den geförderten Maßnahmen ([Richtlinie BEG EM, Nr. 5](https://www.energiewechsel.de/KAENEF/Redaktion/DE/PDF-Anlagen/BEG/beg-richtlinien-juli-2026/20260720-beg-einzelmassnahmen.pdf?__blob=publicationFile)), und im Steuerbonus nach § 35c steht sie nicht in der Liste ([§ 35c EStG](https://www.gesetze-im-internet.de/estg/__35c.html)). Finanzieren lässt sich eine PV-Anlage mit Speicher über die [NRW.BANK.Gebäudesanierung](https://www.nrwbank.de/de/foerderung/foerderprodukte/15603/nrwbank-gebaeudesanierung.html), ein Darlehen bis 150.000 € für selbst genutztes Wohneigentum.
+- **Solarthermie:** Eine solarthermische Anlage ist in der Heizungsförderung der KfW enthalten, mit 30 % Grundförderung ([BEG EM, Nr. 5.3 und 8.4.1](https://www.energiewechsel.de/KAENEF/Redaktion/DE/PDF-Anlagen/BEG/beg-richtlinien-juli-2026/20260720-beg-einzelmassnahmen.pdf?__blob=publicationFile)).
+
+*Stand der Förderangaben: 09.12.2026.* Alle Wege im Überblick: [Förderung für die Sanierung in NRW](/foerderung).
+
+<!-- foerderrechner-kasten -->
+
+[JO: deine Einschätzung]
+
 ## Häufige Fragen
 
 **Gilt die Solarpflicht auch für ein Einfamilienhaus?** Ja, bei einer vollständigen Dachhauterneuerung grundsätzlich, sofern keine Ausnahme greift.
@@ -48,9 +64,14 @@ Wie alt ist die Dachkonstruktion? Ist die Statik geeignet? Gibt es Verschattung?
 
 ## Dachsanierung nicht zweimal planen
 
-Wenn du Dach, Dämmung und PV zusammen angehen willst, kläre den rechtlichen Teil vor der Dachbeauftragung. Wie Dach, Fenster und Solar zusammen geplant werden, zeigt [Etappe 3 unseres Sanierungsprojekts](/altbau-sanieren/unser-projekt/etappe-3).
+Wenn du Dach, Dämmung und PV zusammen angehen willst, kläre den rechtlichen Teil vor der Dachbeauftragung. Wie Dach, Fenster und Solar zusammen geplant werden, zeigt [Etappe 3 unseres Sanierungsprojekts](/altbau-sanieren/unser-projekt/etappe-3). Das ersetzt keine Energieberatung: Ob und wie groß die Anlage auf deinem Dach sinnvoll ist, klärt eine Fachperson vor Ort.
 
-**Stand und Quellen: 01.12.2026**  
+[JO: Foto?]
+
+**Stand und Quellen:** Solarpflicht geprüft am 01.12.2026, Förderangaben am 09.12.2026  
 - [Land NRW – BauO NRW 2018, § 42a (Fassung gültig ab 01.09.2026)](https://recht.nrw.de/lrgv/gesetz/01092026-landesbauordnung-2018-bauo-nrw-2018/)  
 - [Land NRW – Solaranlagen-Verordnung (SAN-VO NRW) vom 6. Juni 2024, § 4 Abs. 2](https://recht.nrw.de/gvnrw/2024-s332/)  
-- [Verbraucherzentrale NRW – Solarpflicht](https://www.verbraucherzentrale.nrw/wissen/energie/erneuerbare-energien/solarpflicht-in-nrw-wann-photovoltaik-aufs-dach-muss-122177)
+- [Verbraucherzentrale NRW – Solarpflicht](https://www.verbraucherzentrale.nrw/wissen/energie/erneuerbare-energien/solarpflicht-in-nrw-wann-photovoltaik-aufs-dach-muss-122177)  
+- [BMWE – Richtlinie BEG Einzelmaßnahmen, Fassung Juli 2026 (PDF)](https://www.energiewechsel.de/KAENEF/Redaktion/DE/PDF-Anlagen/BEG/beg-richtlinien-juli-2026/20260720-beg-einzelmassnahmen.pdf?__blob=publicationFile)  
+- [§ 35c EStG](https://www.gesetze-im-internet.de/estg/__35c.html)  
+- [NRW.BANK – Gebäudesanierung](https://www.nrwbank.de/de/foerderung/foerderprodukte/15603/nrwbank-gebaeudesanierung.html)

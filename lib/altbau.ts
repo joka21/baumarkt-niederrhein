@@ -1,13 +1,21 @@
 import fs from "node:fs";
 import path from "node:path";
 import type { Metadata } from "next";
-import { FOERDERRECHNER_OEFFENTLICH } from "@/lib/foerderung/sichtbarkeit";
+import {
+  FOERDERRECHNER_OEFFENTLICH,
+  FOERDERUNG_FREIGEGEBEN,
+  FOERDERUNG_URL,
+} from "@/lib/foerderung/sichtbarkeit";
+import { hatJoLuecken, joLuecken } from "@/lib/jo-luecken";
+import { entwurfsLinksAufloesen } from "@/lib/markdown-seiten";
 import { AUTOR_NAME } from "@/lib/redaktion";
 
 // Bereich "Altbau sanieren": Inhalte liegen als Markdown in content/altbau-sanieren
 // (Quelle: docs/altbau_texte_2026_v2.md) und werden beim Build gelesen.
 
 const ORDNER = path.join(process.cwd(), "content", "altbau-sanieren");
+// Übersicht /foerderung: gleiches Format, eigener Ordner.
+const FOERDERUNG_DATEI = path.join(process.cwd(), "content", "foerderung", "uebersicht.md");
 
 export const ALTBAU_BASIS = "/altbau-sanieren";
 export const PROJEKT_BASIS = `${ALTBAU_BASIS}/unser-projekt`;
@@ -24,6 +32,11 @@ export type AltbauSeite = {
   bild?: string;
   /** Alt-Text zum Titelbild, Pflicht sobald ein Bild gesetzt ist. */
   bildAlt?: string;
+  /**
+   * false = Entwurf (Frontmatter `freigegeben: "nein"`): noindex, nicht in Sitemap, llms.txt
+   * und Seitenlisten, Links darauf werden live zu Text. Fehlt das Feld, ist die Seite frei.
+   */
+  freigegeben: boolean;
   inhalt: string;
 };
 
@@ -42,7 +55,11 @@ function foerderrechnerLinks(inhalt: string): string {
 
 // Einfaches Frontmatter: "schluessel: wert" je Zeile, Strings in doppelten Anführungszeichen.
 function parse(datei: string): AltbauSeite {
-  const roh = fs.readFileSync(path.join(ORDNER, datei), "utf8").replace(/\r\n/g, "\n");
+  return parseText(fs.readFileSync(path.join(ORDNER, datei), "utf8"), datei);
+}
+
+function parseText(text: string, datei: string): AltbauSeite {
+  const roh = text.replace(/\r\n/g, "\n");
   const treffer = roh.match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);
   if (!treffer) throw new Error(`Frontmatter fehlt in ${datei}`);
 
@@ -60,6 +77,17 @@ function parse(datei: string): AltbauSeite {
 
   if (felder.bild && !felder.bildAlt) throw new Error(`Feld "bildAlt" fehlt in ${datei}`);
 
+  if (felder.freigegeben && !["ja", "nein"].includes(felder.freigegeben)) {
+    throw new Error(`Feld "freigegeben" in ${datei} muss "ja" oder "nein" sein`);
+  }
+  const freigegeben = felder.freigegeben !== "nein";
+  // Jo-Lücken stehen nie live: Der Produktions-Build entfernt sie (components/Markdown.tsx).
+  // Beim Deploy (deploy.sh setzt BAUMARKT_FREIGABE_PRUEFEN=1) bricht der Build zusätzlich ab,
+  // wenn eine freigegebene Seite noch Lücken hat: Dann ist ihre Überarbeitung nicht fertig.
+  if (freigegeben && hatJoLuecken(roh) && process.env.BAUMARKT_FREIGABE_PRUEFEN === "1") {
+    throw new Error(`${datei} ist freigegeben, enthält aber Jo-Lücken: ${joLuecken(roh).join(", ")}`);
+  }
+
   return {
     slug: felder.slug,
     titel: felder.titel,
@@ -68,21 +96,54 @@ function parse(datei: string): AltbauSeite {
     stand: felder.stand,
     reihenfolge: Number(felder.reihenfolge),
     ...(felder.bild ? { bild: felder.bild, bildAlt: felder.bildAlt } : {}),
+    freigegeben,
     inhalt: foerderrechnerLinks(treffer[2]).trim(),
   };
+}
+
+/** Adressen aller Entwürfe (Altbau-Seiten und Förderübersicht). */
+export function entwurfsUrls(): string[] {
+  const altbau = alleDateien()
+    .filter((s) => !s.freigegeben)
+    .map((s) => seitenUrl(s.slug));
+  return FOERDERUNG_FREIGEGEBEN ? altbau : [...altbau, FOERDERUNG_URL];
+}
+
+/** Im Produktions-Build: Links auf Entwürfe werden zu Text. Lokal bleiben sie klickbar. */
+function mitEntwurfsLinks(seite: AltbauSeite): AltbauSeite {
+  if (process.env.NODE_ENV !== "production") return seite;
+  return { ...seite, inhalt: entwurfsLinksAufloesen(seite.inhalt, entwurfsUrls()) };
+}
+
+/** Übersicht /foerderung aus content/foerderung/uebersicht.md. */
+export function ladeFoerderUebersicht(links = true): AltbauSeite | null {
+  if (!fs.existsSync(FOERDERUNG_DATEI)) return null;
+  const seite = parseText(fs.readFileSync(FOERDERUNG_DATEI, "utf8"), "uebersicht.md");
+  if (seite.freigegeben !== FOERDERUNG_FREIGEGEBEN) {
+    throw new Error(
+      `uebersicht.md: freigegeben passt nicht zu FOERDERUNG_FREIGEGEBEN in lib/foerderung/sichtbarkeit.ts`
+    );
+  }
+  return links ? mitEntwurfsLinks(seite) : seite;
 }
 
 export function ladeSeite(slug: string): AltbauSeite | null {
   const datei = `${slug}.md`;
   if (!/^[a-z0-9-]+$/.test(slug) || !fs.existsSync(path.join(ORDNER, datei))) return null;
-  return parse(datei);
+  return mitEntwurfsLinks(parse(datei));
+}
+
+/** Wie ladeSeite, aber nur freigegebene Seiten (für Verweise von öffentlichen Seiten). */
+export function ladeFreigegebeneSeite(slug: string): AltbauSeite | null {
+  const seite = ladeSeite(slug);
+  return seite?.freigegeben ? seite : null;
 }
 
 function alleDateien(): AltbauSeite[] {
   return fs
     .readdirSync(ORDNER)
     .filter((d) => d.endsWith(".md"))
-    .map(parse);
+    .map((d) => parse(d));
 }
 
 export function seitentyp(slug: string): Seitentyp {
@@ -93,17 +154,19 @@ export function seitentyp(slug: string): Seitentyp {
   return "loesung";
 }
 
-/** Seiten unter /altbau-sanieren/[slug]: Lösungsseiten und Checkliste, nach Reihenfolge. */
+/** Seiten unter /altbau-sanieren/[slug]: Lösungsseiten und Checkliste, nach Reihenfolge.
+ *  Mit Entwürfen, damit sie lokal und als noindex-Vorschau erreichbar sind. */
 export function themenSeiten(): AltbauSeite[] {
   return alleDateien()
     .filter((s) => ["loesung", "checkliste"].includes(seitentyp(s.slug)))
     .sort((a, b) => a.reihenfolge - b.reihenfolge);
 }
 
-/** Übersicht, Lösungsseiten, Checkliste und Projekt (ohne Etappen), nach Reihenfolge. */
+/** Übersicht, Lösungsseiten, Checkliste und Projekt (ohne Etappen), nach Reihenfolge.
+ *  Nur freigegebene Seiten: Die Liste erscheint auf öffentlichen Seiten und in llms.txt. */
 export function bereichsSeiten(): AltbauSeite[] {
   return alleDateien()
-    .filter((s) => seitentyp(s.slug) !== "etappe")
+    .filter((s) => s.freigegeben && seitentyp(s.slug) !== "etappe")
     .sort((a, b) => a.reihenfolge - b.reihenfolge);
 }
 
@@ -114,9 +177,11 @@ export function etappen(): AltbauSeite[] {
     .sort((a, b) => a.reihenfolge - b.reihenfolge);
 }
 
-/** Alle Seiten des Bereichs mit ihrer Adresse (für die Sitemap). */
+/** Alle freigegebenen Seiten des Bereichs mit ihrer Adresse (für die Sitemap). */
 export function alleSeiten(): (AltbauSeite & { url: string })[] {
-  return alleDateien().map((s) => ({ ...s, url: seitenUrl(s.slug) }));
+  return alleDateien()
+    .filter((s) => s.freigegeben)
+    .map((s) => ({ ...s, url: seitenUrl(s.slug) }));
 }
 
 export function seitenUrl(slug: string): string {
@@ -168,13 +233,14 @@ export function zerlegeCheckliste(inhalt: string): {
   return { vorher: vorher.join("\n"), gruppen, nachher: nachher.join("\n") };
 }
 
-/** Metadaten einer Seite des Bereichs (Titel ohne Suffix, Canonical ohne Schrägstrich). */
-export function altbauMetadata(seite: AltbauSeite): Metadata {
-  const url = seitenUrl(seite.slug);
+/** Metadaten einer Seite des Bereichs (Titel ohne Suffix, Canonical ohne Schrägstrich).
+ *  Entwürfe bekommen noindex. */
+export function altbauMetadata(seite: AltbauSeite, url = seitenUrl(seite.slug)): Metadata {
   return {
     title: { absolute: seite.seoTitel },
     description: seite.seoBeschreibung,
     alternates: { canonical: url },
+    ...(seite.freigegeben ? {} : { robots: { index: false, follow: true } }),
     openGraph: {
       type: "article",
       locale: "de_DE",

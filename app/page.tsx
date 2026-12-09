@@ -5,7 +5,12 @@ import { artikelFuerStartseite, kategorien } from "@/lib/artikel";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { ladeSeite, seitenUrl } from "@/lib/altbau";
-import { FOERDERRECHNER_OEFFENTLICH, FOERDERRECHNER_URL } from "@/lib/foerderung/sichtbarkeit";
+import {
+  FOERDERRECHNER_OEFFENTLICH,
+  FOERDERRECHNER_URL,
+  FOERDERUNG_FREIGEGEBEN,
+  FOERDERUNG_URL,
+} from "@/lib/foerderung/sichtbarkeit";
 import {
   BASE_URL,
   BESCHREIBUNG,
@@ -110,6 +115,12 @@ export default async function Home() {
               {FOERDERRECHNER_OEFFENTLICH && (
                 <Link href={FOERDERRECHNER_URL} className={BUTTON_PRIMAER}>
                   Förderung berechnen
+                </Link>
+              )}
+              {/* Übersicht aller Förderwege, sobald freigegeben */}
+              {FOERDERUNG_FREIGEGEBEN && (
+                <Link href={FOERDERUNG_URL} className={BUTTON_SEKUNDAER}>
+                  Förderung 2027 im Überblick
                 </Link>
               )}
               <Link

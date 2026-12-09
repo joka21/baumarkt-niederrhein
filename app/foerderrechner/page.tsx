@@ -1,9 +1,18 @@
 import type { Metadata } from "next";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import Link from "next/link";
 import Foerderrechner from "@/components/foerderrechner/Foerderrechner";
-import { FOERDERRECHNER_OEFFENTLICH, FOERDERRECHNER_URL } from "@/lib/foerderung/sichtbarkeit";
-import { zielSeiten } from "@/lib/foerderung/zielseiten";
+import { QuellenHinweis } from "@/components/foerderrechner/Ergebnis";
+import { TEXTLINK } from "@/components/foerderrechner/stil";
+import {
+  FOERDERRECHNER_OEFFENTLICH,
+  FOERDERRECHNER_URL,
+  FOERDERUNG_FREIGEGEBEN,
+  FOERDERUNG_URL,
+} from "@/lib/foerderung/sichtbarkeit";
+import { STAND_DER_REGELN } from "@/lib/foerderung/parameter";
+import { zielSeiten, zielStaedte } from "@/lib/foerderung/zielseiten";
 
 import { FOERDERRECHNER_META } from "@/lib/seiten";
 
@@ -43,7 +52,16 @@ export default function FoerderrechnerSeite() {
             Der Rechner braucht JavaScript. Bitte schalte es für diese Seite ein.
           </p>
         </noscript>
-        <Foerderrechner seiten={zielSeiten()} />
+        <Foerderrechner seiten={zielSeiten()} staedte={zielStaedte()} />
+        <QuellenHinweis stand={STAND_DER_REGELN} />
+        {FOERDERUNG_FREIGEGEBEN && (
+          <p className="mt-6 text-text">
+            Alle Förderwege mit Bedingungen im Überblick:{" "}
+            <Link href={FOERDERUNG_URL} className={TEXTLINK}>
+              Förderung für die Sanierung in NRW
+            </Link>
+          </p>
+        )}
       </main>
       <Footer />
     </>

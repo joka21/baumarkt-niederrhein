@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import AltbauSeite, { MehrZumThema } from "@/components/AltbauSeite";
 import Checkliste from "@/components/Checkliste";
 import Markdown from "@/components/Markdown";
+import MarkdownMitBausteinen from "@/components/MarkdownMitBausteinen";
 import {
   altbauMetadata,
   bereichsSeiten,
@@ -13,6 +14,7 @@ import {
 } from "@/lib/altbau";
 
 // Lösungsseiten und Checkliste – nur die Dateien aus content/altbau-sanieren.
+// Entwürfe (freigegeben: "nein") werden mit erzeugt, tragen aber noindex.
 export const dynamicParams = false;
 
 export function generateStaticParams() {
@@ -58,7 +60,7 @@ export default async function AltbauThemenSeite({
   const weitere = bereichsSeiten().filter((s) => s.slug !== slug);
   return (
     <AltbauSeite seite={seite} unterhalb={<MehrZumThema seiten={weitere} />}>
-      <Markdown>{seite.inhalt}</Markdown>
+      <MarkdownMitBausteinen>{seite.inhalt}</MarkdownMitBausteinen>
     </AltbauSeite>
   );
 }

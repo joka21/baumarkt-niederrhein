@@ -3,6 +3,10 @@
 // Fehlt "von", gilt der Wert laufend; fehlt "bis", gilt er ohne Ablaufdatum.
 // Gibt es für ein Datum keinen Wert, zeigt der Rechner einen Warnhinweis statt eines Betrags.
 // Quelle der Werte: Bauauftrag docs/BAUAUFTRAG-foerderrechner.md, Abschnitt 8.
+// Am 09.12.2026 gegen die offiziellen Quellen geprüft (Liste QUELLEN unten, sichtbar im Rechner):
+// Richtlinie BEG EM (Nr. 3a, 8.3.1, 8.4.1 bis 8.4.7, 8.6), KfW-Seite 458 und Infografik,
+// BAFA-Seiten Gebäudehülle, Fachplanung und Energieberatung, § 35c EStG und § 52 Abs. 35a EStG,
+// NRW.BANK-Produktseiten. Ergebnis und Abweichungen: lib/staedte/TODO-foerderung.md.
 
 export type Zeitwert<T> = { wert: T; von?: string; bis?: string };
 
@@ -12,7 +16,39 @@ export function wertAm<T>(werte: readonly Zeitwert<T>[], datum: string): T | und
 }
 
 /** Stand der Förderregeln, erscheint im Pflichthinweis. */
-export const STAND_DER_REGELN = "2026-12-01";
+export const STAND_DER_REGELN = "2026-12-09";
+
+/** Offizielle Quellen der Förderwerte, sichtbar unter dem Rechner. */
+export const QUELLEN: { titel: string; url: string }[] = [
+  {
+    titel: "KfW: Heizungsförderung für Privatpersonen (458)",
+    url: "https://www.kfw.de/inlandsfoerderung/Privatpersonen/Bestehende-Immobilie/F%C3%B6rderprodukte/Heizungsf%C3%B6rderung-f%C3%BCr-Privatpersonen-Wohngeb%C3%A4ude-(458)/",
+  },
+  {
+    titel: "BMWE: Richtlinie BEG Einzelmaßnahmen, Fassung Juli 2026 (PDF)",
+    url: "https://www.energiewechsel.de/KAENEF/Redaktion/DE/PDF-Anlagen/BEG/beg-richtlinien-juli-2026/20260720-beg-einzelmassnahmen.pdf?__blob=publicationFile",
+  },
+  {
+    titel: "BAFA: Einzelmaßnahmen an der Gebäudehülle",
+    url: "https://www.bafa.de/DE/Energie/Effiziente_Gebaeude/Sanierung_Wohngebaeude/Gebaeudehuelle/gebaeudehuelle_node.html",
+  },
+  {
+    titel: "BAFA: Energieberatung für Wohngebäude",
+    url: "https://www.bafa.de/DE/Energie/Energieberatung/Energieberatung_Wohngebaeude/energieberatung_wohngebaeude_node.html",
+  },
+  {
+    titel: "§ 35c EStG (gesetze-im-internet.de)",
+    url: "https://www.gesetze-im-internet.de/estg/__35c.html",
+  },
+  {
+    titel: "NRW.BANK: Eigentumsförderung – Modernisierung",
+    url: "https://www.nrwbank.de/de/foerderung/foerderprodukte/15342/eigentumsfoerderung---modernisierung.html",
+  },
+  {
+    titel: "NRW.BANK.Gebäudesanierung",
+    url: "https://www.nrwbank.de/de/foerderung/foerderprodukte/15603/nrwbank-gebaeudesanierung.html",
+  },
+];
 
 // ---------------------------------------------------------------------------
 // Heizung (KfW 458)
@@ -128,7 +164,10 @@ export const NEBENFOERDERUNG = {
 } satisfies Record<string, Zeitwert<unknown>[]>;
 
 export const NRW_BANK = {
-  /** Eigentumsförderung Modernisierung, Förderjahr 2026 */
+  /** Eigentumsförderung Modernisierung, Förderjahr 2026 (Förderrichtlinie vom 23.03.2026,
+   *  NRW.BANK-Produktseite geprüft 09.12.2026). Werte für 2027 sind noch nicht veröffentlicht;
+   *  ab 01.01.2027 zeigt der Hinweis deshalb keine Zahlen. Das frühere Einkommensbeispiel
+   *  (57.000 € brutto) ist entfernt: auf den offiziellen Seiten nicht belegt. */
   eigentumsfoerderung: [
     {
       von: "2026-01-01",
@@ -140,11 +179,11 @@ export const NRW_BANK = {
         zinsDanachProzent: 0.5,
         erlassGruppeAProzent: 25,
         erlassMitZuschlaegenProzent: 50,
-        beispielGruppeAFamilieEinKindBrutto: 57_000,
       },
     },
   ],
-  /** NRW.BANK.Gebäudesanierung: Darlehen bis Euro */
+  /** NRW.BANK.Gebäudesanierung: Darlehen bis Euro, für Privatpersonen mit selbst genutztem
+   *  Wohneigentum (Produktseite, Konditionen vom 09.12.2026) */
   gebaeudesanierung: [{ wert: { darlehenHoechstens: 150_000 } }],
 } satisfies Record<string, Zeitwert<unknown>[]>;
 
@@ -164,7 +203,9 @@ export const SOLARPFLICHT = {
 // fragt die Art der neuen Heizung bisher nicht ab) – erst danach das Datum eintragen.
 
 export const ANGEKUENDIGT = {
-  /** KfW 458: Wertschöpfungsbonus für Wärmepumpen (geplant, nicht beschlossen) */
+  /** KfW 458: Wertschöpfungsbonus für Wärmepumpen. Richtlinie BEG EM Nr. 8.4.1 c und 8.4.6:
+   *  "ab Quartal 1 2027", ohne Tag; KfW (Seite Anpassungen 2026, 09.12.2026): "soll"
+   *  im 1. Quartal 2027 eingeführt werden. Kein festes Datum, daher nur Hinweis. */
   waermepumpe: {
     startdatum: null as string | null,
     /** ursprünglich von der KfW angekündigt, für den Hinweistext ("für das …") */
@@ -178,7 +219,9 @@ export const ANGEKUENDIGT = {
     /** Bonus für Geräte aus der EU und gleichgestellten Märkten in Prozentpunkten */
     wertschoepfungsbonus: 15,
   },
-  /** BAFA: Bonus für die Dämmung besonders schlecht gedämmter Häuser, nicht für Fenster */
+  /** BAFA: Bonus für Worst Performing Buildings (WPB), nur Dämmung (Nr. 5.1 a), nicht Fenster.
+   *  Richtlinie BEG EM Nr. 8.4.3: "ab Quartal 1 2027" 5 Prozentpunkte, mit iSFP, höchstens
+   *  drei Anträge; BAFA: "Ab voraussichtlich Q1 2027". Kein festes Datum, daher nur Hinweis. */
   daemmbonus: {
     startdatum: null as string | null,
     /** erwarteter Zeitraum für den Hinweistext ("ab dem …") */

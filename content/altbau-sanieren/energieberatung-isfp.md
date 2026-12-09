@@ -1,9 +1,9 @@
 ---
 slug: energieberatung-isfp
 titel: "Lohnt sich ein individueller Sanierungsfahrplan noch?"
-seoTitel: "Energieberatung und iSFP: Förderung 2026 verstehen"
-seoBeschreibung: "BAFA-Zuschuss für Energieberatung, neuer iSFP-Bonus ab Juli 2026 und konkrete Rechenbeispiele: Was bringt ein Sanierungsfahrplan wirklich?"
-stand: "2026-11-29"
+seoTitel: "Energieberatung und iSFP: Förderung 2027 verstehen"
+seoBeschreibung: "BAFA-Zuschuss für Energieberatung, iSFP-Bonus mit 30.000-Euro-Schwelle, neuer Dämmbonus 2027 und Rechenbeispiele: Was bringt ein Sanierungsfahrplan wirklich?"
+stand: "2026-12-09"
 reihenfolge: 5
 bild: "/bilder/energieberatung-sanierungsfahrplan.webp"
 bildAlt: "Eine Energieberaterin bespricht mit einem älteren Hausbesitzer am Küchentisch den Grundriss seines Hauses"
@@ -11,6 +11,8 @@ bildAlt: "Eine Energieberaterin bespricht mit einem älteren Hausbesitzer am Kü
 Ein Haus hat kein Problem damit, wenn Dach, Fenster und Heizung in einer sinnvollen Reihenfolge erneuert werden. Unser Konto meistens schon. Ein individueller Sanierungsfahrplan – kurz iSFP – soll helfen, genau diesen Weg zu planen.
 
 Wir würden ihn nicht nur wegen eines Förderbonus beauftragen. Interessant wird er, wenn er verhindert, dass man die falschen Dinge zur falschen Zeit macht.
+
+[JO: deine Einschätzung]
 
 ## Was macht die Energieberatung?
 
@@ -22,9 +24,15 @@ Nach aktuellem Stand fördert das BAFA **50 % des förderfähigen Beratungshonor
 
 Beispiel: Kostet eine förderfähige Beratung 1.200 €, beträgt der Zuschuss rechnerisch 600 €. Die tatsächliche Bewilligung hängt von den Voraussetzungen ab.
 
+**Alternative über die Steuer:** Beauftragst du eine Energieberaterin oder einen Energieberater mit BAFA-Zulassung mit Planung oder Baubegleitung einer Maßnahme, die du über den Steuerbonus abrechnest, sind 50 % dieser Kosten absetzbar ([§ 35c Abs. 1 EStG](https://www.gesetze-im-internet.de/estg/__35c.html)). Mehr dazu: [Steuerbonus § 35c](/altbau-sanieren/steuerbonus-35c).
+
 ## Der iSFP-Bonus hat seit Juli 2026 eine wichtige Grenze
 
-Bei förderfähigen Einzelmaßnahmen an der Gebäudehülle oder Anlagentechnik beträgt die Grundförderung in vielen Fällen 15 %. Mit einem iSFP steigt die Obergrenze der förderfähigen Kosten beim Einfamilienhaus von 30.000 € auf **60.000 €**. Dazu kommt ein iSFP-Bonus von 5 Prozentpunkten. Der Bonus ist seit dem **21. Juli 2026** an ein Mindestinvestitionsvolumen gebunden: Es entspricht der Förderhöchstgrenze ohne iSFP, mindestens aber 30.000 € – beim Einfamilienhaus also 30.000 €, bei drei Wohneinheiten 60.000 €. **Nur der Betrag oberhalb dieser Schwelle** erhält den Bonus. Die Schwelle muss **im jeweiligen Antrag** erreicht werden; Ausgaben aus anderen Anträgen für dasselbe Haus im selben Kalenderjahr werden nicht zusammengerechnet. Für den Heizungstausch gibt es keinen iSFP-Bonus.
+Bei förderfähigen Einzelmaßnahmen an der Gebäudehülle oder Anlagentechnik beträgt die Grundförderung 15 %. Mit einem iSFP steigt die Obergrenze der förderfähigen Kosten beim Einfamilienhaus von 30.000 € auf **60.000 €**. Dazu kommt ein iSFP-Bonus von 5 Prozentpunkten, wenn die Maßnahme im Fahrplan steht und innerhalb von 15 Jahren nach seiner Erstellung umgesetzt wird. Der Fahrplan muss schon beim Antrag vorliegen. Der Bonus ist seit dem **21. Juli 2026** an ein Mindestinvestitionsvolumen gebunden: Es entspricht der Förderhöchstgrenze ohne iSFP, mindestens aber 30.000 € – beim Einfamilienhaus also 30.000 €, bei drei Wohneinheiten 60.000 €. **Nur der Betrag oberhalb dieser Schwelle** erhält den Bonus. Die Schwelle muss **im jeweiligen Antrag** erreicht werden; Ausgaben aus anderen Anträgen für dasselbe Haus im selben Kalenderjahr werden nicht zusammengerechnet. Für den Heizungstausch gibt es keinen iSFP-Bonus. Quellen: [Richtlinie BEG EM, Nr. 8.3.1 und 8.4.2](https://www.energiewechsel.de/KAENEF/Redaktion/DE/PDF-Anlagen/BEG/beg-richtlinien-juli-2026/20260720-beg-einzelmassnahmen.pdf?__blob=publicationFile), [BAFA](https://www.bafa.de/DE/Energie/Effiziente_Gebaeude/Sanierung_Wohngebaeude/Gebaeudehuelle/gebaeudehuelle_node.html); Stand 09.12.2026.
+
+### Neu ab 2027: Bonus für besonders schlecht gedämmte Häuser
+
+Die Richtlinie kündigt „ab Quartal 1 2027“ einen weiteren Bonus von **5 Prozentpunkten** an, den WPB-Bonus für „Worst Performing Buildings“, also die energetisch schlechtesten Gebäude. Er gilt nur für Dämmung, nicht für Fenster. Voraussetzung ist ebenfalls ein geförderter Sanierungsfahrplan, aber ohne die 30.000-Euro-Schwelle, und für höchstens drei Anträge ([BEG EM, Nr. 8.4.3](https://www.energiewechsel.de/KAENEF/Redaktion/DE/PDF-Anlagen/BEG/beg-richtlinien-juli-2026/20260720-beg-einzelmassnahmen.pdf?__blob=publicationFile)). Das BAFA schreibt „ab voraussichtlich Q1 2027“; ein fester Tag steht noch nicht fest. Mehr dazu: [Dämmung und Fassade: Förderung, Kosten, Ablauf](/altbau-sanieren/daemmung-foerderung).
 
 ### Rechenbeispiel: Gebäudehülle im Einfamilienhaus
 
@@ -42,6 +50,8 @@ Der größere Teil des Vorteils kommt nicht aus dem Bonus, sondern aus der höhe
 Ob sich ein Sanierungsfahrplan bei deinen Kosten lohnt, zeigt dir unser [Förderrechner](/foerderrechner).
 <!-- /foerderrechner -->
 
+<!-- foerderrechner-kasten -->
+
 ## Das Wichtigste ist der Zeitpunkt
 
 Ein Förderantrag muss rechtzeitig gestellt werden. Bei Maßnahmen gilt häufig der Weg über einen Vertrag mit Förderbedingung, technische Projektbeschreibung und Antrag; die Regeln unterscheiden sich zwischen Programmen. Einfach beauftragen und anschließend nach Förderung suchen ist riskant. Bei einer geförderten Energieberatung gelten eigene Regeln für den Vorhabenbeginn und mögliche bedingte Verträge.
@@ -50,7 +60,9 @@ Ein Förderantrag muss rechtzeitig gestellt werden. Bei Maßnahmen gilt häufig 
 
 ## Was ist besser: Einzelmaßnahmen oder Effizienzhaus?
 
-Wer das ganze Haus anfassen will, sollte beide Wege prüfen: einzelne Zuschüsse oder eine geförderte Effizienzhaus-Sanierung. Seit Juli 2026 gilt zwischen beiden Wegen eine Sperrfrist von drei Jahren: Nach einer geförderten Effizienzhaus-Sanierung kannst du eine Förderung für Einzelmaßnahmen frühestens drei Jahre nach Abschluss beantragen – und umgekehrt. Hier lohnt sich eine konkrete Förderstrategie, bevor Aufträge vergeben werden.
+Wer das ganze Haus anfassen will, sollte beide Wege prüfen: einzelne Zuschüsse oder eine geförderte Effizienzhaus-Sanierung. Die Richtlinie für Einzelmaßnahmen sagt dazu: „Eine Kombination mit der BEG WG beziehungsweise der BEG NWG ist ausgeschlossen.“ BEG WG ist die Effizienzhaus-Förderung ([BEG EM, Nr. 8.6](https://www.energiewechsel.de/KAENEF/Redaktion/DE/PDF-Anlagen/BEG/beg-richtlinien-juli-2026/20260720-beg-einzelmassnahmen.pdf?__blob=publicationFile)). Hier lohnt sich eine konkrete Förderstrategie, bevor Aufträge vergeben werden.
+
+[JO: lokaler Tipp]
 
 ## Häufige Fragen
 
@@ -66,8 +78,12 @@ Wer das ganze Haus anfassen will, sollte beide Wege prüfen: einzelne Zuschüsse
 
 Du musst nicht zuerst eine bestimmte Heizung kaufen. Such dir zuerst eine unabhängige Energieberatung. Geförderte Beraterinnen und Berater findest du in der Energieeffizienz-Expertenliste der dena unter „Wohngebäude“.
 
-**Stand und Quellen: 27.10.2026**  
+Alle Förderwege im Überblick: [Förderung für die Sanierung in NRW](/foerderung).
+
+[JO: Foto?]
+
+**Stand und Quellen: 09.12.2026**  
 - [BAFA – Bundesförderung der Energieberatung für Wohngebäude](https://www.bafa.de/DE/Energie/Energieberatung/Energieberatung_Wohngebaeude/energieberatung_wohngebaeude_node.html)  
-- [BMWE – FAQ zum iSFP-Bonus ab 21.07.2026 mit Rechenbeispielen](https://www.energiewechsel.de/KAENEF/Redaktion/DE/FAQ/FAQ-Uebersicht/BEG/faq-beg-00-03-02.html)  
-- [BMWE – Richtlinie BEG Einzelmaßnahmen, Juli 2026 (PDF)](https://www.energiewechsel.de/KAENEF/Redaktion/DE/PDF-Anlagen/BEG/beg-richtlinien-juli-2026/20260720-beg-einzelmassnahmen.pdf?__blob=publicationFile)  
-- [IHK Regensburg – Neuerungen bei der BEG (Sperrfrist)](https://www.ihk.de/regensburg/fachthemen/energie-und-umwelt/nachrichten-energie/neuerungen-bei-der-beg-7135820)
+- [BAFA – Einzelmaßnahmen an der Gebäudehülle](https://www.bafa.de/DE/Energie/Effiziente_Gebaeude/Sanierung_Wohngebaeude/Gebaeudehuelle/gebaeudehuelle_node.html)  
+- [§ 35c EStG](https://www.gesetze-im-internet.de/estg/__35c.html)  
+- [BMWE – Richtlinie BEG Einzelmaßnahmen, Juli 2026 (PDF)](https://www.energiewechsel.de/KAENEF/Redaktion/DE/PDF-Anlagen/BEG/beg-richtlinien-juli-2026/20260720-beg-einzelmassnahmen.pdf?__blob=publicationFile)
